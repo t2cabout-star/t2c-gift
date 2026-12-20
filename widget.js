@@ -77,27 +77,78 @@
     .t2c-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid #e5e5e5;
-      border-left: 1px solid #e5e5e5;
+      gap: 10px;
     }
     @media (max-width: 768px) {
-      .t2c-grid { grid-template-columns: repeat(2, 1fr); }
+      .t2c-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
     }
+    /* 카드 슬롯: 회전하지 않는 바깥 프레임 (hover 판정은 여기서만 일어난다) */
     .t2c-card {
       position: relative;
       aspect-ratio: 1 / 1;
-      border-right: 1px solid #e5e5e5;
-      border-bottom: 1px solid #e5e5e5;
-      background: #fff;
+      perspective: 1100px;
+      -webkit-perspective: 1100px;
+      background: #f2f2f2;
+      border-radius: 6px;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .t2c-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .t2c-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
       overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: box-shadow 0.3s ease;
+    }
+    .t2c-face--front {
+      background: #fff;
+      border: 1px solid #e6e6e6;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      color: inherit;
-      -webkit-tap-highlight-color: transparent;
+      pointer-events: auto;
     }
-    .t2c-card.t2c-has-photo { padding: 0; }
+    .t2c-card.t2c-has-photo .t2c-face--front { padding: 0; }
+    .t2c-face--back {
+      background: #161616;
+      color: #f5f5f5;
+      border: 1px solid #161616;
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      padding: 15px 16px 14px;
+      pointer-events: none;
+    }
+    /* 회전 트리거: hover(마우스 기기) / focus-within / 터치 .is-open */
+    @media (hover: hover) {
+      .t2c-card:hover .t2c-card-inner { transform: rotateY(180deg); }
+      .t2c-card:hover .t2c-face { box-shadow: 0 8px 18px rgba(17, 17, 17, 0.10); }
+      .t2c-card:hover .t2c-face--front { pointer-events: none; }
+      .t2c-card:hover .t2c-face--back { pointer-events: auto; }
+    }
+    .t2c-card:focus-within .t2c-card-inner,
+    .t2c-card.is-open .t2c-card-inner { transform: rotateY(180deg); }
+    .t2c-card:focus-within .t2c-face,
+    .t2c-card.is-open .t2c-face { box-shadow: 0 8px 18px rgba(17, 17, 17, 0.10); }
+    .t2c-card:focus-within .t2c-face--front,
+    .t2c-card.is-open .t2c-face--front { pointer-events: none; }
+    .t2c-card:focus-within .t2c-face--back,
+    .t2c-card.is-open .t2c-face--back { pointer-events: auto; }
+    @media (prefers-reduced-motion: reduce) {
+      .t2c-card-inner { transition: none; }
+      .t2c-face { transition: none; }
+    }
     .t2c-rank {
       position: absolute;
       top: 14px;
@@ -144,7 +195,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.3s ease, opacity 0.3s ease;
     }
     .t2c-card.t2c-has-photo .t2c-img-wrap {
       width: 100%;
@@ -176,50 +226,79 @@
       letter-spacing: 0.08em;
       color: #aaa;
     }
-    .t2c-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(17, 17, 17, 0.92);
-      color: #fff;
-      padding: 24px;
+    /* 뒷면 (에디토리얼 정보) */
+    .t2c-back-top {
       display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      z-index: 3;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      color: #777;
     }
-    .t2c-card:hover .t2c-overlay,
-    .t2c-card:focus-within .t2c-overlay,
-    .t2c-card.is-open .t2c-overlay { opacity: 1; pointer-events: auto; }
-    .t2c-card:hover .t2c-img-wrap { transform: scale(1.04); }
-    .t2c-brand { font-size: 11px; letter-spacing: 0.08em; color: #aaa; margin-bottom: 4px; }
-    .t2c-name { font-size: 15px; font-weight: 600; line-height: 1.35; margin-bottom: 8px; }
-    .t2c-price { font-size: 13px; font-weight: 500; color: #fff; }
+    .t2c-back-body { margin-top: auto; min-width: 0; }
+    .t2c-brand {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.3;
+      color: #aaa;
+      margin-bottom: 4px;
+      overflow-wrap: anywhere;
+    }
+    .t2c-name {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      color: #fff;
+      margin-bottom: 6px;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .t2c-price {
+      font-size: 13px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.3;
+      color: #eee;
+    }
     .t2c-ov-score {
-      margin-top: 8px;
+      margin-top: 6px;
       font-size: 11px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.02em;
-      color: #fff;
+      line-height: 1;
+      color: #f5f5f5;
     }
-    .t2c-ov-score span { color: #999; margin-right: 2px; font-weight: 600; letter-spacing: 0.04em; }
+    .t2c-ov-score span { color: #888; margin-right: 2px; font-weight: 600; letter-spacing: 0.04em; }
     .t2c-more {
       display: inline-block;
-      align-self: flex-start;
-      margin-top: 14px;
+      margin-top: 12px;
       padding-bottom: 2px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.02em;
+      line-height: 1.2;
       color: #fff;
       text-decoration: none;
       cursor: pointer;
     }
     .t2c-more:hover { border-bottom-color: #fff; }
+    @media (max-width: 768px) {
+      .t2c-face--back { padding: 12px 12px 11px; }
+      .t2c-back-top { font-size: 11px; }
+      .t2c-brand { font-size: 9px; letter-spacing: 0.06em; margin-bottom: 3px; }
+      .t2c-name { font-size: 12.5px; line-height: 1.3; margin-bottom: 4px; }
+      .t2c-price { font-size: 11px; }
+      .t2c-ov-score { font-size: 10px; margin-top: 5px; }
+      .t2c-more { font-size: 10.5px; margin-top: 8px; }
+    }
   `;
   document.head.appendChild(style);
 
@@ -244,16 +323,26 @@
       ? `<img src="${esc(imgUrl(item.image))}" alt="${esc(item.brand)} ${esc(item.name)}" loading="lazy" decoding="async">`
       : `<div class="t2c-placeholder">${esc(item.brand)}</div>`;
     return `
-      <span class="t2c-rank">${rank}</span>
-      <span class="t2c-floor-badge">${esc(item.floor)}</span>
-      <div class="t2c-img-wrap">${media}</div>
-      ${score ? `<span class="t2c-score"><span class="t2c-score-label">T2C</span> ${score}</span>` : ''}
-      <div class="t2c-overlay">
-        <div class="t2c-brand">${esc(item.brand)}</div>
-        <div class="t2c-name">${esc(item.name)}</div>
-        ${item.price ? `<div class="t2c-price">${esc(item.price)}</div>` : ''}
-        ${score ? `<div class="t2c-ov-score"><span>T2C</span> ${score}</div>` : ''}
-        ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">자세히 보기 →</a>` : ''}
+      <div class="t2c-card-inner">
+        <div class="t2c-face t2c-face--front">
+          <span class="t2c-rank">${rank}</span>
+          <span class="t2c-floor-badge">${esc(item.floor)}</span>
+          <div class="t2c-img-wrap">${media}</div>
+          ${score ? `<span class="t2c-score"><span class="t2c-score-label">T2C</span> ${score}</span>` : ''}
+        </div>
+        <div class="t2c-face t2c-face--back">
+          <div class="t2c-back-top">
+            <span class="t2c-back-rank">${rank}</span>
+            <span class="t2c-back-floor">${esc(item.floor)}</span>
+          </div>
+          <div class="t2c-back-body">
+            <div class="t2c-brand">${esc(item.brand)}</div>
+            <div class="t2c-name">${esc(item.name)}</div>
+            ${item.price ? `<div class="t2c-price">${esc(item.price)}</div>` : ''}
+            ${score ? `<div class="t2c-ov-score"><span>T2C</span> ${score}</div>` : ''}
+            ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">자세히 보기 →</a>` : ''}
+          </div>
+        </div>
       </div>
     `;
   }
@@ -301,7 +390,7 @@
       });
     });
 
-    // 모바일 터치: 카드를 탭하면 오버레이를 열고, 열린 상태에서 '자세히 보기 →'를 누르면 새 탭으로 이동
+    // 모바일 터치: 카드를 탭하면 .is-open 으로 3D 180° 회전, 열린 상태에서 '자세히 보기 →'를 누르면 새 탭으로 이동
     if (isTouch) {
       container.querySelectorAll('.t2c-card').forEach(card => {
         card.addEventListener('click', (e) => {
