@@ -2,8 +2,8 @@ name: sync-t2c-gift
 
 on:
   schedule:
-    # 매시 정각 (UTC 기준 cron; KST 매시 정각과 동일)
-    - cron: '0 * * * *'
+    # 2시간마다 정각 — 12회/일, 월 360회 (UTC 기준 cron; Cloudflare 무료 500회/월 한도 내)
+    - cron: '0 */2 * * *'
   workflow_dispatch: {}
 
 permissions:
