@@ -1,0 +1,206 @@
+(function () {
+  const scriptEl = document.currentScript;
+  const baseUrl = scriptEl ? scriptEl.src.replace(/\/widget\.js.*$/, '') : '.';
+  const container = document.getElementById('t2c-gift-dept');
+  if (!container) return;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #t2c-gift-dept {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      color: #111;
+      max-width: 1100px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+    #t2c-gift-dept * { box-sizing: border-box; }
+    .t2c-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #111;
+    }
+    .t2c-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .t2c-meta {
+      font-size: 12px;
+      color: #666;
+      margin-top: 4px;
+    }
+    .t2c-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .t2c-tab {
+      background: transparent;
+      border: 1px solid #ddd;
+      padding: 7px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      color: #555;
+      transition: all 0.2s ease;
+    }
+    .t2c-tab:hover { border-color: #111; color: #111; }
+    .t2c-tab.active {
+      background: #111;
+      color: #fff;
+      border-color: #111;
+    }
+    .t2c-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid #e5e5e5;
+      border-left: 1px solid #e5e5e5;
+    }
+    @media (max-width: 768px) {
+      .t2c-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .t2c-card {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-right: 1px solid #e5e5e5;
+      border-bottom: 1px solid #e5e5e5;
+      background: #fff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .t2c-rank {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #111;
+      z-index: 2;
+    }
+    .t2c-floor-badge {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 11px;
+      color: #999;
+      z-index: 2;
+    }
+    .t2c-img-wrap {
+      width: 68%;
+      height: 68%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .t2c-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .t2c-placeholder {
+      width: 100%;
+      height: 100%;
+      background: #f6f6f6;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #aaa;
+    }
+    .t2c-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.92);
+      color: #fff;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      z-index: 3;
+    }
+    .t2c-card:hover .t2c-overlay,
+    .t2c-card:focus .t2c-overlay { opacity: 1; }
+    .t2c-card:hover .t2c-img-wrap { transform: scale(1.04); }
+    .t2c-brand { font-size: 11px; letter-spacing: 0.08em; color: #aaa; margin-bottom: 4px; }
+    .t2c-name { font-size: 15px; font-weight: 600; line-height: 1.35; margin-bottom: 8px; }
+    .t2c-note { font-size: 12px; color: #ccc; line-height: 1.45; margin-bottom: 12px; }
+    .t2c-price { font-size: 13px; font-weight: 500; color: #fff; }
+  `;
+  document.head.appendChild(style);
+
+  let allItems = [];
+  let currentFloor = 'ALL';
+
+  function render(updatedAt) {
+    const filtered = currentFloor === 'ALL'
+      ? allItems
+      : allItems.filter(item => item.floor === currentFloor);
+
+    container.innerHTML = `
+      <div class="t2c-header">
+        <div>
+          <h2 class="t2c-title">T2C GIFT DEPARTMENT</h2>
+          <div class="t2c-meta">${updatedAt} 기준 · 큐레이션 실시간 랭킹</div>
+        </div>
+        <div class="t2c-tabs">
+          <button class="t2c-tab ${currentFloor === 'ALL' ? 'active' : ''}" data-floor="ALL">전체</button>
+          <button class="t2c-tab ${currentFloor === '1F' ? 'active' : ''}" data-floor="1F">1F 일상</button>
+          <button class="t2c-tab ${currentFloor === '2F' ? 'active' : ''}" data-floor="2F">2F 의미</button>
+          <button class="t2c-tab ${currentFloor === '3F' ? 'active' : ''}" data-floor="3F">3F 특별</button>
+        </div>
+      </div>
+      <div class="t2c-grid">
+        ${filtered.map((item, idx) => `
+          <a class="t2c-card" href="${item.url}" target="_blank" rel="noopener noreferrer">
+            <span class="t2c-rank">${String(idx + 1).padStart(2, '0')}</span>
+            <span class="t2c-floor-badge">${item.floor}</span>
+            <div class="t2c-img-wrap">
+              ${item.image
+                ? `<img src="${baseUrl}/${item.image}" alt="${item.name}" loading="lazy">`
+                : `<div class="t2c-placeholder">${item.brand}</div>`}
+            </div>
+            <div class="t2c-overlay">
+              <div class="t2c-brand">${item.brand}</div>
+              <div class="t2c-name">${item.name}</div>
+              <div class="t2c-note">${item.note}</div>
+              <div class="t2c-price">${item.price} →</div>
+            </div>
+          </a>
+        `).join('')}
+      </div>
+    `;
+
+    container.querySelectorAll('.t2c-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFloor = btn.dataset.floor;
+        render(updatedAt);
+      });
+    });
+  }
+
+  fetch(`${baseUrl}/top100.json?t=${Date.now()}`)
+    .then(res => res.json())
+    .then(data => {
+      allItems = data.items || [];
+      render(data.updatedAt || '');
+    })
+    .catch(() => {
+      container.innerHTML = '<p style="padding:40px;text-align:center;color:#999;">데이터를 불러오는 중 문제가 발생했습니다.</p>';
+    });
+})();
