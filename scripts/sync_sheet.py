@@ -11,15 +11,24 @@
      - AI MD 60점: 완성도(C6)·선물의 매력(D6)·수령 안전성(E6)·가격 납득도(F6) 가중치(채점표 6행에서 읽음)
        · 가격 납득도(H열)가 비어 있으면 앞 세 항목만으로 60점 만점 환산
        · 품절(시트1 K열 '현재 (일시)품절/판매정지')은 -1.5점
-     - 외부 데이터 40점 (관심도 H6 + 수요 추이 I6)
-       · GA4_PROPERTY_ID + 서비스 계정 → GA4 Realtime API(최근 30분 page_view·click 이벤트)
-       · NAVER_DATALAB_CLIENT_ID/SECRET → 네이버 검색어 트렌드 (일 1회 캐시 data/datalab_cache.json)
-         · 1순위: NAVER API HUB(NCP) https://naverapihub.apigw.ntruss.com/search-trend/v1/search
-           헤더 X-NCP-APIGW-API-KEY-ID / X-NCP-APIGW-API-KEY (2026-07-31 이관, 신규 키는 이쪽만)
+     - 외부 데이터 40점 — NAVER API HUB 4종 실측 (승인 공식 · 추가 키 0원)
+       · 검색어트렌드 15점: POST https://naverapihub.apigw.ntruss.com/search-trend/v1/search
+         · 일 1회 캐시 data/datalab_cache.json (24h TTL)
          · HUB가 401/403/404면 기존 개발자센터 https://openapi.naver.com/v1/datalab/search로 1회 fallback
            헤더 X-Naver-Client-Id / X-Naver-Client-Secret (2027-06-30 지원 종료 예정)
-       · NAVER_SEARCHAD_API_KEY/SECRET/CUSTOMER_ID → 네이버 검색광고 키워드도구 (주 1회 캐시 data/searchad_cache.json)
-       · 키가 없는 항목은 채점표의 기존 임시 외부 데이터 점수(J열/K열)를 그대로 유지
+       · 블로그 후기/언급량 10점: GET /search/v1/blog?query={브랜드 제품명}&display=1
+         · 매시 캐시 data/blog_cache.json (50분 TTL)
+       · 카페 선물 언급량 10점: GET /search/v1/cafearticle?query={브랜드 제품명}+선물&display=1
+         · 매시 캐시 data/cafe_cache.json (50분 TTL)
+       · 쇼핑인사이트 카테고리 클릭 트렌드 5점: POST /shopping/v1/categories
+         · 일 1회 캐시 data/shopping_cache.json (24h TTL)
+         · 시트1 F열 분류 경로 → 네이버 쇼핑 분야 코드(cat_id) 매핑 · 최근 30일 중 최근 7일 평균 ratio/100
+       · 네이버 API HUB 공통 헤더 X-NCP-APIGW-API-KEY-ID / X-NCP-APIGW-API-KEY
+         (환경변수 NAVER_DATALAB_CLIENT_ID / NAVER_DATALAB_CLIENT_SECRET 재사용 · 키 값은 절대 로그에 찍지 않음)
+       · 각 항목은 101개 품목 기준 부드럽게 0..1 정규화(백분위 순위 50% + log 규모 50%)해
+         1개 거대 브랜드가 나머지를 0으로 누르지 않게 함
+       · 실패한 항목은 검색어트렌드 지수로 비례 대체, 키 없음/전부 실패면 채점표 임시 외부 점수(J열/K열) 유지
+       · GA4_PROPERTY_ID / NAVER_SEARCHAD_* 는 현재 승인 공식에서 사용하지 않음(함수만 보존)
   3) 출력
      - top100.json: score 내림차순(동점은 타이브레이커 N), 이전 커밋 대비 rank_delta,
        updated_at KST, comment=시트1 P열, tip=시트1 O열, url=시트1 L열, floor=1F/2F/3F
@@ -51,6 +60,37 @@ CACHE_DIR = os.environ.get('T2C_GIFT_CACHE_DIR', 'data')
 KST = dt.timezone(dt.timedelta(hours=9))
 UA = 'Mozilla/5.0 (compatible; t2c-gift-sync/1.0)'
 TOP_N = 100  # '상위 100개만 노출' 영구 규칙 — 정렬 후 이 개수만큼만 발행
+
+# NAVER API HUB 4종 실측 (외부 데이터 40점 승인 공식)
+NAVER_HUB_BASE = 'https://naverapihub.apigw.ntruss.com'
+NAVER_HUB_SEARCH_URLS = {
+    'blog': NAVER_HUB_BASE + '/search/v1/blog',
+    'cafearticle': NAVER_HUB_BASE + '/search/v1/cafearticle',
+}
+NAVER_HUB_SHOPPING_URL = NAVER_HUB_BASE + '/shopping/v1/categories'
+EXT_WEIGHTS = {'trend': 15, 'blog': 10, 'cafe': 10, 'shopping': 5}  # 합 40점
+SEARCH_CACHE_TTL = 50 * 60        # 블로그·카페: 매시 정각 실행마다 새로 조회되도록 50분
+SHOPPING_CACHE_TTL = 24 * 3600    # 쇼핑인사이트: 일 1회
+
+# 시트1 F열(29CM 분류 경로) → 네이버 쇼핑 분야(쇼핑인사이트 cat_id)
+NAVER_SHOPPING_CATEGORIES = {
+    '50000000': '패션의류', '50000001': '패션잡화', '50000002': '화장품/미용',
+    '50000003': '디지털/가전', '50000004': '가구/인테리어', '50000005': '출산/육아',
+    '50000006': '식품', '50000007': '스포츠/레저', '50000008': '생활/건강',
+    '50005542': '도서',
+}
+CATEGORY_RULES = [
+    (('뷰티', '화장품', '어스'), '50000002'),
+    (('가구', '인테리어', '조명', '홈데코', '아트'), '50000004'),
+    (('디지털', '가전', '컴퓨터', '카메라', '음향'), '50000003'),
+    (('식품',), '50000006'),
+    (('도서', '문구'), '50005542'),
+    (('가방', '액세서리', '파우치', '아이웨어'), '50000001'),
+    (('스포츠', '레저'), '50000007'),
+    (('출산', '육아'), '50000005'),
+    (('패션', '의류'), '50000000'),
+    (('주방', '생활', '욕실'), '50000008'),
+]
 
 FLOOR_MAP = {'1F Daily': '1F', '2F Story': '2F', '3F Moment': '3F'}
 SHEETS_SCOPE = 'https://www.googleapis.com/auth/spreadsheets.readonly'
@@ -363,7 +403,11 @@ def datalab_demand(items):
 
 
 def searchad_demand(items):
-    """네이버 검색광고 키워드도구 월간 검색수 → {sheet_no: index 0..1}. 주 1회 캐시."""
+    """네이버 검색광고 키워드도구 월간 검색수 → {sheet_no: index 0..1}. 주 1회 캐시.
+
+    참고 지표(현재 승인된 40점 공식에는 미반영) · 키 연결 실측 확인용으로도 호출.
+    성공/실패 시 HTTP 상태와 비영 건수만 로그에 남기고 키 값은 절대 찍지 않는다.
+    """
     key = os.environ.get('NAVER_SEARCHAD_API_KEY', '').strip()
     secret = os.environ.get('NAVER_SEARCHAD_SECRET', '').strip()
     cust = os.environ.get('NAVER_SEARCHAD_CUSTOMER_ID', '').strip()
@@ -371,13 +415,16 @@ def searchad_demand(items):
         return None
     cached, path = _cache_load('searchad_cache.json', 7 * 24 * 3600)
     if cached and cached.get('items'):
-        log(f'[info] searchad 캐시 사용 ({cached.get("fetched_at")})')
+        log(f'[info] searchad 캐시 사용 ({cached.get("fetched_at")}, HTTP {cached.get("http_status", 200)}, '
+            f'비영 {sum(1 for v in cached["items"].values() if v)}/{len(cached["items"])})')
         return {int(k): v for k, v in cached['items'].items()}
     try:
         out = {}
+        vols = {}
         uri = '/keywordstool'
         brands = [(it['sheet_no'], it['brand'].strip()) for it in items if it['brand'].strip()]
         by_brand = {}
+        status_seen = 200
         for i in range(0, len(brands), 5):
             chunk = brands[i:i + 5]
             ts = str(int(time.time() * 1000))
@@ -388,6 +435,7 @@ def searchad_demand(items):
                 headers={'X-Timestamp': ts, 'X-API-KEY': key, 'X-CUSTOMER-ID': cust,
                          'X-Signature': sig, 'User-Agent': UA})
             with urllib.request.urlopen(req, timeout=30) as resp:
+                status_seen = getattr(resp, 'status', 200)
                 res = json.loads(resp.read().decode('utf-8', errors='replace'))
             for kw in res.get('keywordList', []):
                 name = str(kw.get('relKeyword', '')).replace(' ', '').lower()
@@ -400,15 +448,285 @@ def searchad_demand(items):
             time.sleep(0.2)
         for no, brand in brands:
             vol = by_brand.get(brand.replace(' ', '').lower(), 0)
+            vols[no] = vol
             out[no] = round(min(1.0, math.log1p(vol) / math.log1p(30000.0)), 4)
+        nz = sum(1 for v in vols.values() if v > 0)
         _cache_save(path, {'fetched_at': dt.datetime.now(KST).isoformat(timespec='seconds'),
-                           'source': 'naver_searchad', 'items': {str(k): v for k, v in out.items()}})
+                           'source': 'naver_searchad', 'http_status': status_seen,
+                           'volumes': {str(k): v for k, v in vols.items()},
+                           'items': {str(k): v for k, v in out.items()}})
+        log(f'[info] 네이버 검색광고(SearchAd · 참고) 실측 성공: HTTP {status_seen} · '
+            f'비영 {nz}/{len(brands)} · 최대 월간검색수 {max(vols.values(), default=0):,}')
         return out
-    except Exception as e:  # noqa: BLE001
-        log(f'[warn] 네이버 검색광고 실패 → 시트 임시 수요 추이 유지: {e}')
+    except urllib.error.HTTPError as e:
+        log(f'[warn] 네이버 검색광고(SearchAd · 참고 지표 · 점수 미반영) 실패: {_http_error_detail(e)}')
         if cached:
             return {int(k): v for k, v in cached['items'].items()}
         return None
+    except Exception as e:  # noqa: BLE001
+        log(f'[warn] 네이버 검색광고(SearchAd · 참고 지표 · 점수 미반영) 실패: {type(e).__name__}: {str(e)[:120]}')
+        if cached:
+            return {int(k): v for k, v in cached['items'].items()}
+        return None
+
+
+# ────────────────────────────── NAVER API HUB 4종 실측 (외부 데이터 40점) ──────────────────────────────
+def _clean_query(text):
+    """검색어 정리: [태그]·(괄호)·기호 제거, 공백 정리."""
+    s = re.sub(r'\[[^\]]*\]', ' ', str(text or ''))
+    s = re.sub(r'\([^)]*\)', ' ', s)
+    s = re.sub(r'[^\w\s]', ' ', s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def _item_query(it, extra=''):
+    q = f"{_clean_query(it.get('brand'))} {_clean_query(it.get('name'))} {extra}".strip()
+    return re.sub(r'\s+', ' ', q)[:80]
+
+
+def _normalized_index(raw, items, scale=1.0):
+    """101개 품목 기준 부드러운 0..1 정규화 = 0.5·(백분위 순위) + 0.5·(log1p 규모/최대값).
+
+    · 동점은 평균 순위(midrank) → 0으로 몰리는 품목 없음
+    · log 규모 항으로 1개 거대 브랜드가 나머지를 0으로 누르지 않음
+    · scale: 0..1 비율로 캐시된 검색어트렌드 값을 0..100 비율로 되돌릴 때 100
+    """
+    if not raw:
+        return None
+    xs = {}
+    for it in items:
+        no = it['sheet_no']
+        try:
+            v = float(raw.get(no, 0.0) or 0.0)
+        except (TypeError, ValueError):
+            v = 0.0
+        xs[no] = max(0.0, v)
+    n = len(xs)
+    if n == 0:
+        return None
+    vals = sorted(xs.values())
+    maxv = vals[-1]
+    if maxv <= 0:
+        return {no: 0.0 for no in xs}
+    rank = {}
+    i = 0
+    while i < n:
+        j = i
+        while j + 1 < n and vals[j + 1] == vals[i]:
+            j += 1
+        rank[vals[i]] = ((i + 1) + (j + 1)) / 2.0  # 1-based 평균 순위
+        i = j + 1
+    denom = math.log1p(maxv * scale)
+    out = {}
+    for no, v in xs.items():
+        pct = (rank[v] - 0.5) / n
+        logv = (math.log1p(v * scale) / denom) if denom > 0 else 0.0
+        out[no] = round(0.5 * pct + 0.5 * logv, 4)
+    return out
+
+
+def _http_error_detail(e):
+    """HTTPError → 'HTTP 401 · Authentication Failed' (본문 짧게, 키·헤더는 절대 읽지 않음)."""
+    detail = ''
+    try:
+        body = e.read().decode('utf-8', errors='replace')
+        try:
+            j = json.loads(body)
+            err = j.get('error', j) if isinstance(j, dict) else {}
+            if isinstance(err, dict):
+                detail = str(err.get('message') or err.get('errorMessage') or '')[:80]
+                ec = err.get('errorCode') or err.get('code')
+                if ec:
+                    detail = f'{detail} (code {ec})'.strip()
+            else:
+                detail = str(err)[:80]
+        except Exception:  # noqa: BLE001
+            detail = body[:80].replace('\n', ' ')
+    except Exception:  # noqa: BLE001
+        pass
+    return f'HTTP {getattr(e, "code", "?")}' + (f' · {detail}' if detail else '')
+
+
+def search_counts(items, kind):
+    """NAVER API HUB 블로그/카페글 검색 total → {sheet_no: total}. 매시 캐시(50분 TTL).
+
+    kind: 'blog' → "{브랜드 제품명}" / 'cafearticle' → "{브랜드 제품명} 선물"
+    오류 시 HTTP 상태만 로그에 남기고(키 값 금지) None → 검색어트렌드로 비례 대체.
+    """
+    cid = os.environ.get('NAVER_DATALAB_CLIENT_ID', '').strip()
+    csec = os.environ.get('NAVER_DATALAB_CLIENT_SECRET', '').strip()
+    label = '블로그' if kind == 'blog' else '카페'
+    cache_name = 'blog_cache.json' if kind == 'blog' else 'cafe_cache.json'
+    if not (cid and csec):
+        log(f'[info] NAVER API HUB {label}: 키 없음 → 건너뜀')
+        return None
+    cached, path = _cache_load(cache_name, SEARCH_CACHE_TTL)
+    if cached and cached.get('items'):
+        nz = sum(1 for v in cached['items'].values() if v)
+        log(f'[info] {label} 캐시 사용 ({cached.get("fetched_at")}, HTTP {cached.get("http_status")}, '
+            f'비영 {nz}/{len(cached["items"])})')
+        return {int(k): v for k, v in cached['items'].items()}
+    url = NAVER_HUB_SEARCH_URLS[kind]
+    headers = {'X-NCP-APIGW-API-KEY-ID': cid, 'X-NCP-APIGW-API-KEY': csec, 'User-Agent': UA}
+    extra = '선물' if kind == 'cafearticle' else ''
+    out = {}
+    errors = 0
+    consec_err = 0
+    status_seen = 200
+    t0 = time.time()
+    for it in items:
+        q = _item_query(it, extra)
+        qs = urllib.parse.urlencode({'query': q, 'display': 1, 'format': 'json'})
+        last_err = None
+        for attempt in range(2):
+            try:
+                req = urllib.request.Request(f'{url}?{qs}', headers=headers)
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    status_seen = getattr(resp, 'status', 200)
+                    res = json.loads(resp.read().decode('utf-8', errors='replace'))
+                out[it['sheet_no']] = int(res.get('total', 0) or 0)
+                last_err = None
+                break
+            except urllib.error.HTTPError as e:
+                status_seen = e.code
+                last_err = _http_error_detail(e)
+                if e.code in (429, 500, 502, 503, 504) and attempt < 1:
+                    time.sleep(1.0)
+                    continue
+                break
+            except Exception as e:  # noqa: BLE001
+                last_err = f'{type(e).__name__}: {str(e)[:80]}'
+                if attempt < 1:
+                    time.sleep(0.5)
+                    continue
+                break
+        if last_err:
+            errors += 1
+            consec_err += 1
+            if errors <= 3:
+                log(f'[warn] {label} 검색 실패 No.{it["sheet_no"]}: {last_err}')
+            if status_seen in (401, 403, 404):
+                log(f'[warn] NAVER API HUB {label} 인증/경로 오류({last_err}) → '
+                    f'{label} 점수는 검색어트렌드로 비례 대체')
+                return None
+            # 연속 오류가 쌓이면 남은 품목을 다 두드리지 않고 중단
+            if consec_err >= 5 or errors > len(items) * 0.2:
+                log(f'[warn] NAVER API HUB {label} 연속 오류 {consec_err}건 → {label} 점수는 검색어트렌드로 비례 대체')
+                return None
+            out[it['sheet_no']] = 0
+        else:
+            consec_err = 0
+        time.sleep(0.07)
+    if not out or errors > len(items) * 0.2 or not any(v > 0 for v in out.values()):
+        log(f'[warn] NAVER API HUB {label} 실패({errors}/{len(items)}건 오류) → 검색어트렌드로 비례 대체')
+        return None
+    _cache_save(path, {
+        'fetched_at': dt.datetime.now(KST).isoformat(timespec='seconds'),
+        'source': f'naver_hub_search_{kind}', 'endpoint': f'/search/v1/{kind}',
+        'ttl_min': SEARCH_CACHE_TTL // 60, 'http_status': status_seen,
+        'query_example': _item_query(items[0], extra) if items else '',
+        'items': {str(k): v for k, v in out.items()},
+    })
+    nz = sum(1 for v in out.values() if v > 0)
+    log(f'[info] NAVER API HUB {label} 성공: GET /search/v1/{kind} HTTP {status_seen} · '
+        f'비영 {nz}/{len(items)} · 실패 {errors} · {time.time() - t0:.1f}s · 최대 {max(out.values()):,}')
+    return out
+
+
+def naver_shopping_category(category_path):
+    """시트1 F열 분류 경로 → 네이버 쇼핑 분야 코드(cat_id). 매칭 없으면 생활/건강."""
+    p = str(category_path or '')
+    for keys, cid in CATEGORY_RULES:
+        if any(k in p for k in keys):
+            return cid
+    return '50000008'
+
+
+def shopping_insight_index(items):
+    """NAVER API HUB 쇼핑인사이트 분야별 클릭 트렌드 → {sheet_no: index 0..1}. 일 1회 캐시(24h).
+
+    POST /shopping/v1/categories (분야 최대 3쌍) · 최근 30일 일간 ratio 중 최근 7일 평균/100.
+    ratio는 해당 기간 최댓값을 100으로 둔 상댓값이므로 '최근 클릭이 30일 최고점 대비 얼마나 높은가'를 뜻한다.
+    """
+    cid = os.environ.get('NAVER_DATALAB_CLIENT_ID', '').strip()
+    csec = os.environ.get('NAVER_DATALAB_CLIENT_SECRET', '').strip()
+    if not (cid and csec):
+        log('[info] NAVER API HUB 쇼핑인사이트: 키 없음 → 건너뜀')
+        return None
+    cached, path = _cache_load('shopping_cache.json', SHOPPING_CACHE_TTL)
+    if cached and cached.get('items'):
+        nz = sum(1 for v in cached['items'].values() if v)
+        log(f'[info] 쇼핑인사이트 캐시 사용 ({cached.get("fetched_at")}, HTTP {cached.get("http_status")}, '
+            f'비영 {nz}/{len(cached["items"])})')
+        return {int(k): v for k, v in cached['items'].items()}
+    headers = {'X-NCP-APIGW-API-KEY-ID': cid, 'X-NCP-APIGW-API-KEY': csec, 'User-Agent': UA}
+    end = dt.datetime.now(KST).date() - dt.timedelta(days=1)
+    start = end - dt.timedelta(days=29)
+    item_cid = {}
+    used = {}
+    for it in items:
+        c = naver_shopping_category(it.get('category_path', ''))
+        item_cid[it['sheet_no']] = c
+        used[c] = used.get(c, 0) + 1
+    cats = sorted(used)
+    cats_data = {}
+    errors = 0
+    status_seen = 200
+    for i in range(0, len(cats), 3):
+        chunk = cats[i:i + 3]
+        body = {
+            'startDate': start.isoformat(), 'endDate': end.isoformat(), 'timeUnit': 'date',
+            'category': [{'name': NAVER_SHOPPING_CATEGORIES.get(c, c), 'param': [c]} for c in chunk],
+        }
+        try:
+            req = urllib.request.Request(
+                NAVER_HUB_SHOPPING_URL, data=json.dumps(body).encode('utf-8'), method='POST',
+                headers={**headers, 'Content-Type': 'application/json'})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                status_seen = getattr(resp, 'status', 200)
+                res = json.loads(resp.read().decode('utf-8', errors='replace'))
+        except urllib.error.HTTPError as e:
+            errors += 1
+            log(f'[warn] NAVER API HUB 쇼핑인사이트 실패(분야 {chunk}): {_http_error_detail(e)}')
+            continue
+        except Exception as e:  # noqa: BLE001
+            errors += 1
+            log(f'[warn] NAVER API HUB 쇼핑인사이트 실패(분야 {chunk}): {type(e).__name__}: {str(e)[:80]}')
+            continue
+        for grp in res.get('results', []):
+            c = str((grp.get('category') or [''])[0])
+            ratios = [float(d.get('ratio', 0) or 0) for d in grp.get('data', [])]
+            recent = ratios[-7:]
+            avg = sum(recent) / len(recent) if recent else 0.0
+            cats_data[c] = {
+                'name': grp.get('title') or NAVER_SHOPPING_CATEGORIES.get(c, c),
+                'recent7_avg_ratio': round(avg, 2),
+                'latest_ratio': round(ratios[-1], 2) if ratios else 0.0,
+                'index': round(min(1.0, max(0.0, avg / 100.0)), 4),
+                'days': len(ratios),
+            }
+        time.sleep(0.2)
+    if not cats_data:
+        log('[warn] NAVER API HUB 쇼핑인사이트 사용 가능한 분야 없음 → 5점은 검색어트렌드로 비례 대체')
+        return None
+    mean_idx = sum(v['index'] for v in cats_data.values()) / len(cats_data)
+    out = {}
+    for it in items:
+        c = item_cid.get(it['sheet_no'])
+        out[it['sheet_no']] = cats_data[c]['index'] if c in cats_data else round(mean_idx, 4)
+    _cache_save(path, {
+        'fetched_at': dt.datetime.now(KST).isoformat(timespec='seconds'),
+        'source': 'naver_datalab_shopping', 'endpoint': '/shopping/v1/categories',
+        'startDate': start.isoformat(), 'endDate': end.isoformat(), 'timeUnit': 'date',
+        'http_status': status_seen,
+        'categories': {c: {**v, 'item_count': used.get(c, 0)} for c, v in cats_data.items()},
+        'items': {str(k): v for k, v in out.items()},
+    })
+    log(f'[info] NAVER API HUB 쇼핑인사이트 성공: POST /shopping/v1/categories HTTP {status_seen} · '
+        f'분야 {len(cats_data)}/{len(cats)} · 실패 {errors} · '
+        f'비영 {sum(1 for v in out.values() if v > 0)}/{len(out)} · '
+        + ', '.join(f'{v["name"]} {v["index"]:.2f}' for v in cats_data.values()))
+    return out
 
 
 # ────────────────────────────── 채점표 / 시트1 파싱 ──────────────────────────────
@@ -503,6 +821,7 @@ def parse_sheet1(sheet_rows):
             'brand': str(row[1]).strip(),
             'name': str(row[2]).strip(),
             'price': price,
+            'category_path': str(row[5]).strip() if len(row) > 5 else '',
             'floor': floor,
             'url': url,
             'comment': str(row[15]).strip() if len(row) > 15 else '',
@@ -513,8 +832,8 @@ def parse_sheet1(sheet_rows):
 
 
 # ────────────────────────────── 점수 계산 & 빌드 ──────────────────────────────
-def build_items(sheet_items, score_map, weights, interest_idx, demand_idx):
-    """interest_idx / demand_idx: {sheet_no: 0..1} 또는 None → 채점표 임시값 유지."""
+def build_items(sheet_items, score_map, weights, ext_idx):
+    """ext_idx: {'trend','blog','cafe','shopping': {sheet_no: 0..1} 또는 None} → 없으면 채점표 임시값 유지."""
     d = weights
     out = []
     for it in sheet_items:
@@ -534,24 +853,22 @@ def build_items(sheet_items, score_map, weights, interest_idx, demand_idx):
             ai -= Decimal('1.5')
         ai_pts = round1(ai)
 
-        # 관심도 (H6)
-        if interest_idx is not None and no in interest_idx:
-            interest_exact = Decimal(str(interest_idx[no])) * d['H6']
-            interest_src = 'ga4'
+        # 외부 데이터 40점 — 승인 공식: 검색어트렌드 15 · 블로그 10 · 카페 10 · 쇼핑인사이트 5
+        ext_avail = {k: v for k, v in (ext_idx or {}).items() if v}
+        if ext_avail:
+            base = ext_avail.get('trend') or next(iter(ext_avail.values()))
+            ext_exact = Decimal(0)
+            for key in ('trend', 'blog', 'cafe', 'shopping'):
+                idx_map = ext_avail.get(key) or base  # 실패한 항목은 검색어트렌드 지수로 비례 대체
+                ext_exact += Decimal(str(idx_map.get(no, 0.0))) * Decimal(EXT_WEIGHTS[key])
+            ext_src = '+'.join(k for k in ('trend', 'blog', 'cafe', 'shopping') if ext_avail.get(k))
         else:
+            # 키 없음/전부 실패 → 채점표 임시 외부 점수(J열·K열) 유지 (기존 동작)
             J = sc['J'] if sc['J'] is not None else Decimal(1)
-            interest_exact = (J - 1) / 4 * d['H6']
-            interest_src = 'sheet'
-        # 수요 추이 (I6)
-        if demand_idx is not None and no in demand_idx:
-            demand_exact = Decimal(str(demand_idx[no])) * d['I6']
-            demand_src = 'naver'
-        else:
             K = sc['K'] if sc['K'] is not None else Decimal(1)
-            demand_exact = (K - 1) / 4 * d['I6']
-            demand_src = 'sheet'
+            ext_exact = (J - 1) / 4 * d['H6'] + (K - 1) / 4 * d['I6']
+            ext_src = 'sheet'
 
-        ext_exact = interest_exact + demand_exact
         ext_pts = round1(ext_exact)
         score = ai_pts + ext_pts
         # 타이브레이커 N: 종합 + 가격납득도*0.001 + AI소계*0.00001 - No*0.0000001
@@ -572,7 +889,7 @@ def build_items(sheet_items, score_map, weights, interest_idx, demand_idx):
             'comment': it['comment'],
             'tip': it['tip'],
             'image': f'{IMAGE_BASE}/{no:02d}.webp',
-            '_src': f'{interest_src}+{demand_src}',
+            '_src': ext_src,
         })
     # 정렬: score desc → (채점표 전체순위 O asc) → 타이브레이커 N desc → No asc
     out.sort(key=lambda x: (-x['_score'], x['_O'], -x['_tie'], x['sheet_no']))
@@ -625,22 +942,30 @@ def main():
         f'C6={weights["C6"]} D6={weights["D6"]} E6={weights["E6"]} F6={weights["F6"]} G6={weights["G6"]} '
         f'H6={weights["H6"]} I6={weights["I6"]}')
 
-    # 외부 데이터 (키 없으면 None → 시트 임시값 유지)
-    ga4_prop = os.environ.get('GA4_PROPERTY_ID', '').strip()
-    interest_idx = ga4_interest(sheet_items, token, ga4_prop) if ga4_prop else None
-    dl = datalab_demand(sheet_items)
-    sa = searchad_demand(sheet_items)
-    demand_idx = None
-    if dl or sa:
-        demand_idx = {}
-        for it in sheet_items:
-            vals = [v[it['sheet_no']] for v in (dl, sa) if v and it['sheet_no'] in v]
-            demand_idx[it['sheet_no']] = sum(vals) / len(vals) if vals else 0.0
-    log(f'[info] 외부 데이터: GA4={"ON" if interest_idx else "OFF(시트 임시 유지)"} / '
-        f'DataLab={"ON" if dl else "OFF"} / SearchAd={"ON" if sa else "OFF"} '
-        f'→ 수요추이={"ON" if demand_idx else "OFF(시트 임시 유지)"}')
+    # 외부 데이터 40점 — NAVER API HUB 4종 실측 (추가 키·비용 0원)
+    dl_raw = datalab_demand(sheet_items)
+    trend_idx = _normalized_index(dl_raw, sheet_items, scale=100.0)
+    blog_raw = search_counts(sheet_items, 'blog')
+    blog_idx = _normalized_index(blog_raw, sheet_items, scale=1.0)
+    cafe_raw = search_counts(sheet_items, 'cafearticle')
+    cafe_idx = _normalized_index(cafe_raw, sheet_items, scale=1.0)
+    shop_idx = shopping_insight_index(sheet_items)
+    ext_idx = {'trend': trend_idx, 'blog': blog_idx, 'cafe': cafe_idx, 'shopping': shop_idx}
+    if dl_raw:
+        log(f'[info] 검색어트렌드 원값: 비영 {sum(1 for v in dl_raw.values() if v)}/{len(dl_raw)} · '
+            f'최대 {max(dl_raw.values()):.4f}')
+    log(f'[info] 외부 40점: 검색어트렌드(15)={"ON" if trend_idx else "OFF"} / '
+        f'블로그(10)={"ON" if blog_idx else "OFF"} / 카페(10)={"ON" if cafe_idx else "OFF"} / '
+        f'쇼핑인사이트(5)={"ON" if shop_idx else "OFF"}')
 
-    items = build_items(sheet_items, score_map, weights, interest_idx, demand_idx)
+    # 참고 지표(승인 공식 40점에는 미반영): SearchAd 키 연결 여부만 실측 확인
+    sa_present = all(os.environ.get(k, '').strip() for k in (
+        'NAVER_SEARCHAD_API_KEY', 'NAVER_SEARCHAD_SECRET', 'NAVER_SEARCHAD_CUSTOMER_ID'))
+    sa_check = searchad_demand(sheet_items) if sa_present else None
+    log(f'[info] 참고 SearchAd(점수 미반영): 키={"있음" if sa_present else "없음"} / '
+        f'실측={"ON " + str(sum(1 for v in sa_check.values() if v > 0)) + "/" + str(len(sa_check)) + " 최대 " + format(max(sa_check.values()), ".4f") if sa_check else "OFF"}')
+
+    items = build_items(sheet_items, score_map, weights, ext_idx)
     if not items:
         log('[error] 시트1에서 상품을 읽지 못했습니다.')
         return 1
@@ -683,7 +1008,7 @@ def main():
     out = {'updated_at': now, 'items': out_items}
 
     log(f'[info] 빌드 완료: {len(out_items)}개 · updated_at={now} · '
-        f'외부점수 {"GA4/네이버 반영" if (interest_idx or demand_idx) else "시트 임시값 유지"}')
+        f'외부점수 {"NAVER HUB 4종 실측" if any(ext_idx.values()) else "시트 임시값 유지"}')
 
     if args.dry_run:
         cmp_path = args.compare or prev_path
