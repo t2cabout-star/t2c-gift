@@ -154,6 +154,7 @@
       left: 16px;
       font-size: 13px;
       font-weight: 600;
+      line-height: 1;
       color: #111;
       z-index: 2;
     }
@@ -162,6 +163,7 @@
       top: 14px;
       right: 16px;
       font-size: 11px;
+      line-height: 1;
       color: #999;
       z-index: 2;
     }
@@ -213,7 +215,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 34px 10px 2px;
+      padding: 36px 10px 2px;
       overflow: hidden;
     }
     .t2c-img-wrap img {
@@ -231,7 +233,7 @@
       .t2c-score { gap: 3px; }
       .t2c-score .t2c-score-label { font-size: 10.5px; }
       .t2c-score .t2c-score-num { font-size: 12px; }
-      .t2c-img-wrap { padding: 28px 6px 2px; }
+      .t2c-img-wrap { padding: 30px 6px 2px; }
     }
     .t2c-placeholder {
       width: 100%;
