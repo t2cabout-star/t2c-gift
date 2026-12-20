@@ -47,11 +47,13 @@
         --t2c-delta-down: #767676;
         --t2c-delta-new-bg: #111111;
         --t2c-delta-new-fg: #ffffff;
+        --t2c-facade-ink: rgba(20, 20, 20, 0.45);
+        --t2c-facade-bg: #ffffff;
 
         font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
         color: var(--t2c-text);
         background: var(--t2c-bg);
-        max-width: 1100px;
+        max-width: 1160px;
         margin: 0 auto;
         box-sizing: border-box;
         -webkit-font-smoothing: antialiased;
@@ -80,6 +82,8 @@
           --t2c-delta-down: #8a8a8a;
           --t2c-delta-new-bg: #ececec;
           --t2c-delta-new-fg: #111111;
+          --t2c-facade-ink: rgba(236, 236, 236, 0.48);
+          --t2c-facade-bg: #141414;
         }
       }
       html.t2c-dark #t2c-gift-dept {
@@ -105,6 +109,8 @@
         --t2c-delta-down: #8a8a8a;
         --t2c-delta-new-bg: #ececec;
         --t2c-delta-new-fg: #111111;
+        --t2c-facade-ink: rgba(236, 236, 236, 0.48);
+        --t2c-facade-bg: #141414;
       }
 
       #t2c-gift-dept *,
@@ -129,15 +135,16 @@
         display: block;
         width: 100%;
         height: auto;
+        opacity: 0.85;
         user-select: none;
         -webkit-user-select: none;
         pointer-events: none;
         transition: filter 0.45s ease, opacity 0.45s ease;
       }
       @media (prefers-color-scheme: dark) {
-        .t2c-facade-roof { filter: invert(1); opacity: 0.9; }
+        .t2c-facade-roof { filter: invert(1); opacity: 0.7; }
       }
-      html.t2c-dark .t2c-facade-roof { filter: invert(1); opacity: 0.9; }
+      html.t2c-dark .t2c-facade-roof { filter: invert(1); opacity: 0.7; }
 
       /* 지붕 라이브 레이어: 중앙 아치 시계(단 하나의 키네틱 초점) + 도머 4개 은은한 호흡 */
       .t2c-roof-fx {
@@ -242,25 +249,41 @@
         transition: fill 0.45s ease;
       }
 
-      /* 건물 몸체: 단일 1px 헤어라인 외곽 (파리 지붕 → 그리드가 한 선으로 이어짐) */
+      /* 유니파이드 파사드: 지붕 + T2C DEPARTMENT 간판이 하나의 건축 블록 (동일 펜 잉크) */
+      .t2c-facade {
+        position: relative;
+        width: 100%;
+        background: var(--t2c-facade-bg);
+        transition: background-color 0.45s ease;
+      }
+
+      /* 건물 몸체: 지붕 베이스 기둥 라인(x=35.5 / 1232.5 of 1269)과 같은 x에서 시작하는
+         단일 1px 헤어라인 외곽 (파사드 하단선 → 탭 바·그리드가 한 선으로 이어짐) */
       .t2c-building {
         position: relative;
+        margin-left: calc(2.79748% - 0.5px);
+        margin-right: calc(2.87628% - 0.5px);
         border-left: 1px solid var(--t2c-hair);
         border-right: 1px solid var(--t2c-hair);
         transition: border-color 0.45s ease;
       }
 
-      /* 간판: 상·하단 단일 1px 헤어라인 + 넉넉한 여백 */
+      /* 간판: 지붕과 같은 펜 잉크 라인으로 닫히는 파사드 하단부
+         (좌·우 = 지붕 베이스 기둥 라인, 하단 = 간판/탭 바 경계선, 상단 = 지붕 그림의 베이스 라인) */
       .t2c-facade-sign {
         position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
         text-align: center;
+        margin-left: calc(2.79748% - 0.5px);
+        margin-right: calc(2.87628% - 0.5px);
         padding: 38px 24px 34px;
-        border-top: 1px solid var(--t2c-hair);
-        border-bottom: 1px solid var(--t2c-hair);
-        transition: border-color 0.45s ease;
+        background: var(--t2c-facade-bg);
+        border-left: 1px solid var(--t2c-facade-ink);
+        border-right: 1px solid var(--t2c-facade-ink);
+        border-bottom: 1px solid var(--t2c-facade-ink);
+        transition: border-color 0.45s ease, background-color 0.45s ease;
       }
       .t2c-title {
         font-size: 21px;
@@ -483,11 +506,16 @@
       /* ── 그리드 & ② 진열장: 단일 1px 헤어라인 그리드 (평면·저소음, 미술관 선반) ── */
       .t2c-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 1px;
         padding: 0;
         background: var(--t2c-hair);
         transition: background-color 0.45s ease;
+      }
+      /* 카드 폭이 충분한 PC(>1119px): 4단(25행 꽉 참, 고아 칸 0)
+         좁은 데스크톱·태블릿(≤1119px): 3단 · 모바일(≤768px, 390px 포함): 2단 */
+      @media (max-width: 1119px) {
+        .t2c-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       }
       @media (max-width: 768px) {
         .t2c-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -495,7 +523,7 @@
 
       .t2c-card {
         position: relative;
-        aspect-ratio: 1 / 1.08;
+        aspect-ratio: 1 / 1.18;
         perspective: 1100px;
         -webkit-perspective: 1100px;
         background: var(--t2c-surface);
@@ -557,39 +585,40 @@
         transform: rotateY(180deg);
         display: flex;
         flex-direction: column;
-        padding: 15px 16px 14px;
+        padding: 13px 14px 12px;
         pointer-events: none;
       }
 
-      /* PC 전용 3D 플립 (모바일/터치 focus-within 충돌 방지) — 조용한 톤 전환 */
-      @media (hover: hover) and (min-width: 769px) {
-        .t2c-card:hover .t2c-card-inner,
-        .t2c-card:focus-within .t2c-card-inner {
-          transform: rotateY(180deg);
-        }
-        .t2c-card:hover,
-        .t2c-card:focus-within {
-          background: var(--t2c-surface-hover);
-        }
+      /* PC 전용 3D 플립 — 실제 포인터 호버(hover + fine)와 키보드 포커스(:focus-visible)에만 반응.
+         :focus-within은 마우스로 카드·ⓘ·'자세히 보기'를 클릭한 뒤에도 남아 카드가 뒤집힌 채
+         계속 유지되는 버그가 있어 사용하지 않는다. */
+      @media (hover: hover) and (pointer: fine) and (min-width: 769px) {
+        .t2c-card:hover .t2c-card-inner { transform: rotateY(180deg); }
+        .t2c-card:hover { background: var(--t2c-surface-hover); }
         .t2c-card:hover .t2c-face--front,
-        .t2c-card:hover .t2c-face--back,
-        .t2c-card:focus-within .t2c-face--front,
-        .t2c-card:focus-within .t2c-face--back {
-          background: var(--t2c-surface-hover);
-        }
-        .t2c-card:hover .t2c-face--front,
-        .t2c-card:focus-within .t2c-face--front {
-          pointer-events: none;
-        }
-        .t2c-card:hover .t2c-face--back,
-        .t2c-card:focus-within .t2c-face--back {
-          pointer-events: auto;
-          background: #1a1a1a;
-        }
-        .t2c-card:hover .t2c-back-thumb,
-        .t2c-card:focus-within .t2c-back-thumb {
-          transform: translateY(0) scale(1);
-          opacity: 1;
+        .t2c-card:hover .t2c-face--back { background: var(--t2c-surface-hover); }
+        .t2c-card:hover .t2c-face--front { pointer-events: none; }
+        .t2c-card:hover .t2c-face--back { pointer-events: auto; background: #1a1a1a; }
+        .t2c-card:hover .t2c-back-thumb { transform: translateY(0) scale(1); opacity: 1; }
+      }
+      @media (min-width: 769px) {
+        .t2c-card:focus-visible .t2c-card-inner { transform: rotateY(180deg); }
+        .t2c-card:focus-visible { background: var(--t2c-surface-hover); }
+        .t2c-card:focus-visible .t2c-face--front,
+        .t2c-card:focus-visible .t2c-face--back { background: var(--t2c-surface-hover); }
+        .t2c-card:focus-visible .t2c-face--front { pointer-events: none; }
+        .t2c-card:focus-visible .t2c-face--back { pointer-events: auto; background: #1a1a1a; }
+        .t2c-card:focus-visible .t2c-back-thumb { transform: translateY(0) scale(1); opacity: 1; }
+      }
+      @supports selector(:has(*)) {
+        @media (min-width: 769px) {
+          .t2c-card:has(:focus-visible) .t2c-card-inner { transform: rotateY(180deg); }
+          .t2c-card:has(:focus-visible) { background: var(--t2c-surface-hover); }
+          .t2c-card:has(:focus-visible) .t2c-face--front,
+          .t2c-card:has(:focus-visible) .t2c-face--back { background: var(--t2c-surface-hover); }
+          .t2c-card:has(:focus-visible) .t2c-face--front { pointer-events: none; }
+          .t2c-card:has(:focus-visible) .t2c-face--back { pointer-events: auto; background: #1a1a1a; }
+          .t2c-card:has(:focus-visible) .t2c-back-thumb { transform: translateY(0) scale(1); opacity: 1; }
         }
       }
 
@@ -608,21 +637,29 @@
           opacity: 1 !important;
           transition: none !important;
         }
-        @media (hover: hover) and (min-width: 769px) {
+        @media (hover: hover) and (pointer: fine) and (min-width: 769px) {
           .t2c-card-inner { transform: none !important; }
           .t2c-face--back { transform: none !important; opacity: 0; }
-          .t2c-card:hover .t2c-face--back,
-          .t2c-card:focus-within .t2c-face--back { opacity: 1; }
-          .t2c-card:hover .t2c-face--front,
-          .t2c-card:focus-within .t2c-face--front { opacity: 0; }
+          .t2c-card:hover .t2c-face--back { opacity: 1; }
+          .t2c-card:hover .t2c-face--front { opacity: 0; }
+        }
+        @media (min-width: 769px) {
+          .t2c-card:focus-visible .t2c-face--back { opacity: 1; }
+          .t2c-card:focus-visible .t2c-face--front { opacity: 0; }
+        }
+        @supports selector(:has(*)) {
+          @media (min-width: 769px) {
+            .t2c-card:has(:focus-visible) .t2c-face--back { opacity: 1; }
+            .t2c-card:has(:focus-visible) .t2c-face--front { opacity: 0; }
+          }
         }
       }
 
       /* ── 앞면 메타: 01 · 2F Story · T2C 지수 (저음역 메타 / 선명한 숫자) ── */
       .t2c-rank-wrap {
         position: absolute;
-        top: 16px;
-        left: 18px;
+        top: 14px;
+        left: 14px;
         display: inline-flex;
         align-items: center;
         gap: 5px;
@@ -665,8 +702,8 @@
 
       .t2c-top-right {
         position: absolute;
-        top: 16px;
-        right: 18px;
+        top: 14px;
+        right: 14px;
         display: inline-flex;
         align-items: center;
         gap: 6px;
@@ -683,13 +720,13 @@
         position: relative;
         z-index: 2;
         flex: 0 0 auto;
-        padding: 0 18px 17px;
+        padding: 0 14px 13px;
         min-width: 0;
       }
       .t2c-front-name {
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 500;
-        line-height: 1.4;
+        line-height: 1.38;
         letter-spacing: -0.01em;
         color: var(--t2c-text);
         word-break: keep-all;
@@ -698,7 +735,7 @@
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
-        margin-bottom: 5px;
+        margin-bottom: 4px;
       }
       .t2c-score {
         display: inline-flex;
@@ -708,13 +745,13 @@
         white-space: nowrap;
       }
       .t2c-score .t2c-score-label {
-        font-size: 11px;
+        font-size: 10.5px;
         font-weight: 400;
         letter-spacing: 0.01em;
         color: var(--t2c-meta);
       }
       .t2c-score .t2c-score-num {
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 600;
         font-variant-numeric: tabular-nums;
         letter-spacing: 0.02em;
@@ -730,7 +767,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 46px 20px 10px;
+        padding: 40px 14px 8px;
         overflow: hidden;
       }
       .t2c-img-wrap img {
@@ -762,10 +799,11 @@
 
       /* ── 뒷면 (에디토리얼 정보) ── */
       .t2c-back-top {
+        flex: 0 0 auto;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 600;
         font-variant-numeric: tabular-nums;
         letter-spacing: 0.02em;
@@ -777,12 +815,17 @@
         align-items: center;
         gap: 5px;
       }
+      /* 넘버 바로 아래 ~ 브랜드명 바로 위 사이의 남은 높이를 전부 채우는 상품 썸네일
+         (좌측 하단 기준 정렬 — 브랜드명과 같은 좌측 엣지에 붙는 에디토리얼 배치) */
       .t2c-back-thumb {
         flex: 1 1 auto;
-        min-height: 0;
+        min-height: 76px;
+        width: 100%;
         display: flex;
-        align-items: center;
-        justify-content: center;
+        align-items: flex-end;
+        justify-content: flex-start;
+        padding: 8px 0 10px;
+        overflow: hidden;
         transform: translateY(34px) scale(1.38);
         opacity: 0;
         transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, opacity 0.32s ease 0.12s;
@@ -791,71 +834,72 @@
       }
       .t2c-back-thumb img {
         display: block;
-        height: 92px;
-        max-height: 100%;
         width: auto;
-        max-width: 62%;
+        height: auto;
+        max-width: 100%;
+        max-height: 100%;
         object-fit: contain;
+        object-position: left bottom;
       }
-      /* 좁은 데스크톱(카드 뒷면 여유 < 92px)에서는 썸네일 숨김 — 본문 겹침 방지 */
-      @media (max-width: 960px) {
+      /* 좁은 3단(769~860px, 카드 폭 < 245px)에서는 썸네일 여유가 부족해 숨김 — 본문 겹침 방지 */
+      @media (max-width: 860px) {
         .t2c-back-thumb { display: none; }
       }
-      .t2c-back-body { margin-top: auto; min-width: 0; }
+      .t2c-back-body { flex: 0 0 auto; margin-top: auto; min-width: 0; }
       .t2c-brand {
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 500;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.07em;
         text-transform: uppercase;
         line-height: 1.3;
         color: var(--t2c-back-muted);
-        margin-bottom: 4px;
+        margin-bottom: 3px;
         overflow-wrap: anywhere;
       }
       .t2c-name {
-        font-size: 16px;
+        font-size: 14px;
         font-weight: 700;
-        line-height: 1.32;
+        line-height: 1.3;
         letter-spacing: -0.01em;
         color: #ffffff;
-        margin-bottom: 6px;
+        margin-bottom: 4px;
         word-break: keep-all;
         overflow-wrap: anywhere;
       }
       .t2c-price {
         display: inline-flex;
         align-items: baseline;
-        gap: 5px;
-        font-size: 13px;
+        gap: 4px;
+        font-size: 12px;
         font-weight: 500;
         font-variant-numeric: tabular-nums;
         line-height: 1.3;
         color: #eeeeee;
       }
       .t2c-price .t2c-price-label {
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 400;
         letter-spacing: 0.02em;
         color: var(--t2c-meta);
       }
       .t2c-comment {
-        margin-top: 7px;
-        font-size: 12px;
+        margin-top: 5px;
+        font-size: 11px;
         line-height: 1.45;
         color: var(--t2c-back-comment);
         word-break: keep-all;
         overflow-wrap: anywhere;
       }
       .t2c-tip {
-        margin-top: 5px;
-        font-size: 10.5px;
+        margin-top: 4px;
+        font-size: 10px;
         line-height: 1.4;
         color: #999999;
         word-break: keep-all;
         overflow-wrap: anywhere;
       }
       .t2c-ov-score {
-        margin-top: 7px;
+        margin-top: 5px;
         display: inline-flex;
         align-items: center;
         gap: 4px;
@@ -863,13 +907,13 @@
         white-space: nowrap;
       }
       .t2c-ov-score .t2c-ov-label {
-        font-size: 11px;
+        font-size: 10.5px;
         font-weight: 500;
         letter-spacing: 0.02em;
         color: var(--t2c-back-muted);
       }
       .t2c-ov-score .t2c-ov-num {
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 700;
         font-variant-numeric: tabular-nums;
         letter-spacing: 0.02em;
@@ -877,15 +921,16 @@
       }
       .t2c-more {
         display: inline-block;
-        margin-top: 12px;
+        margin-top: 8px;
         padding-bottom: 2px;
         border-bottom: 1px solid rgba(255, 255, 255, 0.45);
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 600;
         letter-spacing: 0.02em;
         line-height: 1.2;
         color: #ffffff;
         text-decoration: none;
+        white-space: nowrap;
         cursor: pointer;
       }
       .t2c-more:hover { border-bottom-color: #ffffff; }
@@ -1520,6 +1565,12 @@
   container.addEventListener('click', (e) => {
     const t = e.target;
     if (!(t instanceof Element)) return;
+    /* 마우스 클릭으로 포커스가 남아 카드가 뒤집힌 채 고정되지 않도록 즉시 blur
+       (키보드 조작은 e.detail === 0 이라 그대로 유지) */
+    if (e.detail > 0) {
+      const moreLink = t.closest('.t2c-more');
+      if (moreLink && typeof moreLink.blur === 'function') moreLink.blur();
+    }
     const infoBtn = t.closest('.t2c-info-btn');
     if (infoBtn) {
       e.stopPropagation();
@@ -1529,6 +1580,7 @@
       } else {
         openTooltip(infoBtn, true);
       }
+      if (e.detail > 0 && typeof infoBtn.blur === 'function') infoBtn.blur();
       return;
     }
     if (tooltipEl && !t.closest('.t2c-tooltip')) {
@@ -1663,12 +1715,14 @@
     root.className = 't2c-root' + (intro ? ' t2c-intro' : '');
 
     root.innerHTML = `
-      ${facadeRoofHtml()}
-      <div class="t2c-building">
+      <div class="t2c-facade">
+        ${facadeRoofHtml()}
         <header class="t2c-facade-sign">
           <h2 class="t2c-title">T2C DEPARTMENT</h2>
           <p class="t2c-concept">${esc(CONCEPT_HEAD)} <span class="t2c-nowrap">${esc(CONCEPT_TAIL)}</span></p>
         </header>
+      </div>
+      <div class="t2c-building">
         <div class="t2c-header">
           <div class="t2c-tabs" role="group" aria-label="층별 안내">
             <button type="button" aria-pressed="${currentFloor === 'ALL'}" class="t2c-tab ${currentFloor === 'ALL' ? 'active' : ''}" data-floor="ALL">전체</button>
@@ -1707,7 +1761,11 @@
       };
 
       card.addEventListener('click', (e) => {
-        if (!isMobileMode()) return;
+        if (!isMobileMode()) {
+          /* PC: 마우스 클릭으로 카드에 포커스가 남아 :focus-visible까지 유지되는 일 방지 */
+          if (e.detail > 0) card.blur();
+          return;
+        }
         const t = e.target;
         if (t instanceof Element && (t.closest('.t2c-more') || t.closest('.t2c-info-btn'))) return;
         openFromCard();
