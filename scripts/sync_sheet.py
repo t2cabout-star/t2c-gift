@@ -36,6 +36,7 @@
      - --dry-run: 파일을 쓰지 않고 현재 top100.json과 필드별 일치 리포트만 출력
 """
 import argparse
+import base64
 import csv
 import datetime as dt
 import hashlib
@@ -428,11 +429,13 @@ def searchad_demand(items):
         for i in range(0, len(brands), 5):
             chunk = brands[i:i + 5]
             ts = str(int(time.time() * 1000))
-            sig = hmac.new(secret.encode('utf-8'), f'{ts}.GET.{uri}'.encode('utf-8'), hashlib.sha256).hexdigest()
+            # 공식 규격: X-Signature = base64(HMAC-SHA256(secret, "{ts}.GET.{uri}")), 헤더 X-Customer
+            sig = base64.b64encode(hmac.new(
+                secret.encode('utf-8'), f'{ts}.GET.{uri}'.encode('utf-8'), hashlib.sha256).digest()).decode('ascii')
             q = urllib.parse.urlencode({'hintKeywords': ','.join(b for _, b in chunk), 'showDetail': '1'})
             req = urllib.request.Request(
                 f'https://api.searchad.naver.com{uri}?{q}', method='GET',
-                headers={'X-Timestamp': ts, 'X-API-KEY': key, 'X-CUSTOMER-ID': cust,
+                headers={'X-Timestamp': ts, 'X-API-KEY': key, 'X-Customer': cust,
                          'X-Signature': sig, 'User-Agent': UA})
             with urllib.request.urlopen(req, timeout=30) as resp:
                 status_seen = getattr(resp, 'status', 200)
@@ -534,8 +537,9 @@ def _http_error_detail(e):
             j = json.loads(body)
             err = j.get('error', j) if isinstance(j, dict) else {}
             if isinstance(err, dict):
-                detail = str(err.get('message') or err.get('errorMessage') or '')[:80]
-                ec = err.get('errorCode') or err.get('code')
+                detail = str(err.get('message') or err.get('errorMessage') or err.get('title')
+                             or err.get('detail') or '')[:100]
+                ec = err.get('errorCode') or err.get('code') or err.get('status')
                 if ec:
                     detail = f'{detail} (code {ec})'.strip()
             else:
