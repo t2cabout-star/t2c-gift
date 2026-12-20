@@ -306,6 +306,9 @@
         border: none;
         border-bottom: 1px solid transparent;
         border-radius: 0;
+        box-shadow: none;
+        -webkit-appearance: none;
+        appearance: none;
         padding: 4px 1px 6px;
         margin: 0;
         font-family: inherit;
@@ -393,6 +396,9 @@
         margin: 0;
         border: none;
         border-radius: 50%;
+        box-shadow: none;
+        -webkit-appearance: none;
+        appearance: none;
         background: transparent;
         color: var(--t2c-text-faint);
         font-family: inherit;
