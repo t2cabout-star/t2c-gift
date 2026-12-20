@@ -10,7 +10,7 @@
   const CONCEPT_WORDS = CONCEPT_LINE.split(' ');
   const CONCEPT_TAIL = CONCEPT_WORDS.pop();
   const CONCEPT_HEAD = CONCEPT_WORDS.join(' ');
-  const INDEX_TOOLTIP_TEXT = '물건의 완성도와 선물로서의 설득력, 실제 검색·방문 데이터를 합산한 T2C의 독자 지표입니다. 데이터 흐름에 따라 매시간 달라질 수 있습니다.';
+  const INDEX_TOOLTIP_TEXT = 'T2C 지수는 제품 평가(60)와 시장 반응(40)을 결합해 산출하는 선물 지표입니다. 검색·후기·선물 언급·쇼핑 데이터를 매시간 반영해 갱신합니다.';
 
   const esc = (s) => String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
