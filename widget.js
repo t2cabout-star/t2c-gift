@@ -79,9 +79,10 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      text-decoration: none;
       color: inherit;
+      -webkit-tap-highlight-color: transparent;
     }
+    .t2c-card.t2c-has-photo { padding: 0; }
     .t2c-rank {
       position: absolute;
       top: 14px;
@@ -107,11 +108,19 @@
       justify-content: center;
       transition: transform 0.3s ease, opacity 0.3s ease;
     }
-    .t2c-img-wrap img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
+    .t2c-card.t2c-has-photo .t2c-img-wrap {
+      width: 100%;
+      height: 100%;
     }
+    .t2c-img-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 14%;
+    }
+    /* 누끼 WebP는 800x800 캔버스에 이미 사방 14% 여백이 있어 padding 0 */
+    .t2c-card.t2c-has-photo .t2c-img-wrap img { padding: 0; }
     .t2c-placeholder {
       width: 100%;
       height: 100%;
@@ -139,11 +148,13 @@
       flex-direction: column;
       justify-content: flex-end;
       opacity: 0;
+      pointer-events: none;
       transition: opacity 0.25s ease;
       z-index: 3;
     }
     .t2c-card:hover .t2c-overlay,
-    .t2c-card:focus .t2c-overlay { opacity: 1; }
+    .t2c-card:focus-within .t2c-overlay,
+    .t2c-card.is-open .t2c-overlay { opacity: 1; pointer-events: auto; }
     .t2c-card:hover .t2c-img-wrap { transform: scale(1.04); }
     .t2c-brand { font-size: 11px; letter-spacing: 0.08em; color: #aaa; margin-bottom: 4px; }
     .t2c-name { font-size: 15px; font-weight: 600; line-height: 1.35; margin-bottom: 8px; }
@@ -158,17 +169,25 @@
       font-weight: 600;
       letter-spacing: 0.02em;
       color: #fff;
+      text-decoration: none;
+      cursor: pointer;
     }
+    .t2c-more:hover { border-bottom-color: #fff; }
   `;
   document.head.appendChild(style);
 
+  const isTouch = !!(window.matchMedia && window.matchMedia('(hover: none)').matches);
   let allItems = [];
   let currentFloor = 'ALL';
+
+  function imgUrl(image) {
+    return /^https?:\/\//i.test(image) ? image : `${baseUrl}/${String(image).replace(/^\/+/, '')}`;
+  }
 
   function cardInner(item, idx) {
     const rank = String(idx + 1).padStart(2, '0');
     const media = item.image
-      ? `<img src="${esc(baseUrl)}/${esc(item.image)}" alt="${esc(item.name)}" loading="lazy">`
+      ? `<img src="${esc(imgUrl(item.image))}" alt="${esc(item.brand)} ${esc(item.name)}" loading="lazy" decoding="async">`
       : `<div class="t2c-placeholder">${esc(item.brand)}</div>`;
     return `
       <span class="t2c-rank">${rank}</span>
@@ -178,10 +197,21 @@
         <div class="t2c-brand">${esc(item.brand)}</div>
         <div class="t2c-name">${esc(item.name)}</div>
         ${item.price ? `<div class="t2c-price">${esc(item.price)}</div>` : ''}
-        ${item.url ? `<div class="t2c-more">자세히 보기 →</div>` : ''}
+        ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">자세히 보기 →</a>` : ''}
       </div>
     `;
   }
+
+  function closeOpenCards() {
+    container.querySelectorAll('.t2c-card.is-open').forEach(c => c.classList.remove('is-open'));
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = e.target;
+    if (!(target instanceof Element) || !target.closest('#t2c-gift-dept .t2c-card')) {
+      closeOpenCards();
+    }
+  });
 
   function render(updatedAt) {
     const filtered = currentFloor === 'ALL'
@@ -202,19 +232,29 @@
         </div>
       </div>
       <div class="t2c-grid">
-        ${filtered.map((item, idx) => item.url
-          ? `<a class="t2c-card" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${cardInner(item, idx)}</a>`
-          : `<div class="t2c-card">${cardInner(item, idx)}</div>`
-        ).join('')}
+        ${filtered.map((item, idx) => `<div class="t2c-card${item.image ? ' t2c-has-photo' : ''}">${cardInner(item, idx)}</div>`).join('')}
       </div>
     `;
 
     container.querySelectorAll('.t2c-tab').forEach(btn => {
       btn.addEventListener('click', () => {
         currentFloor = btn.dataset.floor;
+        closeOpenCards();
         render(updatedAt);
       });
     });
+
+    // 모바일 터치: 카드를 탭하면 오버레이를 열고, 열린 상태에서 '자세히 보기 →'를 누르면 새 탭으로 이동
+    if (isTouch) {
+      container.querySelectorAll('.t2c-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target instanceof Element && e.target.closest('.t2c-more')) return;
+          const wasOpen = card.classList.contains('is-open');
+          closeOpenCards();
+          if (!wasOpen) card.classList.add('is-open');
+        });
+      });
+    }
   }
 
   fetch(`${baseUrl}/top100.json?t=${Date.now()}`)
