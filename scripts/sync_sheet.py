@@ -424,42 +424,89 @@ def searchad_demand(items):
         vols = {}
         uri = '/keywordstool'
         brands = [(it['sheet_no'], it['brand'].strip()) for it in items if it['brand'].strip()]
+
+        def _sa_key(s):
+            # 검색광고 API 규칙: hintKeywords에 공백·특수문자 불가, relKeyword는 공백 제거·영문 대문자로 반환
+            return re.sub(r'[^\w]', '', str(s)).lower()
+
+        # 브랜드 중복 제거(예: LUSH·AESOP 여러 품목) 후 5개씩 묶어 조회
+        uniq = {}
+        for _, b in brands:
+            k = _sa_key(b)
+            if k and k not in uniq:
+                uniq[k] = re.sub(r'[^\w]', '', str(b))
+        keys = list(uniq)
+
+        def _sa_call(klist):
+            for attempt in range(3):
+                ts = str(int(time.time() * 1000))
+                # 공식 규격: X-Signature = base64(HMAC-SHA256(secret, "{ts}.GET.{uri}")), 헤더 X-Customer
+                sig = base64.b64encode(hmac.new(
+                    secret.encode('utf-8'), f'{ts}.GET.{uri}'.encode('utf-8'), hashlib.sha256).digest()).decode('ascii')
+                q = urllib.parse.urlencode({'hintKeywords': ','.join(uniq[k] for k in klist), 'showDetail': '1'})
+                req = urllib.request.Request(
+                    f'https://api.searchad.naver.com{uri}?{q}', method='GET',
+                    headers={'X-Timestamp': ts, 'X-API-KEY': key, 'X-Customer': cust,
+                             'X-Signature': sig, 'User-Agent': UA})
+                try:
+                    with urllib.request.urlopen(req, timeout=30) as resp:
+                        return getattr(resp, 'status', 200), json.loads(resp.read().decode('utf-8', errors='replace'))
+                except urllib.error.HTTPError as e:
+                    if e.code == 429 and attempt < 2:
+                        time.sleep(1.0 + attempt)
+                        continue
+                    raise
+            raise RuntimeError('SearchAd 429 재시도 초과')
+
         by_brand = {}
         status_seen = 200
-        for i in range(0, len(brands), 5):
-            chunk = brands[i:i + 5]
-            ts = str(int(time.time() * 1000))
-            # 공식 규격: X-Signature = base64(HMAC-SHA256(secret, "{ts}.GET.{uri}")), 헤더 X-Customer
-            sig = base64.b64encode(hmac.new(
-                secret.encode('utf-8'), f'{ts}.GET.{uri}'.encode('utf-8'), hashlib.sha256).digest()).decode('ascii')
-            q = urllib.parse.urlencode({'hintKeywords': ','.join(b for _, b in chunk), 'showDetail': '1'})
-            req = urllib.request.Request(
-                f'https://api.searchad.naver.com{uri}?{q}', method='GET',
-                headers={'X-Timestamp': ts, 'X-API-KEY': key, 'X-Customer': cust,
-                         'X-Signature': sig, 'User-Agent': UA})
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                status_seen = getattr(resp, 'status', 200)
-                res = json.loads(resp.read().decode('utf-8', errors='replace'))
-            for kw in res.get('keywordList', []):
-                name = str(kw.get('relKeyword', '')).replace(' ', '').lower()
-                pc = kw.get('monthlyPcQcCnt', 0)
-                mo = kw.get('monthlyMobileQcCnt', 0)
-                def _n(x):
-                    return 0 if isinstance(x, str) and '<' in x else (int(x) if str(x).isdigit() else 0)
-                vol = _n(pc) + _n(mo)
-                by_brand.setdefault(name, vol)
+        calls = 0
+        for i in range(0, len(keys), 5):
+            chunk = keys[i:i + 5]
+            batches = []
+            try:
+                status_seen, res = _sa_call(chunk)
+                calls += 1
+                batches.append(res)
+            except urllib.error.HTTPError as e:
+                if e.code != 400:
+                    raise
+                # 400: 묶음에 문제 있는 키워드가 섞였을 때 → 낱개로 재시도해 나머지는 살림
+                log(f'[warn] SearchAd 400 묶음({len(chunk)}개) → 낱개 재시도: {_http_error_detail(e)}')
+                for k in chunk:
+                    try:
+                        status_seen, r1 = _sa_call([k])
+                        calls += 1
+                        batches.append(r1)
+                    except urllib.error.HTTPError as e2:
+                        if e2.code in (401, 403):
+                            raise
+                        log(f'[warn] SearchAd 키워드 건너뜀: {_http_error_detail(e2)}')
+                    except Exception as e2:  # noqa: BLE001
+                        log(f'[warn] SearchAd 키워드 건너뜀: {type(e2).__name__}: {str(e2)[:80]}')
+                    time.sleep(0.15)
+            for res in batches:
+                for kw in res.get('keywordList', []):
+                    name = _sa_key(kw.get('relKeyword', ''))
+                    pc = kw.get('monthlyPcQcCnt', 0)
+                    mo = kw.get('monthlyMobileQcCnt', 0)
+
+                    def _n(x):
+                        return 0 if isinstance(x, str) and '<' in x else (int(x) if str(x).isdigit() else 0)
+                    by_brand.setdefault(name, _n(pc) + _n(mo))
             time.sleep(0.2)
         for no, brand in brands:
-            vol = by_brand.get(brand.replace(' ', '').lower(), 0)
+            vol = by_brand.get(_sa_key(brand), 0)
             vols[no] = vol
             out[no] = round(min(1.0, math.log1p(vol) / math.log1p(30000.0)), 4)
         nz = sum(1 for v in vols.values() if v > 0)
         _cache_save(path, {'fetched_at': dt.datetime.now(KST).isoformat(timespec='seconds'),
-                           'source': 'naver_searchad', 'http_status': status_seen,
+                           'source': 'naver_searchad', 'http_status': status_seen, 'api_calls': calls,
+                           'brands_queried': len(keys),
                            'volumes': {str(k): v for k, v in vols.items()},
                            'items': {str(k): v for k, v in out.items()}})
         log(f'[info] 네이버 검색광고(SearchAd · 참고) 실측 성공: HTTP {status_seen} · '
-            f'비영 {nz}/{len(brands)} · 최대 월간검색수 {max(vols.values(), default=0):,}')
+            f'비영 {nz}/{len(brands)} · 최대 월간검색수 {max(vols.values(), default=0):,} · 호출 {calls}회')
         return out
     except urllib.error.HTTPError as e:
         log(f'[warn] 네이버 검색광고(SearchAd · 참고 지표 · 점수 미반영) 실패: {_http_error_detail(e)}')
