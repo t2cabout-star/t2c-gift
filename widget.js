@@ -737,6 +737,7 @@
         cursor: pointer;
       }
       .t2c-more:hover { border-bottom-color: #ffffff; }
+      .t2c-more:focus { color: #ffffff; }
       .t2c-more:focus-visible {
         outline: 1.5px solid #ffffff;
         outline-offset: 3px;
@@ -834,6 +835,7 @@
       .t2c-modal-close:focus {
         outline: none;
         background: transparent;
+        border-color: rgba(255, 255, 255, 0.22);
         color: #dddddd;
       }
       .t2c-modal-close:focus-visible {
