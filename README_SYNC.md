@@ -79,3 +79,11 @@ GitHub ▸ **Actions ▸ sync-t2c-gift ▸ Run workflow** (`workflow_dispatch`) 
 python3 scripts/sync_sheet.py --sheet-json sheet1.json --score-json score.json --dry-run
 # → 현재 top100.json과 필드별 일치 리포트(JSON)만 출력하고 파일은 쓰지 않음
 ```
+
+## 배포 메모 — Cloudflare Pages와 스킵 지시문
+
+Cloudflare Pages Git 연동은 커밋 메시지에 `[skip ci]` 계열 스킵 지시문이 들어 있으면 해당 푸시의 배포를 **건너뜁니다**.
+매시 자동 동기화 봇 커밋(`chore(sync): top100.json 자동 동기화 [skip ci]`)은 그래서 Pages에 배포되지 않습니다.
+`top100.json`이 바뀐 봇 커밋 뒤에는 스킵 지시문이 없는 커밋(문서·코드 변경)을 한 번 푸시하거나
+Pages 대시보드에서 별도로 배포해야 실사이트(`https://t2c-gift.pages.dev`, `https://text2context.com/gift/`)에 반영됩니다.
+(동기화 워크플로 트리거는 `schedule`·`workflow_dispatch`뿐이라 봇 커밋에서 스킵 지시문을 빼도 GitHub Actions 루프는 생기지 않습니다.)
