@@ -1,38 +1,44 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""T2C 선물 백화점 — 구글 시트(`시트1` + `평가 채점표`) → top100.json 자동 동기화.
+"""T2C 선물 백화점 — 구글 시트(`시트1` + `평가 채점표`) → top100.json 자동 동기화 (T2C 지수 v2 · LIVE).
 
 동작 개요
   1) 시트 읽기
      - GOOGLE_SHEETS_CREDENTIALS_JSON(서비스 계정)이 있으면 Sheets API로 읽기
      - 없거나 실패하면 공개 시트 CSV export(gviz)로 fallback (시트가 '링크가 있는 모든 사용자 보기'일 때)
      - 로컬 검증용: --sheet-json / --score-json 파일로 대체 가능
-  2) 점수 계산
+  2) 점수 계산 — T2C 지수 v2 (100점) = AI MD(60) + 외부 데이터(40)
      - AI MD 60점: 완성도(C6)·선물의 매력(D6)·수령 안전성(E6)·가격 납득도(F6) 가중치(채점표 6행에서 읽음)
        · 가격 납득도(H열)가 비어 있으면 앞 세 항목만으로 60점 만점 환산
        · 품절(시트1 K열 '현재 (일시)품절/판매정지')은 -1.5점
-     - 외부 데이터 40점 — NAVER API HUB 4종 실측 (승인 공식 · 추가 키 0원)
-       · 검색어트렌드 15점: POST https://naverapihub.apigw.ntruss.com/search-trend/v1/search
-         · 일 1회 캐시 data/datalab_cache.json (24h TTL)
-         · HUB가 401/403/404면 기존 개발자센터 https://openapi.naver.com/v1/datalab/search로 1회 fallback
-           헤더 X-Naver-Client-Id / X-Naver-Client-Secret (2027-06-30 지원 종료 예정)
-       · 블로그 후기/언급량 10점: GET /search/v1/blog?query={브랜드 제품명}&display=1
-         · 매시 캐시 data/blog_cache.json (50분 TTL)
-       · 카페 선물 언급량 10점: GET /search/v1/cafearticle?query={브랜드 제품명}+선물&display=1
-         · 매시 캐시 data/cafe_cache.json (50분 TTL)
-       · 쇼핑인사이트 카테고리 클릭 트렌드 5점: POST /shopping/v1/categories
-         · 일 1회 캐시 data/shopping_cache.json (24h TTL)
-         · 시트1 F열 분류 경로 → 네이버 쇼핑 분야 코드(cat_id) 매핑 · 최근 30일 중 최근 7일 평균 ratio/100
-       · 네이버 API HUB 공통 헤더 X-NCP-APIGW-API-KEY-ID / X-NCP-APIGW-API-KEY
-         (환경변수 NAVER_DATALAB_CLIENT_ID / NAVER_DATALAB_CLIENT_SECRET 재사용 · 키 값은 절대 로그에 찍지 않음)
-       · 각 항목은 101개 품목 기준 부드럽게 0..1 정규화(백분위 순위 50% + log 규모 50%)해
-         1개 거대 브랜드가 나머지를 0으로 누르지 않게 함
+     - 외부 데이터 40점 — NAVER API HUB 실측 (추가 키·비용 0원, 공통 헤더 X-NCP-APIGW-API-KEY-ID / API-KEY)
+       1) 층별 검색어트렌드 12점: POST /search-trend/v1/search · 일 1회 캐시 data/datalab_cache.json (24h)
+          · 401/403/404면 기존 openapi.naver.com/v1/datalab/search로 1회 fallback
+          · 같은 층(1F Daily / 2F Story / 3F Moment) 안에서만 0.5·midrank + 0.5·log1p 정규화
+       2) 층별 선물 언급량 12점: 매시 캐시
+          = 카페 선물 글 수(GET /search/v1/cafearticle "{브랜드 제품명} 선물" total, data/cafe_cache.json)
+            + 블로그 선물 클린 추정 수(blog_gift_total × 클린 표본 비율, data/blog_gift_cache.json)
+          · 같은 층 안에서 정규화
+       3) 선물친화도 6점: 베이즈 스무딩 비율 → 101개 전체 0..1 정규화
+          · raw = 카페 선물 글 수 + 블로그 선물 클린 추정 수
+          · gift_mentions_capped = min(raw, blog_total)  (100% 초과 비율 방지)
+          · p0 = Σ capped ÷ Σ blog_total (blog_total >= 30 품목) → 0.05~0.5로 clip · m = AFFINITY_M(50)
+          · smoothed_rate = (gift_mentions_capped + m·p0) / (blog_total + m)
+       4) 클린 만족도 4점: GET /search/v1/blog "{브랜드 제품명} 선물" display=30&sort=sim 표본 30건
+          · title+description(HTML 태그 제거)에서 광고/협찬(AD_FILTER_RE) 제외
+          · 클린 게시물에서 긍정(POS_RE)·부정(NEG_RE) 키워드 — 게시물당 최대 1회
+          · rate = (pos + α) / (pos + neg + α + β), α+β=6, α/(α+β)=전체 클린 표본 경험적 평균
+          · 점수 = rate × 4.0
+       5) 층별 블로그 후기량 6점: GET /search/v1/blog "{브랜드 제품명}" total (data/blog_cache.json, 50분 TTL)
+          · 같은 층 안에서 정규화
+       · 참고 지표(점수 미반영): 쇼핑인사이트(일 1회 캐시)·SearchAd(주 1회 캐시)는 계속 수집·기록만
        · 실패한 항목은 검색어트렌드 지수로 비례 대체, 키 없음/전부 실패면 채점표 임시 외부 점수(J열/K열) 유지
-       · GA4_PROPERTY_ID / NAVER_SEARCHAD_* 는 현재 승인 공식에서 사용하지 않음(함수만 보존)
+       · 무료 한도: 101품목 × 3검색(blog·cafe·blog 선물) × 24회 = 7,272회/일 (검색 API 25,000회/일의 29%)
   3) 출력
      - top100.json: score 내림차순(동점은 타이브레이커 N), 이전 커밋 대비 rank_delta,
        updated_at KST, comment=시트1 P열, tip=시트1 O열, url=시트1 L열, floor=1F/2F/3F
      - 영구 규칙: 점수 내림차순 상위 TOP_N(100)개만 노출 (그 아래는 제외)
+     - 최상위 debug 블록: 배점·p0·m·α·β·필터 정규식 + 101품목별 구성점수·광고 제외 수·클린 표본·만족도% (감사용)
      - --dry-run: 파일을 쓰지 않고 현재 top100.json과 필드별 일치 리포트만 출력
 """
 import argparse
@@ -41,6 +47,7 @@ import csv
 import datetime as dt
 import hashlib
 import hmac
+import html
 import io
 import json
 import math
@@ -69,9 +76,22 @@ NAVER_HUB_SEARCH_URLS = {
     'cafearticle': NAVER_HUB_BASE + '/search/v1/cafearticle',
 }
 NAVER_HUB_SHOPPING_URL = NAVER_HUB_BASE + '/shopping/v1/categories'
-EXT_WEIGHTS = {'trend': 15, 'blog': 10, 'cafe': 10, 'shopping': 5}  # 합 40점
-SEARCH_CACHE_TTL = 50 * 60        # 블로그·카페: 매시 정각 실행마다 새로 조회되도록 50분
+# T2C 지수 v2 외부 데이터 40점 배점 (합 40)
+EXT_WEIGHTS = {'trend': 12, 'gift_mentions': 12, 'affinity': 6, 'satisfaction': 4, 'blog': 6}
+SEARCH_CACHE_TTL = 50 * 60        # 블로그·카페·블로그 선물 표본: 매시 정각 실행마다 새로 조회되도록 50분
 SHOPPING_CACHE_TTL = 24 * 3600    # 쇼핑인사이트: 일 1회
+
+# T2C 지수 v2 파라미터 (코드·README_SYNC.md·top100.json debug 블록에 동일 기록)
+BLOG_GIFT_DISPLAY = 30            # "{브랜드 제품명} 선물" 블로그 표본 크기 (display=30, sort=sim)
+AFFINITY_PRIOR_MIN_BLOG = 30      # 선물친화도 사전확률 p0 산정 대상: blog_total >= 30
+AFFINITY_PRIOR_CLIP = (0.05, 0.5) # p0 클리핑 범위
+AFFINITY_M = 50                   # 베이즈 스무딩 의사표본 수 (LE LABO·TRAVELER'S·KWANGJUYO 소표본 검증 후 확정)
+SAT_PRIOR_TOTAL = 6.0             # 클린 만족도 베이즈 prior 총 가중치 α+β
+# 광고/협찬 게시물 제외 필터 (title + description, HTML 태그 제거 후)
+AD_FILTER_RE = re.compile(r'협찬|체험단|제공받아|제공받|원고료|소정의|서포터즈|유료광고|파트너스|광고|무상제공|리뷰어|기자단')
+# 클린 게시물 만족도 키워드 (게시물당 긍정·부정 각 최대 1회)
+POS_RE = re.compile(r'만족|감동|추천|인생템|최애|센스|잘샀|잘 샀|기분 좋|기분좋|완벽|예뻐|고급|좋아해|좋아하|성공적|찰떡|딱이|호평')
+NEG_RE = re.compile(r'아쉽|아쉬|별로|호불호|실망|불편|비싸|부담스럽|교환|환불|반품|불량|후회|애매')
 
 # 시트1 F열(29CM 분류 경로) → 네이버 쇼핑 분야(쇼핑인사이트 cat_id)
 NAVER_SHOPPING_CATEGORIES = {
@@ -575,6 +595,272 @@ def _normalized_index(raw, items, scale=1.0):
     return out
 
 
+def _normalized_within_floor(raw, items, scale=1.0):
+    """층별(1F Daily / 2F Story / 3F Moment) 상대 정규화 = 각 층 안에서만 _normalized_index."""
+    if not raw:
+        return None
+    floors = []
+    for it in items:
+        fl = it.get('floor') or ''
+        if fl not in floors:
+            floors.append(fl)
+    out = {}
+    for fl in floors:
+        sub = [it for it in items if (it.get('floor') or '') == fl]
+        idx = _normalized_index(raw, sub, scale=scale)
+        if not idx:
+            return None
+        out.update(idx)
+    return out
+
+
+def _plain_text(s):
+    """HTML 태그 제거 + 엔티티 해제 + 공백 정리 (블로그 title·description 분석용)."""
+    s = re.sub(r'<[^>]*>', ' ', str(s or ''))
+    s = html.unescape(s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def _blog_gift_stat(total, posts):
+    """블로그 선물 검색 응답 → 선물 언급량·클린 만족도 원카운트.
+
+    · sample_count       : 응답 표본 수(최대 30)
+    · ad_filtered_count  : AD_FILTER_RE(협찬·체험단·광고 등) 매칭으로 제외한 게시물 수
+    · clean_sample_count : 클린 표본 수 = sample_count - ad_filtered_count
+    · pos_count/neg_count: 클린 게시물 중 POS_RE/NEG_RE 매칭 수 — 게시물당 최대 1회(불리언)
+    · clean_ratio        : clean_sample_count / sample_count (표본 0이면 0)
+    · blog_gift_clean_est: total × clean_ratio (전체 블로그 선물 글의 클린 추정 수)
+    """
+    posts = list(posts or [])
+    sample = len(posts)
+    ad = clean = pos = neg = 0
+    for p in posts:
+        txt = (_plain_text(p.get('title')) + ' ' + _plain_text(p.get('description'))).strip()
+        if AD_FILTER_RE.search(txt):
+            ad += 1
+            continue
+        clean += 1
+        if POS_RE.search(txt):
+            pos += 1  # 게시물당 최대 1회
+        if NEG_RE.search(txt):
+            neg += 1
+    ratio = (clean / sample) if sample else 0.0
+    total = int(total or 0)
+    return {
+        'total': total,
+        'sample_count': sample,
+        'ad_filtered_count': ad,
+        'clean_sample_count': clean,
+        'pos_count': pos,
+        'neg_count': neg,
+        'clean_ratio': round(ratio, 4),
+        'blog_gift_clean_est': round(total * ratio, 2),
+    }
+
+
+def _cache_fetched_at(name):
+    """캐시 파일의 fetched_at 문자열 (감사용 · 없으면 None)."""
+    try:
+        obj = json.load(open(os.path.join(CACHE_DIR, name), encoding='utf-8'))
+        return obj.get('fetched_at')
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def search_blog_gift_samples(items):
+    """NAVER API HUB 블로그 수검 "{브랜드 제품명} 선물" 표본 30건 → 선물 언급량·클린 만족도 원값.
+
+    GET /search/v1/blog?query={브랜드 제품명} 선물&display=30&start=1&sort=sim&format=json
+    · 매시 캐시 data/blog_gift_cache.json (50분 TTL)
+    · 필터 정규식이 바뀌면 기존 캐시를 무시하고 새로 조회
+    실패 시 None → 블로그 선물 추정 0으로 두고(카페 선물만 사용)·만족도는 검색어트렌드로 대체
+    """
+    cid = os.environ.get('NAVER_DATALAB_CLIENT_ID', '').strip()
+    csec = os.environ.get('NAVER_DATALAB_CLIENT_SECRET', '').strip()
+    if not (cid and csec):
+        log('[info] NAVER API HUB 블로그 선물 표본: 키 없음 → 건너뜀')
+        return None
+    cached, path = _cache_load('blog_gift_cache.json', SEARCH_CACHE_TTL)
+    if (cached and cached.get('items')
+            and cached.get('ad_filter_re') == AD_FILTER_RE.pattern
+            and cached.get('pos_re') == POS_RE.pattern
+            and cached.get('neg_re') == NEG_RE.pattern):
+        nz = sum(1 for v in cached['items'].values() if v.get('total'))
+        log(f'[info] 블로그 선물 표본 캐시 사용 ({cached.get("fetched_at")}, HTTP {cached.get("http_status")}, '
+            f'비영 {nz}/{len(cached["items"])})')
+        return {int(k): v for k, v in cached['items'].items()}
+    url = NAVER_HUB_SEARCH_URLS['blog']
+    headers = {'X-NCP-APIGW-API-KEY-ID': cid, 'X-NCP-APIGW-API-KEY': csec, 'User-Agent': UA}
+    out = {}
+    errors = 0
+    consec_err = 0
+    status_seen = 200
+    t0 = time.time()
+    for it in items:
+        q = _item_query(it, '선물')
+        qs = urllib.parse.urlencode({'query': q, 'display': BLOG_GIFT_DISPLAY,
+                                     'start': 1, 'sort': 'sim', 'format': 'json'})
+        last_err = None
+        res = None
+        for attempt in range(2):
+            try:
+                req = urllib.request.Request(f'{url}?{qs}', headers=headers)
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    status_seen = getattr(resp, 'status', 200)
+                    res = json.loads(resp.read().decode('utf-8', errors='replace'))
+                last_err = None
+                break
+            except urllib.error.HTTPError as e:
+                status_seen = e.code
+                last_err = _http_error_detail(e)
+                if e.code in (429, 500, 502, 503, 504) and attempt < 1:
+                    time.sleep(1.0)
+                    continue
+                break
+            except Exception as e:  # noqa: BLE001
+                last_err = f'{type(e).__name__}: {str(e)[:80]}'
+                if attempt < 1:
+                    time.sleep(0.5)
+                    continue
+                break
+        if last_err:
+            errors += 1
+            consec_err += 1
+            if errors <= 3:
+                log(f'[warn] 블로그 선물 표본 실패 No.{it["sheet_no"]}: {last_err}')
+            if status_seen in (401, 403, 404):
+                log(f'[warn] NAVER API HUB 블로그 선물 표본 인증/경로 오류({last_err}) → '
+                    '선물 언급량은 카페만 사용·만족도는 검색어트렌드로 대체')
+                return None
+            if consec_err >= 5 or errors > len(items) * 0.2:
+                log(f'[warn] NAVER API HUB 블로그 선물 표본 연속 오류 {consec_err}건 → '
+                    '선물 언급량은 카페만 사용·만족도는 검색어트렌드로 대체')
+                return None
+            out[it['sheet_no']] = _blog_gift_stat(0, [])
+        else:
+            consec_err = 0
+            out[it['sheet_no']] = _blog_gift_stat(int((res or {}).get('total', 0) or 0),
+                                                  (res or {}).get('items') or [])
+        time.sleep(0.07)
+    if (not out or errors > len(items) * 0.2
+            or not any(v.get('total') or v.get('sample_count') for v in out.values())):
+        log(f'[warn] NAVER API HUB 블로그 선물 표본 실패({errors}/{len(items)}건 오류) → '
+            '선물 언급량은 카페만 사용·만족도는 검색어트렌드로 대체')
+        return None
+    _cache_save(path, {
+        'fetched_at': dt.datetime.now(KST).isoformat(timespec='seconds'),
+        'source': 'naver_hub_search_blog_gift', 'endpoint': '/search/v1/blog',
+        'ttl_min': SEARCH_CACHE_TTL // 60, 'http_status': status_seen,
+        'query_example': _item_query(items[0], '선물') if items else '',
+        'display': BLOG_GIFT_DISPLAY, 'sort': 'sim',
+        'ad_filter_re': AD_FILTER_RE.pattern, 'pos_re': POS_RE.pattern, 'neg_re': NEG_RE.pattern,
+        'items': {str(k): v for k, v in out.items()},
+    })
+    nz = sum(1 for v in out.values() if v.get('total'))
+    ads = sum(v.get('ad_filtered_count', 0) for v in out.values())
+    samples = sum(v.get('sample_count', 0) for v in out.values())
+    log(f'[info] NAVER API HUB 블로그 선물 표본 성공: GET /search/v1/blog HTTP {status_seen} · '
+        f'비영 {nz}/{len(items)} · 실패 {errors} · 표본 {samples}건 중 광고 {ads}건 제외 · {time.time() - t0:.1f}s')
+    return out
+
+
+def compute_satisfaction_metrics(items, bg_raw):
+    """클린 만족도 — 베이즈 스무딩 만족 비율(0..1) + 감사용 메타.
+
+    rate = (pos + α) / (pos + neg + α + β)
+      · α + β = SAT_PRIOR_TOTAL(6) · α/(α+β) = 전체 클린 표본의 경험적 평균 pos/(pos+neg)
+      · pos·neg는 클린 게시물 1건당 최대 1회
+      · 점수 = rate × 4.0 (0..4, 직접 해석 가능)
+    반환: {'rates': {no: 0..1}, 'items': {no: 원카운트+satisfaction_pct+rate}, 'meta': {...}} 또는 None
+    """
+    if not bg_raw:
+        return None
+    tot_pos = sum(int(v.get('pos_count', 0)) for v in bg_raw.values())
+    tot_neg = sum(int(v.get('neg_count', 0)) for v in bg_raw.values())
+    empirical = (tot_pos / (tot_pos + tot_neg)) if (tot_pos + tot_neg) else 0.5
+    alpha = SAT_PRIOR_TOTAL * empirical
+    beta = SAT_PRIOR_TOTAL * (1.0 - empirical)
+    rates = {}
+    per_item = {}
+    for it in items:
+        no = it['sheet_no']
+        v = dict(bg_raw.get(no) or _blog_gift_stat(0, []))
+        pos = int(v.get('pos_count', 0))
+        neg = int(v.get('neg_count', 0))
+        rate = (pos + alpha) / (pos + neg + alpha + beta)
+        rates[no] = round(rate, 4)
+        v['satisfaction_rate'] = round(rate, 4)
+        v['satisfaction_pct'] = round(rate * 100, 1)
+        per_item[no] = v
+    meta = {
+        'prior_total': SAT_PRIOR_TOTAL,
+        'empirical_mean': round(empirical, 4),
+        'alpha': round(alpha, 4), 'beta': round(beta, 4),
+        'total_pos': tot_pos, 'total_neg': tot_neg,
+        'total_samples': sum(int(v.get('sample_count', 0)) for v in bg_raw.values()),
+        'total_ad_filtered': sum(int(v.get('ad_filtered_count', 0)) for v in bg_raw.values()),
+        'total_clean_samples': sum(int(v.get('clean_sample_count', 0)) for v in bg_raw.values()),
+    }
+    return {'rates': rates, 'items': per_item, 'meta': meta}
+
+
+def compute_affinity_index(items, blog_raw, cafe_raw, bg_raw):
+    """선물친화도 — 베이즈 스무딩 비율 → 101개 전체 0..1 정규화 + 감사용 메타.
+
+    raw_mentions        = cafe_gift_total + blog_gift_clean_est
+    gift_mentions_capped= min(raw_mentions, blog_total)        # 100% 초과 비율 방지
+    p0                  = clip(Σ capped / Σ blog_total, 0.05, 0.5)  # blog_total >= 30 품목
+    smoothed_rate       = (capped + m·p0) / (blog_total + m)   # m = AFFINITY_M
+    index               = _normalized_index(smoothed_rate, 101개 전체, scale=1.0) → ×6점
+    """
+    if blog_raw is None:
+        return None
+    m = AFFINITY_M
+    cafe_raw = cafe_raw or {}
+    bg_raw = bg_raw or {}
+    cap_num = {}
+    raw_num = {}
+    blog_tot = {}
+    for it in items:
+        no = it['sheet_no']
+        bt = max(0, int(blog_raw.get(no, 0) or 0))
+        cg = max(0, int(cafe_raw.get(no, 0) or 0))
+        bge = max(0.0, float((bg_raw.get(no) or {}).get('blog_gift_clean_est', 0.0) or 0.0))
+        raw_mentions = cg + bge
+        raw_num[no] = raw_mentions
+        cap_num[no] = min(raw_mentions, bt) if bt > 0 else 0.0
+        blog_tot[no] = bt
+    elig = [it['sheet_no'] for it in items if blog_tot[it['sheet_no']] >= AFFINITY_PRIOR_MIN_BLOG]
+    p_sum = sum(cap_num[no] for no in elig)
+    b_sum = sum(blog_tot[no] for no in elig)
+    raw_p0 = (p_sum / b_sum) if b_sum > 0 else 0.1
+    p0 = max(AFFINITY_PRIOR_CLIP[0], min(AFFINITY_PRIOR_CLIP[1], raw_p0))
+    smoothed = {}
+    for it in items:
+        no = it['sheet_no']
+        smoothed[no] = (cap_num[no] + m * p0) / (blog_tot[no] + m)
+    idx = _normalized_index(smoothed, items, scale=1.0)
+    per_item = {}
+    for it in items:
+        no = it['sheet_no']
+        bt = blog_tot[no]
+        per_item[no] = {
+            'blog_total': bt,
+            'raw_mentions': round(raw_num[no], 2),
+            'gift_mentions_capped': round(cap_num[no], 2),
+            'raw_affinity_pct': round((raw_num[no] / bt) * 100.0, 1) if bt else 0.0,
+            'smoothed_affinity_pct': round(smoothed[no] * 100.0, 1),
+            'affinity_index': idx[no] if idx else 0.0,
+        }
+    meta = {
+        'm': m, 'p0_raw': round(raw_p0, 4), 'p0': round(p0, 4),
+        'prior_blog_min': AFFINITY_PRIOR_MIN_BLOG, 'clip': list(AFFINITY_PRIOR_CLIP),
+        'prior_items': len(elig),
+        'formula': 'smoothed=(min(cafe_gift+blog_gift_clean_est, blog_total)+m*p0)/(blog_total+m)',
+    }
+    return {'index': idx, 'items': per_item, 'meta': meta}
+
+
 def _http_error_detail(e):
     """HTTPError → 'HTTP 401 · Authentication Failed' (본문 짧게, 키·헤더는 절대 읽지 않음)."""
     detail = ''
@@ -884,8 +1170,15 @@ def parse_sheet1(sheet_rows):
 
 # ────────────────────────────── 점수 계산 & 빌드 ──────────────────────────────
 def build_items(sheet_items, score_map, weights, ext_idx):
-    """ext_idx: {'trend','blog','cafe','shopping': {sheet_no: 0..1} 또는 None} → 없으면 채점표 임시값 유지."""
+    """T2C 지수 v2 = AI MD(60) + 외부 데이터 40점.
+
+    ext_idx: {'trend','gift_mentions','affinity','satisfaction','blog': {sheet_no: 0..1} 또는 None}
+      · 실패/누락된 항목은 검색어트렌드 지수로 비례 대체
+      · 키 없음/전부 실패면 채점표 임시 외부 점수(J열·K열) 유지 (v1과 동일 동작)
+    반환: (상위 TOP_N 리스트, 101품목 전체 순위 리스트) — 전체는 debug 블록·제외 품목 감사용
+    """
     d = weights
+    comp_keys = ('trend', 'gift_mentions', 'affinity', 'satisfaction', 'blog')
     out = []
     for it in sheet_items:
         no = it['sheet_no']
@@ -904,15 +1197,18 @@ def build_items(sheet_items, score_map, weights, ext_idx):
             ai -= Decimal('1.5')
         ai_pts = round1(ai)
 
-        # 외부 데이터 40점 — 승인 공식: 검색어트렌드 15 · 블로그 10 · 카페 10 · 쇼핑인사이트 5
+        # 외부 데이터 40점 — v2: 층별 트렌드 12 · 층별 선물 언급량 12 · 선물친화도 6 · 클린 만족도 4 · 층별 블로그 6
         ext_avail = {k: v for k, v in (ext_idx or {}).items() if v}
+        comp_pts = {k: 0.0 for k in comp_keys}
         if ext_avail:
             base = ext_avail.get('trend') or next(iter(ext_avail.values()))
             ext_exact = Decimal(0)
-            for key in ('trend', 'blog', 'cafe', 'shopping'):
+            for key in comp_keys:
                 idx_map = ext_avail.get(key) or base  # 실패한 항목은 검색어트렌드 지수로 비례 대체
-                ext_exact += Decimal(str(idx_map.get(no, 0.0))) * Decimal(EXT_WEIGHTS[key])
-            ext_src = '+'.join(k for k in ('trend', 'blog', 'cafe', 'shopping') if ext_avail.get(k))
+                v = float(idx_map.get(no, 0.0) or 0.0)
+                comp_pts[key] = round(v * EXT_WEIGHTS[key], 2)
+                ext_exact += Decimal(str(v)) * Decimal(EXT_WEIGHTS[key])
+            ext_src = '+'.join(k for k in comp_keys if ext_avail.get(k))
         else:
             # 키 없음/전부 실패 → 채점표 임시 외부 점수(J열·K열) 유지 (기존 동작)
             J = sc['J'] if sc['J'] is not None else Decimal(1)
@@ -941,14 +1237,18 @@ def build_items(sheet_items, score_map, weights, ext_idx):
             'tip': it['tip'],
             'image': f'{IMAGE_BASE}/{no:02d}.webp',
             '_src': ext_src,
+            '_ai': float(ai_pts),
+            '_ext_exact': float(ext_exact),
+            '_ext_pts': float(ext_pts),
+            '_comp': comp_pts,
         })
-    # 정렬: score desc → (채점표 전체순위 O asc) → 타이브레이커 N desc → No asc
+    # 정렬: v2 score desc → (채점표 전체순위 O asc) → 타이브레이커 N desc → No asc (위젯 정렬과 동일)
     out.sort(key=lambda x: (-x['_score'], x['_O'], -x['_tie'], x['sheet_no']))
     # 영구 규칙: 상위 TOP_N(100)개만 노출
     if len(out) > TOP_N:
         dropped = ', '.join(f'No.{x["sheet_no"]} {x["brand"]} {x["name"]} ({float(x["_score"]):.1f}점)' for x in out[TOP_N:])
         log(f'[info] TOP {TOP_N} 상한 적용: 전체 {len(out)}개 중 {len(out) - TOP_N}개 제외 → {dropped}')
-    return out[:TOP_N]
+    return out[:TOP_N], out
 
 
 def image_no(it):
@@ -993,21 +1293,56 @@ def main():
         f'C6={weights["C6"]} D6={weights["D6"]} E6={weights["E6"]} F6={weights["F6"]} G6={weights["G6"]} '
         f'H6={weights["H6"]} I6={weights["I6"]}')
 
-    # 외부 데이터 40점 — NAVER API HUB 4종 실측 (추가 키·비용 0원)
+    # ── T2C 지수 v2 외부 데이터 40점 ─────────────────────────────────
+    # 1) 층별 검색어트렌드 12 — 일 1회 캐시
     dl_raw = datalab_demand(sheet_items)
-    trend_idx = _normalized_index(dl_raw, sheet_items, scale=100.0)
+    trend_idx = _normalized_within_floor(dl_raw, sheet_items, scale=100.0)
+    # 2) 층별 블로그 후기량 6 — 매시 "브랜드 제품명"
     blog_raw = search_counts(sheet_items, 'blog')
-    blog_idx = _normalized_index(blog_raw, sheet_items, scale=1.0)
+    blog_idx = _normalized_within_floor(blog_raw, sheet_items, scale=1.0)
+    # 3) 카페 선물 글 수 — 매시 "브랜드 제품명 선물" (층별 선물 언급량·선물친화도 원값)
     cafe_raw = search_counts(sheet_items, 'cafearticle')
-    cafe_idx = _normalized_index(cafe_raw, sheet_items, scale=1.0)
+    # 4) 블로그 선물 표본 30건 — 매시 "브랜드 제품명 선물" display=30 sort=sim
+    #    → 블로그 선물 클린 추정(선물 언급량·선물친화도) · 광고 필터 · 클린 만족도
+    bg_raw = search_blog_gift_samples(sheet_items)
+    sat = compute_satisfaction_metrics(sheet_items, bg_raw) if bg_raw else None
+    aff = compute_affinity_index(sheet_items, blog_raw, cafe_raw, bg_raw) if blog_raw is not None else None
+    # 5) 층별 선물 언급량 12 = 카페 선물 글 수 + 블로그 선물 클린 추정 수 (같은 층 안에서 정규화)
+    gm_raw = {}
+    if cafe_raw is not None or bg_raw is not None:
+        for it in sheet_items:
+            no = it['sheet_no']
+            cg = int((cafe_raw or {}).get(no, 0) or 0)
+            bge = float((bg_raw or {}).get(no, {}).get('blog_gift_clean_est', 0.0) or 0.0)
+            gm_raw[no] = cg + bge
+        gift_idx = _normalized_within_floor(gm_raw, sheet_items, scale=1.0)
+    else:
+        gift_idx = None
+    # 참고 지표(점수 미반영): 쇼핑인사이트 일 1회 캐시 · SearchAd 주 1회 캐시
     shop_idx = shopping_insight_index(sheet_items)
-    ext_idx = {'trend': trend_idx, 'blog': blog_idx, 'cafe': cafe_idx, 'shopping': shop_idx}
+    ext_idx = {
+        'trend': trend_idx,
+        'gift_mentions': gift_idx,
+        'affinity': aff['index'] if aff else None,
+        'satisfaction': sat['rates'] if sat else None,
+        'blog': blog_idx,
+    }
     if dl_raw:
         log(f'[info] 검색어트렌드 원값: 비영 {sum(1 for v in dl_raw.values() if v)}/{len(dl_raw)} · '
             f'최대 {max(dl_raw.values()):.4f}')
-    log(f'[info] 외부 40점: 검색어트렌드(15)={"ON" if trend_idx else "OFF"} / '
-        f'블로그(10)={"ON" if blog_idx else "OFF"} / 카페(10)={"ON" if cafe_idx else "OFF"} / '
-        f'쇼핑인사이트(5)={"ON" if shop_idx else "OFF"}')
+    log(f'[info] 외부 40점(v2): 층별 트렌드(12)={"ON" if trend_idx else "OFF"} / '
+        f'층별 선물 언급량(12)={"ON" if gift_idx else "OFF"} / 선물친화도(6)={"ON" if aff else "OFF"} / '
+        f'클린 만족도(4)={"ON" if sat else "OFF"} / 층별 블로그(6)={"ON" if blog_idx else "OFF"}')
+    if aff:
+        am = aff['meta']
+        log(f'[info] 선물친화도: p0_raw={am["p0_raw"]} → p0={am["p0"]} · m={am["m"]} · '
+            f'기준 blog>={am["prior_blog_min"]} ({am["prior_items"]}품목)')
+    if sat:
+        sm = sat['meta']
+        log(f'[info] 클린 만족도: 표본 {sm["total_samples"]}건 · 광고 제외 {sm["total_ad_filtered"]}건 · '
+            f'클린 {sm["total_clean_samples"]}건 · pos {sm["total_pos"]}/neg {sm["total_neg"]} · '
+            f'경험적 평균 {sm["empirical_mean"]} → α={sm["alpha"]} β={sm["beta"]}')
+    log(f'[info] 참고(점수 미반영): 쇼핑인사이트={"ON" if shop_idx else "OFF"}')
 
     # 참고 지표(승인 공식 40점에는 미반영): SearchAd 키 연결 여부만 실측 확인
     sa_present = all(os.environ.get(k, '').strip() for k in (
@@ -1016,7 +1351,7 @@ def main():
     log(f'[info] 참고 SearchAd(점수 미반영): 키={"있음" if sa_present else "없음"} / '
         f'실측={"ON " + str(sum(1 for v in sa_check.values() if v > 0)) + "/" + str(len(sa_check)) + " 최대 " + format(max(sa_check.values()), ".4f") if sa_check else "OFF"}')
 
-    items = build_items(sheet_items, score_map, weights, ext_idx)
+    items, ranked = build_items(sheet_items, score_map, weights, ext_idx)
     if not items:
         log('[error] 시트1에서 상품을 읽지 못했습니다.')
         return 1
@@ -1056,10 +1391,70 @@ def main():
             'updated_at': now,
             'image': it['image'],
         })
-    out = {'updated_at': now, 'items': out_items}
+
+    # 감사용 debug 블록 — 101품목 전체(제외된 101위 포함)의 v2 구성점수·필터·만족도 원값
+    debug_items = {}
+    for rank, it in enumerate(ranked, 1):
+        no = it['sheet_no']
+        bgs = (sat['items'].get(no) if sat else None) or (bg_raw or {}).get(no) or {}
+        af = (aff['items'].get(no) if aff else None) or {}
+        debug_items[str(no)] = {
+            'v2_rank': rank,
+            'excluded': rank > TOP_N,
+            'floor': it['floor'],
+            'brand': it['brand'],
+            'name': it['name'],
+            'price': it['price'],
+            'ai_md': it['_ai'],
+            'trend': it['_comp']['trend'],
+            'gift_mentions': it['_comp']['gift_mentions'],
+            'affinity': it['_comp']['affinity'],
+            'satisfaction': it['_comp']['satisfaction'],
+            'blog': it['_comp']['blog'],
+            'ext_total': round(it['_ext_exact'], 2),
+            'v2_score': float(it['_score']),
+            'blog_total': int(af.get('blog_total', (blog_raw or {}).get(no, 0) or 0)),
+            'cafe_gift_total': int((cafe_raw or {}).get(no, 0) or 0),
+            'gift_mentions_raw': round(float(gm_raw.get(no, 0.0) or 0.0), 2),
+            'blog_gift_total': int(bgs.get('total', 0) or 0),
+            'blog_gift_clean_est': float(bgs.get('blog_gift_clean_est', 0.0) or 0.0),
+            'sample_count': int(bgs.get('sample_count', 0) or 0),
+            'ad_filtered_count': int(bgs.get('ad_filtered_count', 0) or 0),
+            'clean_sample_count': int(bgs.get('clean_sample_count', 0) or 0),
+            'pos_count': int(bgs.get('pos_count', 0) or 0),
+            'neg_count': int(bgs.get('neg_count', 0) or 0),
+            'satisfaction_pct': float(bgs.get('satisfaction_pct', 0.0) or 0.0),
+            'raw_affinity_pct': af.get('raw_affinity_pct'),
+            'smoothed_affinity_pct': af.get('smoothed_affinity_pct'),
+        }
+    out = {
+        'updated_at': now,
+        'index_version': 'v2',
+        'items': out_items,
+        'debug': {
+            'formula': 'v2 = AI MD(60) + 층별 검색어트렌드(12) + 층별 선물 언급량(12) + 선물친화도(6) + 클린 만족도(4) + 층별 블로그 후기량(6)',
+            'weights': EXT_WEIGHTS,
+            'affinity': aff['meta'] if aff else None,
+            'satisfaction': sat['meta'] if sat else None,
+            'filters': {'ad': AD_FILTER_RE.pattern, 'pos': POS_RE.pattern, 'neg': NEG_RE.pattern},
+            'sources': {
+                'datalab_fetched_at': _cache_fetched_at('datalab_cache.json'),
+                'blog_fetched_at': _cache_fetched_at('blog_cache.json'),
+                'cafe_fetched_at': _cache_fetched_at('cafe_cache.json'),
+                'blog_gift_fetched_at': _cache_fetched_at('blog_gift_cache.json'),
+                'shopping_fetched_at': _cache_fetched_at('shopping_cache.json'),
+                'searchad_fetched_at': _cache_fetched_at('searchad_cache.json'),
+            },
+            'excluded': [
+                {'sheet_no': it['sheet_no'], 'brand': it['brand'], 'name': it['name'],
+                 'v2_score': float(it['_score'])} for it in ranked[TOP_N:]
+            ],
+            'items': debug_items,
+        },
+    }
 
     log(f'[info] 빌드 완료: {len(out_items)}개 · updated_at={now} · '
-        f'외부점수 {"NAVER HUB 4종 실측" if any(ext_idx.values()) else "시트 임시값 유지"}')
+        f'외부점수 {"NAVER HUB v2 실측" if any(ext_idx.values()) else "시트 임시값 유지"}')
 
     if args.dry_run:
         cmp_path = args.compare or prev_path

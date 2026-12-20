@@ -21,9 +21,9 @@ GitHub 저장소 `t2cabout-star/t2c-gift` → **Settings ▸ Secrets and variabl
 ### 선택 (외부 데이터 40점 — 없으면 시트의 임시 J·K값을 그대로 유지)
 | 시크릿 | 쓰임 | 추가 준비 |
 |---|---|---|
-| `NAVER_DATALAB_CLIENT_ID`, `NAVER_DATALAB_CLIENT_SECRET` | NAVER API HUB 4종 실측 (**같은 키 1쌍, 0원**)<br>· 검색어트렌드 15점 (`data/datalab_cache.json` · 24h)<br>· 블로그 언급량 10점 (`data/blog_cache.json` · 50분)<br>· 카페 선물 언급량 10점 (`data/cafe_cache.json` · 50분)<br>· 쇼핑인사이트 카테고리 트렌드 5점 (`data/shopping_cache.json` · 24h) | ncloud.com ▸ NAVER API HUB에서 Application 등록(검색어트렌드·쇼핑인사이트·블로그·카페 사용 체크) 후 Client ID/Secret을 이 두 시크릿에 저장 |
-| `NAVER_SEARCHAD_API_KEY`, `NAVER_SEARCHAD_SECRET`, `NAVER_SEARCHAD_CUSTOMER_ID` | 네이버 검색광고 키워드도구 월간 검색수 — **참고 지표(현재 40점 공식 미반영)** | searchad.naver.com ▸ 도구 ▸ API 사용관리. 결과는 `data/searchad_cache.json`에 **주 1회** 캐시 |
-| `GA4_PROPERTY_ID` | 현재 승인 공식에서 미사용(함수만 보존) | — |
+| `NAVER_DATALAB_CLIENT_ID`, `NAVER_DATALAB_CLIENT_SECRET` | NAVER API HUB 실측 (**같은 키 1쌍, 0원**)<br>· 층별 검색어트렌드 12점 (`data/datalab_cache.json` · 24h)<br>· 층별 블로그 후기량 6점 (`data/blog_cache.json` · 50분)<br>· 카페 선물 글 수 — 층별 선물 언급량·선물친화도 (`data/cafe_cache.json` · 50분)<br>· 블로그 선물 표본 30건 — 선물 언급량·클린 만족도 (`data/blog_gift_cache.json` · 50분)<br>· 쇼핑인사이트 (`data/shopping_cache.json` · 24h) — **참고 지표, 점수 미반영** | ncloud.com ▸ NAVER API HUB에서 Application 등록(검색어트렌드·쇼핑인사이트·블로그·카페 사용 체크) 후 Client ID/Secret을 이 두 시크릿에 저장 |
+| `NAVER_SEARCHAD_API_KEY`, `NAVER_SEARCHAD_SECRET`, `NAVER_SEARCHAD_CUSTOMER_ID` | 네이버 검색광고 키워드도구 월간 검색수 — **참고 지표(점수 미반영)** | searchad.naver.com ▸ 도구 ▸ API 사용관리. 결과는 `data/searchad_cache.json`에 **주 1회** 캐시 |
+| `GA4_PROPERTY_ID` | 현재 공식에서 미사용(함수만 보존) | — |
 
 > ⚠️ GitHub 저장소가 조직/계정 정책상 Actions에서 푸시가 막혀 있으면
 > **Settings ▸ Actions ▸ General ▸ Workflow permissions** 에서 *Read and write permissions* 를 허용해야 합니다.
@@ -33,18 +33,44 @@ GitHub ▸ **Actions ▸ sync-t2c-gift ▸ Run workflow** (`workflow_dispatch`) 
 
 ---
 
-## 점수 계산 규칙 (`scripts/sync_sheet.py`)
+## 점수 계산 규칙 — **T2C 지수 v2 (LIVE)** (`scripts/sync_sheet.py`)
+
+`AI MD (60)` + `외부 데이터 (40)` = `100점`
 
 | 구분 | 배점 | 계산 |
 |---|---|---|
-| **AI MD 60점** | 완성도 15 · 선물의 매력 20 · 수령 안전성 15 · 가격 납득도 10 | 각 `(점수−1)/4 × 가중치`. 가격 납득도가 비면 앞 세 항목으로 60점 환산. **품절 −1.5** (`시트1` K열 “현재 (일시)품절/판매정지”) |
-| **외부 데이터 40점** | 검색어트렌드 15 · 블로그 10 · 카페 10 · 쇼핑인사이트 5 | 각 API 실측값을 101개 품목 기준 부드럽게 0..1 정규화(백분위 순위 50% + log 규모 50%) 후 ×배점. 블로그 = `GET /search/v1/blog?query={브랜드 제품명}` `total`, 카페 = `GET /search/v1/cafearticle?query={브랜드 제품명} 선물` `total`, 쇼핑인사이트 = `POST /shopping/v1/categories` 최근 7일 평균 ratio÷100(시트1 F열 분류→네이버 쇼핑 분야). 실패한 항목은 검색어트렌드 지수로 비례 대체, 키 없음/전부 실패면 `시트 임시 J·K` 유지 |
+| **AI MD** | 60 | 완성도 15 · 선물의 매력 20 · 수령 안전성 15 · 가격 납득도 10 — 각 `(점수−1)/4 × 가중치`. 가격 납득도가 비면 앞 세 항목으로 60점 환산. **품절 −1.5** (`시트1` K열 “현재 (일시)품절/판매정지”) |
+| **층별 검색어트렌드** | 12 | DataLab 검색어트렌드(일 1회 캐시) → **같은 층(1F Daily·2F Story·3F Moment) 안에서만** `0.5·midrank + 0.5·log1p` 정규화 |
+| **층별 선물 언급량** | 12 | `카페 선물 글 수`(`"{브랜드 제품명} 선물"` cafearticle total) + `블로그 선물 클린 추정 수`(`"{브랜드 제품명} 선물"` blog total × 클린 표본 비율) → 층별 정규화 |
+| **선물친화도** | 6 | 베이즈 스무딩 비율 → 101개 전체 정규화. 아래 수식 참조 |
+| **클린 만족도** | 4 | 블로그 선물 표본(display=30, sort=sim) title+description → 광고 필터 → 베이즈 스무딩 만족 비율 × 4.0. 아래 수식 참조 |
+| **층별 블로그 후기량** | 6 | `"{브랜드 제품명}"` blog total(50분 캐시) → 층별 정규화 |
 
-- 외부 40점 배점(15/10/10/5)은 승인 공식으로 코드 상수 `EXT_WEIGHTS`에 고정, AI MD 가중치(C6~F6)는 `평가 채점표` 6행에서 읽습니다.
+- **정규화 공통**: `0.5·(백분위 평균순위) + 0.5·(log1p 규모/최대값)` (`_normalized_index`). 층별 지표는 각 층 안에서만 적용해 전자제품·명품 브랜드가 다른 층을 0으로 누르지 않게 함.
+- **선물친화도 (6점)**:
+  - `raw = 카페 선물 글 수 + 블로그 선물 클린 추정 수`
+  - `gift_mentions_capped = min(raw, blog_total)` — 100% 초과 비율 방지
+  - `p0 = clip( Σ gift_mentions_capped ÷ Σ blog_total , 0.05, 0.5 )` — `blog_total >= 30` 품목만 사용(통합 비율)
+  - `smoothed_rate = (gift_mentions_capped + m·p0) / (blog_total + m)`, **`m = 50`** (`AFFINITY_M`)
+  - 101개 전체 기준 `_normalized_index(smoothed_rate, scale=1.0)` → × 6점
+- **클린 만족도 (4점)**: 표본 `GET /search/v1/blog?query={브랜드 제품명} 선물&display=30&start=1&sort=sim&format=json`의 최대 30건
+  - 광고·협찬 필터(제목+요약, HTML 태그 제거 후) 매칭 게시물은 **제외**: 아래 키워드 목록
+  - 클린 게시물에서 긍정/부정 키워드 매칭 — **게시물당 긍정·부정 각 최대 1회**
+  - `rate = (pos + α) / (pos + neg + α + β)` · `α + β = 6` · `α/(α+β) = 전체 클린 표본의 경험적 평균 pos/(pos+neg)`
+  - 점수 = `rate × 4.0` (0..4 직접 해석)
+- **참고 지표(점수 미반영)**: 쇼핑인사이트(`/shopping/v1/categories`, 일 1회 캐시)·SearchAd(주 1회 캐시)는 계속 수집·기록만 함.
+- **무료 한도**: 101품목 × 3검색(blog·cafe·blog 선물) × 24회 = **7,272회/일** — 검색 API 무료 한도 25,000회/일의 **29%**. + DataLab ≈ 26회/일, 쇼핑인사이트 ≤4회/일.
+- **실패 처리**: 실패/누락된 외부 항목은 검색어트렌드 지수로 비례 대체, 키 없음/전부 실패면 `시트 임시 J·K` 유지.
+- **광고·협찬 필터 키워드 (`AD_FILTER_RE`)**: `협찬|체험단|제공받아|제공받|원고료|소정의|서포터즈|유료광고|파트너스|광고|무상제공|리뷰어|기자단`
+- **긍정 키워드 (`POS_RE`)**: `만족|감동|추천|인생템|최애|센스|잘샀|잘 샀|기분 좋|기분좋|완벽|예뻐|고급|좋아해|좋아하|성공적|찰떡|딱이|호평`
+- **부정 키워드 (`NEG_RE`)**: `아쉽|아쉬|별로|호불호|실망|불편|비싸|부담스럽|교환|환불|반품|불량|후회|애매`
+
+- 외부 40점 배점은 코드 상수 `EXT_WEIGHTS = {'trend': 12, 'gift_mentions': 12, 'affinity': 6, 'satisfaction': 4, 'blog': 6}`에 고정, AI MD 가중치(C6~F6)는 `평가 채점표` 6행에서 읽습니다.
 - 표시 반올림은 시트와 같은 half-up 1자리: `AI 소계(반올림) + 외부 소계(반올림) = 종합 점수`.
 - 정렬: `score` 내림차순 → 채점표 전체 순위(O열) 오름차순 → 타이브레이커 N.
 - `rank_delta` = 이전 커밋 `top100.json` 순위 − 새 순위 (신규 상품은 `null` → 위젯 `NEW`).
 - `url` = `시트1` L열(값이 http로 시작할 때만), `comment` = P열, `tip` = O열, `floor` = Q열의 `1F/2F/3F`.
+- `top100.json` 최상위 `debug` 블록에 배점·`p0`·`m`·`α`·`β`·필터 정규식과 101품목 전체(제외된 101위 포함)의 구성점수·`ad_filtered_count`·`clean_sample_count`·`pos_count`·`neg_count`·`satisfaction_pct`·`raw_affinity_pct`를 기록합니다(감사용, `widget.js` 미사용).
 
 ## 로컬 검증 (시트 접근 없이)
 
