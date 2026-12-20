@@ -6,7 +6,7 @@
 
   const STYLE_ID = 't2c-gift-dept-style';
   const CAPACITY = 100;
-  const CONCEPT_LINE = '“T2C 백화점은 100개의 선물만을 큐레이션합니다. 선물로서의 매력과 유저 데이터를 기반하여 제안합니다”';
+  const CONCEPT_LINE = 'T2C 백화점은 100개의 선물만을 큐레이션합니다. 선물로서의 매력과 유저 데이터를 기반하여 제안합니다';
   const CONCEPT_WORDS = CONCEPT_LINE.split(' ');
   const CONCEPT_TAIL = CONCEPT_WORDS.pop();
   const CONCEPT_HEAD = CONCEPT_WORDS.join(' ');
@@ -35,10 +35,35 @@
         --t2c-dormer-hi: rgba(255, 198, 122, 0.42);
         --t2c-dormer-mid: rgba(255, 208, 146, 0.14);
         --t2c-arch-glow: rgba(255, 208, 146, 0.20);
-        --t2c-back-fg: #f5f5f5;
-        --t2c-back-muted: #aaaaaa;
-        --t2c-back-faint: #7a7a7a;
-        --t2c-back-comment: #cccccc;
+        /* 뒷면(PC 플립 카드·모바일 상세 시트) — 라이트: 갤러리 화이트 */
+        --t2c-back-bg: #fafafa;
+        --t2c-back-bg-hover: #f4f4f4;
+        --t2c-back-hair: #e5e5e5;
+        --t2c-back-fg: #141414;
+        --t2c-back-muted: #6b6b6b;
+        --t2c-back-faint: #6b6b6b;
+        --t2c-back-comment: #3a3a3a;
+        --t2c-back-tip: #666666;
+        --t2c-back-label: #6b6b6b;
+        --t2c-back-strong: #141414;
+        --t2c-back-price: #141414;
+        --t2c-back-delta-up: #141414;
+        --t2c-back-delta-down: #666666;
+        --t2c-back-new-bg: #141414;
+        --t2c-back-new-fg: #ffffff;
+        --t2c-back-btn: #6b6b6b;
+        --t2c-back-btn-hi: #141414;
+        --t2c-back-btn-bg: rgba(0, 0, 0, 0.06);
+        --t2c-back-ring: #141414;
+        --t2c-back-more-line: #141414;
+        --t2c-sheet-bg: #ffffff;
+        --t2c-sheet-border: #e5e5e5;
+        --t2c-sheet-rule: #ececec;
+        --t2c-sheet-thumb-border: #e5e5e5;
+        --t2c-sheet-close-border: #d4d4d4;
+        --t2c-sheet-close-fg: #141414;
+        --t2c-sheet-close-active-bg: rgba(0, 0, 0, 0.06);
+        --t2c-sheet-meta: #666666;
         --t2c-tooltip-bg: #141414;
         --t2c-tooltip-fg: #f4f4f4;
         --t2c-tooltip-border: rgba(255, 255, 255, 0.14);
@@ -84,6 +109,34 @@
           --t2c-delta-new-fg: #111111;
           --t2c-facade-ink: rgba(236, 236, 236, 0.48);
           --t2c-facade-bg: #141414;
+          --t2c-back-bg: #161616;
+          --t2c-back-bg-hover: #1a1a1a;
+          --t2c-back-hair: transparent;
+          --t2c-back-fg: #f5f5f5;
+          --t2c-back-muted: #aaaaaa;
+          --t2c-back-faint: #7a7a7a;
+          --t2c-back-comment: #cccccc;
+          --t2c-back-tip: #999999;
+          --t2c-back-label: #8a8a8a;
+          --t2c-back-strong: #ffffff;
+          --t2c-back-price: #eeeeee;
+          --t2c-back-delta-up: #f3f3f3;
+          --t2c-back-delta-down: #8a8a8a;
+          --t2c-back-new-bg: #f3f3f3;
+          --t2c-back-new-fg: #111111;
+          --t2c-back-btn: #aaaaaa;
+          --t2c-back-btn-hi: #ffffff;
+          --t2c-back-btn-bg: rgba(255, 255, 255, 0.12);
+          --t2c-back-ring: rgba(255, 255, 255, 0.55);
+          --t2c-back-more-line: rgba(255, 255, 255, 0.45);
+          --t2c-sheet-bg: #161616;
+          --t2c-sheet-border: #2c2c2c;
+          --t2c-sheet-rule: rgba(255, 255, 255, 0.14);
+          --t2c-sheet-thumb-border: #2e2e2e;
+          --t2c-sheet-close-border: rgba(255, 255, 255, 0.22);
+          --t2c-sheet-close-fg: #dddddd;
+          --t2c-sheet-close-active-bg: rgba(255, 255, 255, 0.08);
+          --t2c-sheet-meta: #888888;
         }
       }
       html.t2c-dark #t2c-gift-dept {
@@ -111,6 +164,34 @@
         --t2c-delta-new-fg: #111111;
         --t2c-facade-ink: rgba(236, 236, 236, 0.48);
         --t2c-facade-bg: #141414;
+        --t2c-back-bg: #161616;
+        --t2c-back-bg-hover: #1a1a1a;
+        --t2c-back-hair: transparent;
+        --t2c-back-fg: #f5f5f5;
+        --t2c-back-muted: #aaaaaa;
+        --t2c-back-faint: #7a7a7a;
+        --t2c-back-comment: #cccccc;
+        --t2c-back-tip: #999999;
+        --t2c-back-label: #8a8a8a;
+        --t2c-back-strong: #ffffff;
+        --t2c-back-price: #eeeeee;
+        --t2c-back-delta-up: #f3f3f3;
+        --t2c-back-delta-down: #8a8a8a;
+        --t2c-back-new-bg: #f3f3f3;
+        --t2c-back-new-fg: #111111;
+        --t2c-back-btn: #aaaaaa;
+        --t2c-back-btn-hi: #ffffff;
+        --t2c-back-btn-bg: rgba(255, 255, 255, 0.12);
+        --t2c-back-ring: rgba(255, 255, 255, 0.55);
+        --t2c-back-more-line: rgba(255, 255, 255, 0.45);
+        --t2c-sheet-bg: #161616;
+        --t2c-sheet-border: #2c2c2c;
+        --t2c-sheet-rule: rgba(255, 255, 255, 0.14);
+        --t2c-sheet-thumb-border: #2e2e2e;
+        --t2c-sheet-close-border: rgba(255, 255, 255, 0.22);
+        --t2c-sheet-close-fg: #dddddd;
+        --t2c-sheet-close-active-bg: rgba(255, 255, 255, 0.08);
+        --t2c-sheet-meta: #888888;
       }
 
       #t2c-gift-dept *,
@@ -118,6 +199,21 @@
       #t2c-gift-dept *::after {
         box-sizing: border-box;
       }
+
+      /* ── 터치 탭 하이라이트 제거 (iOS Safari 등) ── */
+      #t2c-gift-dept button,
+      #t2c-gift-dept a,
+      #t2c-gift-dept .t2c-card,
+      #t2c-gift-dept [tabindex],
+      #t2c-gift-dept .t2c-tab,
+      #t2c-gift-dept .t2c-info-btn,
+      #t2c-gift-dept .t2c-more,
+      #t2c-gift-dept .t2c-modal-close,
+      #t2c-gift-dept .t2c-modal-backdrop,
+      button.t2c-theme-toggle {
+        -webkit-tap-highlight-color: transparent;
+      }
+      #t2c-gift-dept .t2c-more { text-decoration: none; }
 
       /* ── ① 백화점 파사드 (A안 파리 펜화 + 조용한 키네틱) ── */
       .t2c-root {
@@ -345,18 +441,27 @@
       }
       .t2c-tab:hover {
         color: var(--t2c-text);
+        background: transparent;
+        border-color: transparent;
         border-bottom-color: var(--t2c-meta);
+        box-shadow: none;
       }
-      .t2c-tab:focus {
+      /* 포인터 포커스 — 테마 전역 button:focus/hover의 파란 배경·테두리·아웃라인 차단 */
+      .t2c-tab:focus:not(:focus-visible) {
         outline: none;
+        box-shadow: none;
+        background: transparent;
+        border-color: transparent;
         color: var(--t2c-tab-fg);
       }
       .t2c-tab:focus-visible {
-        outline: 1.5px solid var(--t2c-focus-ring);
-        outline-offset: 4px;
+        outline: 1px solid currentColor;
+        outline-offset: 2px;
+        box-shadow: none;
       }
       .t2c-tab.active,
-      .t2c-tab.active:focus {
+      .t2c-tab.active:focus,
+      .t2c-tab.active:focus:not(:focus-visible) {
         color: var(--t2c-text);
         border-bottom-color: var(--t2c-text);
         background: transparent;
@@ -438,41 +543,48 @@
         color: var(--t2c-text);
         background: var(--t2c-surface-subtle);
       }
-      /* 테마 전역 button:focus(파란 배경) 차단 — 포커스 표시는 :focus-visible일 때만 */
-      .t2c-info-btn:focus {
+      /* 테마 전역 button:focus/hover(파란 배경·테두리) 차단 — 포커스 표시는 :focus-visible일 때만 */
+      .t2c-info-btn:focus:not(:focus-visible) {
         outline: none;
+        box-shadow: none;
         background: transparent;
+        border-color: transparent;
+        color: var(--t2c-text-faint);
       }
       .t2c-info-btn:focus-visible {
-        outline: 1.5px solid var(--t2c-focus-ring);
-        outline-offset: 1px;
+        outline: 1px solid currentColor;
+        outline-offset: 2px;
+        box-shadow: none;
         background: var(--t2c-surface-subtle);
         color: var(--t2c-text);
       }
       .t2c-face--back .t2c-info-btn,
       .t2c-modal-sheet .t2c-info-btn {
-        color: var(--t2c-back-muted);
+        color: var(--t2c-back-btn);
         background: transparent;
       }
-      .t2c-face--back .t2c-info-btn:focus,
-      .t2c-modal-sheet .t2c-info-btn:focus {
+      .t2c-face--back .t2c-info-btn:focus:not(:focus-visible),
+      .t2c-modal-sheet .t2c-info-btn:focus:not(:focus-visible) {
         outline: none;
+        box-shadow: none;
         background: transparent;
-        color: var(--t2c-back-muted);
+        border-color: transparent;
+        color: var(--t2c-back-btn);
       }
       .t2c-face--back .t2c-info-btn:hover,
       .t2c-face--back .t2c-info-btn[aria-expanded="true"],
       .t2c-modal-sheet .t2c-info-btn:hover,
       .t2c-modal-sheet .t2c-info-btn[aria-expanded="true"] {
-        color: #ffffff;
-        background: rgba(255, 255, 255, 0.12);
+        color: var(--t2c-back-btn-hi);
+        background: var(--t2c-back-btn-bg);
       }
       .t2c-face--back .t2c-info-btn:focus-visible,
       .t2c-modal-sheet .t2c-info-btn:focus-visible {
-        color: #ffffff;
-        background: rgba(255, 255, 255, 0.12);
-        outline: 1.5px solid rgba(255, 255, 255, 0.55);
-        outline-offset: 1px;
+        color: var(--t2c-back-btn-hi);
+        background: var(--t2c-back-btn-bg);
+        outline: 1px solid var(--t2c-back-ring);
+        outline-offset: 2px;
+        box-shadow: none;
       }
 
       .t2c-tooltip {
@@ -543,9 +655,15 @@
       .t2c-grid--fast .t2c-card {
         transition-duration: 0.2s;
       }
+      .t2c-card:focus:not(:focus-visible),
+      .t2c-card:active:not(:focus-visible) {
+        outline: none;
+        box-shadow: none;
+      }
       .t2c-card:focus-visible {
-        outline: 1.5px solid var(--t2c-focus-ring);
+        outline: 1px solid var(--t2c-focus-ring);
         outline-offset: -3px;
+        box-shadow: none;
       }
       @media (max-width: 768px) {
         .t2c-card { aspect-ratio: 4 / 5; cursor: pointer; }
@@ -579,9 +697,10 @@
         pointer-events: auto;
       }
       .t2c-face--back {
-        background: #161616;
+        background: var(--t2c-back-bg);
         color: var(--t2c-back-fg);
         border: none;
+        box-shadow: inset 0 0 0 1px var(--t2c-back-hair);
         transform: rotateY(180deg);
         display: flex;
         flex-direction: column;
@@ -598,7 +717,7 @@
         .t2c-card:hover .t2c-face--front,
         .t2c-card:hover .t2c-face--back { background: var(--t2c-surface-hover); }
         .t2c-card:hover .t2c-face--front { pointer-events: none; }
-        .t2c-card:hover .t2c-face--back { pointer-events: auto; background: #1a1a1a; }
+        .t2c-card:hover .t2c-face--back { pointer-events: auto; background: var(--t2c-back-bg-hover); }
         .t2c-card:hover .t2c-back-thumb { transform: translateY(0) scale(1); opacity: 1; }
       }
       @media (min-width: 769px) {
@@ -607,7 +726,7 @@
         .t2c-card:focus-visible .t2c-face--front,
         .t2c-card:focus-visible .t2c-face--back { background: var(--t2c-surface-hover); }
         .t2c-card:focus-visible .t2c-face--front { pointer-events: none; }
-        .t2c-card:focus-visible .t2c-face--back { pointer-events: auto; background: #1a1a1a; }
+        .t2c-card:focus-visible .t2c-face--back { pointer-events: auto; background: var(--t2c-back-bg-hover); }
         .t2c-card:focus-visible .t2c-back-thumb { transform: translateY(0) scale(1); opacity: 1; }
       }
       @supports selector(:has(*)) {
@@ -617,7 +736,7 @@
           .t2c-card:has(:focus-visible) .t2c-face--front,
           .t2c-card:has(:focus-visible) .t2c-face--back { background: var(--t2c-surface-hover); }
           .t2c-card:has(:focus-visible) .t2c-face--front { pointer-events: none; }
-          .t2c-card:has(:focus-visible) .t2c-face--back { pointer-events: auto; background: #1a1a1a; }
+          .t2c-card:has(:focus-visible) .t2c-face--back { pointer-events: auto; background: var(--t2c-back-bg-hover); }
           .t2c-card:has(:focus-visible) .t2c-back-thumb { transform: translateY(0) scale(1); opacity: 1; }
         }
       }
@@ -691,13 +810,13 @@
         letter-spacing: 0.06em;
       }
       .t2c-face--back .t2c-delta--up,
-      .t2c-modal-sheet .t2c-delta--up { color: #f3f3f3; }
+      .t2c-modal-sheet .t2c-delta--up { color: var(--t2c-back-delta-up); }
       .t2c-face--back .t2c-delta--down,
-      .t2c-modal-sheet .t2c-delta--down { color: #8a8a8a; }
+      .t2c-modal-sheet .t2c-delta--down { color: var(--t2c-back-delta-down); }
       .t2c-face--back .t2c-delta--new,
       .t2c-modal-sheet .t2c-delta--new {
-        background: #f3f3f3;
-        color: #111111;
+        background: var(--t2c-back-new-bg);
+        color: var(--t2c-back-new-fg);
       }
 
       .t2c-top-right {
@@ -861,7 +980,7 @@
         font-weight: 700;
         line-height: 1.3;
         letter-spacing: -0.01em;
-        color: #ffffff;
+        color: var(--t2c-back-strong);
         margin-bottom: 4px;
         word-break: keep-all;
         overflow-wrap: anywhere;
@@ -874,13 +993,13 @@
         font-weight: 500;
         font-variant-numeric: tabular-nums;
         line-height: 1.3;
-        color: #eeeeee;
+        color: var(--t2c-back-price);
       }
       .t2c-price .t2c-price-label {
         font-size: 10px;
         font-weight: 400;
         letter-spacing: 0.02em;
-        color: var(--t2c-meta);
+        color: var(--t2c-back-label);
       }
       .t2c-comment {
         margin-top: 5px;
@@ -894,7 +1013,7 @@
         margin-top: 4px;
         font-size: 10px;
         line-height: 1.4;
-        color: #999999;
+        color: var(--t2c-back-tip);
         word-break: keep-all;
         overflow-wrap: anywhere;
       }
@@ -917,27 +1036,49 @@
         font-weight: 700;
         font-variant-numeric: tabular-nums;
         letter-spacing: 0.02em;
-        color: #ffffff;
+        color: var(--t2c-back-strong);
       }
+      /* 뒷면 하단: T2C 지수(좌) · 자세히 보기 →(우측 하단 고정) */
+      .t2c-back-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        margin-top: 5px;
+        min-width: 0;
+      }
+      .t2c-back-foot .t2c-ov-score { margin-top: 0; min-width: 0; }
+      .t2c-back-foot .t2c-more { margin-top: 0; margin-left: auto; flex: 0 0 auto; }
       .t2c-more {
         display: inline-block;
         margin-top: 8px;
         padding-bottom: 2px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+        border-bottom: 1px solid var(--t2c-back-more-line);
         font-size: 11px;
         font-weight: 600;
         letter-spacing: 0.02em;
         line-height: 1.2;
-        color: #ffffff;
+        color: var(--t2c-back-strong);
         text-decoration: none;
         white-space: nowrap;
         cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
       }
-      .t2c-more:hover { border-bottom-color: #ffffff; }
-      .t2c-more:focus { color: #ffffff; }
+      .t2c-more:hover,
+      .t2c-more:active,
+      .t2c-more:focus {
+        color: var(--t2c-back-strong);
+        background: transparent;
+        border-bottom-color: var(--t2c-back-strong);
+        box-shadow: none;
+      }
+      .t2c-more:focus:not(:focus-visible) {
+        outline: none;
+      }
       .t2c-more:focus-visible {
-        outline: 1.5px solid #ffffff;
-        outline-offset: 3px;
+        outline: 1px solid currentColor;
+        outline-offset: 2px;
+        box-shadow: none;
       }
 
       /* ── 모바일 터치 상세 모달 (바텀시트) ── */
@@ -964,9 +1105,9 @@
         max-height: 88vh;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
-        background: #161616;
-        color: #f5f5f5;
-        border: 1px solid #2c2c2c;
+        background: var(--t2c-sheet-bg);
+        color: var(--t2c-back-fg);
+        border: 1px solid var(--t2c-sheet-border);
         border-bottom: none;
         border-radius: 18px 18px 0 0;
         padding: 18px 20px calc(22px + env(safe-area-inset-bottom, 0px));
@@ -988,7 +1129,7 @@
         height: 76px;
         flex: 0 0 auto;
         background: #ffffff;
-        border: 1px solid #2e2e2e;
+        border: 1px solid var(--t2c-sheet-thumb-border);
         border-radius: 8px;
         display: flex;
         align-items: center;
@@ -1011,10 +1152,10 @@
         flex: 0 0 auto;
         width: 34px;
         height: 34px;
-        border: 1px solid rgba(255, 255, 255, 0.22);
+        border: 1px solid var(--t2c-sheet-close-border);
         border-radius: 50%;
         background: transparent;
-        color: #dddddd;
+        color: var(--t2c-sheet-close-fg);
         font-family: inherit;
         font-size: 20px;
         line-height: 1;
@@ -1027,17 +1168,23 @@
         -webkit-appearance: none;
         appearance: none;
       }
-      .t2c-modal-close:active { background: rgba(255, 255, 255, 0.08); }
-      /* 모달 오픈 시 closeBtn.focus() → 테마 전역 button:focus 파란 배경 차단 */
-      .t2c-modal-close:focus {
+      /* 모달 오픈 시 closeBtn.focus() → 테마 전역 button:focus/hover 파란 배경·테두리 차단 */
+      .t2c-modal-close:hover,
+      .t2c-modal-close:focus:not(:focus-visible) {
         outline: none;
+        box-shadow: none;
         background: transparent;
-        border-color: rgba(255, 255, 255, 0.22);
-        color: #dddddd;
+        border-color: var(--t2c-sheet-close-border);
+        color: var(--t2c-sheet-close-fg);
+      }
+      .t2c-modal-close:active,
+      .t2c-modal-sheet .t2c-modal-close:active {
+        background: var(--t2c-sheet-close-active-bg);
       }
       .t2c-modal-close:focus-visible {
-        outline: 2px solid #ffffff;
+        outline: 1px solid currentColor;
         outline-offset: 2px;
+        box-shadow: none;
       }
       .t2c-modal-idx {
         margin-top: 14px;
@@ -1048,7 +1195,7 @@
         font-weight: 600;
         font-variant-numeric: tabular-nums;
         letter-spacing: 0.02em;
-        color: #888888;
+        color: var(--t2c-sheet-meta);
         line-height: 1;
       }
       .t2c-modal-brand {
@@ -1057,7 +1204,7 @@
         font-weight: 500;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: #aaaaaa;
+        color: var(--t2c-back-muted);
         line-height: 1.3;
         overflow-wrap: anywhere;
       }
@@ -1067,7 +1214,7 @@
         font-weight: 700;
         line-height: 1.3;
         letter-spacing: -0.01em;
-        color: #ffffff;
+        color: var(--t2c-back-strong);
         word-break: keep-all;
         overflow-wrap: anywhere;
       }
@@ -1079,14 +1226,14 @@
         font-size: 14px;
         font-weight: 500;
         font-variant-numeric: tabular-nums;
-        color: #eeeeee;
+        color: var(--t2c-back-price);
         line-height: 1.3;
       }
       .t2c-modal-price .t2c-price-label {
         font-size: 12px;
         font-weight: 400;
         letter-spacing: 0.02em;
-        color: var(--t2c-meta);
+        color: var(--t2c-back-label);
       }
       .t2c-modal-score {
         margin-top: 8px;
@@ -1095,15 +1242,15 @@
         gap: 5px;
         line-height: 1;
       }
-      .t2c-modal-score .t2c-ov-label { font-size: 12px; font-weight: 500; color: #aaaaaa; letter-spacing: 0.02em; }
-      .t2c-modal-score .t2c-ov-num { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: #ffffff; letter-spacing: 0.02em; }
+      .t2c-modal-score .t2c-ov-label { font-size: 12px; font-weight: 500; color: var(--t2c-back-muted); letter-spacing: 0.02em; }
+      .t2c-modal-score .t2c-ov-num { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--t2c-back-strong); letter-spacing: 0.02em; }
       .t2c-modal-comment {
         margin-top: 12px;
         padding-top: 12px;
-        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        border-top: 1px solid var(--t2c-sheet-rule);
         font-size: 13px;
         line-height: 1.55;
-        color: #cccccc;
+        color: var(--t2c-back-comment);
         word-break: keep-all;
         overflow-wrap: anywhere;
       }
@@ -1111,7 +1258,7 @@
         margin-top: 7px;
         font-size: 11.5px;
         line-height: 1.45;
-        color: #999999;
+        color: var(--t2c-back-tip);
         word-break: keep-all;
         overflow-wrap: anywhere;
       }
@@ -1418,8 +1565,10 @@
             ${priceHtml(item, 't2c-price')}
             ${item.comment ? `<div class="t2c-comment">${esc(item.comment)}</div>` : ''}
             ${item.tip ? `<div class="t2c-tip">Tip · ${esc(item.tip)}</div>` : ''}
-            ${score ? `<div class="t2c-ov-score"><span class="t2c-ov-label">T2C 지수</span>${infoBtnHtml()}<span class="t2c-ov-num">${score}</span></div>` : ''}
-            ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">자세히 보기 →</a>` : ''}
+            ${(score || item.url) ? `<div class="t2c-back-foot">
+              ${score ? `<div class="t2c-ov-score"><span class="t2c-ov-label">T2C 지수</span>${infoBtnHtml()}<span class="t2c-ov-num">${score}</span></div>` : ''}
+              ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">자세히 보기 →</a>` : ''}
+            </div>` : ''}
           </div>
         </div>
       </div>
