@@ -7,6 +7,9 @@
   const STYLE_ID = 't2c-gift-dept-style';
   const CAPACITY = 100;
   const CONCEPT_LINE = '100개의 선물만을 큐레이션하는 백화점입니다. 선물로서의 매력과 실제 데이터를 기반으로 제안합니다.';
+  const CONCEPT_WORDS = CONCEPT_LINE.split(' ');
+  const CONCEPT_TAIL = CONCEPT_WORDS.pop();
+  const CONCEPT_HEAD = CONCEPT_WORDS.join(' ');
   const INDEX_TOOLTIP_TEXT = '물건의 완성도와 선물로서의 설득력, 실제 검색·방문 데이터를 합산한 T2C의 독자 지표입니다. 데이터 흐름에 따라 매시간 달라질 수 있습니다.';
 
   const esc = (s) => String(s == null ? '' : s)
@@ -216,6 +219,12 @@
         color: var(--t2c-text-muted);
         word-break: keep-all;
       }
+      /* 문장 마지막 단어 + ⓘ 아이콘을 한 덩어리로 묶어 줄바꿈 시 아이콘만 떨어지지 않게 */
+      .t2c-concept .t2c-nowrap {
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+      }
       .t2c-tabs {
         display: flex;
         gap: 6px;
@@ -274,22 +283,41 @@
         color: var(--t2c-text);
         background: var(--t2c-surface-subtle);
       }
+      /* 테마 전역 button:focus(파란 배경) 차단 — 포커스 표시는 :focus-visible일 때만 */
+      .t2c-info-btn:focus {
+        outline: none;
+        background: transparent;
+      }
       .t2c-info-btn:focus-visible {
         outline: 1.5px solid var(--t2c-focus-ring);
         outline-offset: 1px;
+        background: var(--t2c-surface-subtle);
+        color: var(--t2c-text);
       }
       .t2c-face--back .t2c-info-btn,
       .t2c-modal-sheet .t2c-info-btn {
         color: var(--t2c-back-muted);
+        background: transparent;
+      }
+      .t2c-face--back .t2c-info-btn:focus,
+      .t2c-modal-sheet .t2c-info-btn:focus {
+        outline: none;
+        background: transparent;
+        color: var(--t2c-back-muted);
       }
       .t2c-face--back .t2c-info-btn:hover,
-      .t2c-face--back .t2c-info-btn:focus-visible,
       .t2c-face--back .t2c-info-btn[aria-expanded="true"],
       .t2c-modal-sheet .t2c-info-btn:hover,
-      .t2c-modal-sheet .t2c-info-btn:focus-visible,
       .t2c-modal-sheet .t2c-info-btn[aria-expanded="true"] {
         color: #ffffff;
         background: rgba(255, 255, 255, 0.12);
+      }
+      .t2c-face--back .t2c-info-btn:focus-visible,
+      .t2c-modal-sheet .t2c-info-btn:focus-visible {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.12);
+        outline: 1.5px solid rgba(255, 255, 255, 0.55);
+        outline-offset: 1px;
       }
 
       .t2c-tooltip {
@@ -656,6 +684,14 @@
         word-break: keep-all;
         overflow-wrap: anywhere;
       }
+      .t2c-tip {
+        margin-top: 5px;
+        font-size: 10.5px;
+        line-height: 1.4;
+        color: #999999;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
       .t2c-ov-score {
         margin-top: 7px;
         display: inline-flex;
@@ -847,6 +883,14 @@
         word-break: keep-all;
         overflow-wrap: anywhere;
       }
+      .t2c-modal-tip {
+        margin-top: 7px;
+        font-size: 11.5px;
+        line-height: 1.45;
+        color: #999999;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
       .t2c-modal .t2c-more { margin-top: 16px; font-size: 13px; }
 
       .t2c-error {
@@ -997,6 +1041,7 @@
             ${item.price ? `<div class="t2c-price">${esc(item.price)}</div>` : ''}
             ${soldoutBadgeHtml(item) ? `<div class="t2c-back-soldout">${soldoutBadgeHtml(item)}</div>` : ''}
             ${item.comment ? `<div class="t2c-comment">${esc(item.comment)}</div>` : ''}
+            ${item.tip ? `<div class="t2c-tip">Tip · ${esc(item.tip)}</div>` : ''}
             ${score ? `<div class="t2c-ov-score"><span class="t2c-ov-label">T2C 지수</span>${infoBtnHtml()}<span class="t2c-ov-num">${score}</span></div>` : ''}
             ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">자세히 보기 →</a>` : ''}
           </div>
@@ -1113,6 +1158,7 @@
       ${soldoutBadgeHtml(item) ? `<div class="t2c-modal-soldout">${soldoutBadgeHtml(item)}</div>` : ''}
       ${score ? `<div class="t2c-modal-score"><span class="t2c-ov-label">T2C 지수</span>${infoBtnHtml()}<span class="t2c-ov-num">${score}</span></div>` : ''}
       ${item.comment ? `<div class="t2c-modal-comment">${esc(item.comment)}</div>` : ''}
+      ${item.tip ? `<div class="t2c-modal-tip">Tip · ${esc(item.tip)}</div>` : ''}
       ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">자세히 보기 →</a>` : ''}
     `;
     if (modalPrevOverflow === null) modalPrevOverflow = document.body.style.overflow;
@@ -1256,16 +1302,16 @@
             <span class="t2c-occupancy">${allItems.length} / ${CAPACITY} 입점</span>
             ${updatedAt ? `<span class="t2c-sep" aria-hidden="true">·</span><span class="t2c-meta">${esc(updatedAt)} 기준</span>` : ''}
           </div>
-          <div class="t2c-floor-guide"><strong>FLOOR GUIDE</strong> — 1F 일상 · 2F 의미 · 3F 특별</div>
+          <div class="t2c-floor-guide"><strong>FLOOR GUIDE</strong> — 1F Daily · 2F Story · 3F Moment</div>
         </div>
       </header>
       <div class="t2c-header">
-        <p class="t2c-concept">${CONCEPT_LINE} ${infoBtnHtml()}</p>
+        <p class="t2c-concept">${esc(CONCEPT_HEAD)} <span class="t2c-nowrap">${esc(CONCEPT_TAIL)}&nbsp;${infoBtnHtml()}</span></p>
         <div class="t2c-tabs" role="group" aria-label="층별 안내">
           <button type="button" aria-pressed="${currentFloor === 'ALL'}" class="t2c-tab ${currentFloor === 'ALL' ? 'active' : ''}" data-floor="ALL">전체</button>
-          <button type="button" aria-pressed="${currentFloor === '1F'}" class="t2c-tab ${currentFloor === '1F' ? 'active' : ''}" data-floor="1F">1F 일상</button>
-          <button type="button" aria-pressed="${currentFloor === '2F'}" class="t2c-tab ${currentFloor === '2F' ? 'active' : ''}" data-floor="2F">2F 의미</button>
-          <button type="button" aria-pressed="${currentFloor === '3F'}" class="t2c-tab ${currentFloor === '3F' ? 'active' : ''}" data-floor="3F">3F 특별</button>
+          <button type="button" aria-pressed="${currentFloor === '1F'}" class="t2c-tab ${currentFloor === '1F' ? 'active' : ''}" data-floor="1F">1F Daily</button>
+          <button type="button" aria-pressed="${currentFloor === '2F'}" class="t2c-tab ${currentFloor === '2F' ? 'active' : ''}" data-floor="2F">2F Story</button>
+          <button type="button" aria-pressed="${currentFloor === '3F'}" class="t2c-tab ${currentFloor === '3F' ? 'active' : ''}" data-floor="3F">3F Moment</button>
         </div>
       </div>
       <div class="t2c-grid">
