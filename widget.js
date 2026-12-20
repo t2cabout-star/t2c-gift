@@ -246,6 +246,16 @@
         border-color: var(--t2c-border-strong);
         color: var(--t2c-text);
       }
+      /* 테마 전역 button:focus(파란 배경) 차단 */
+      .t2c-tab:focus {
+        background: transparent;
+        outline: none;
+        border-color: var(--t2c-border);
+      }
+      .t2c-tab.active:focus {
+        background: var(--t2c-tab-active-bg);
+        border-color: var(--t2c-tab-active-bg);
+      }
       .t2c-tab:focus-visible {
         outline: 2px solid var(--t2c-focus-ring);
         outline-offset: 2px;
@@ -820,6 +830,12 @@
         appearance: none;
       }
       .t2c-modal-close:active { background: rgba(255, 255, 255, 0.08); }
+      /* 모달 오픈 시 closeBtn.focus() → 테마 전역 button:focus 파란 배경 차단 */
+      .t2c-modal-close:focus {
+        outline: none;
+        background: transparent;
+        color: #dddddd;
+      }
       .t2c-modal-close:focus-visible {
         outline: 2px solid #ffffff;
         outline-offset: 2px;
