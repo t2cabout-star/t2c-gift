@@ -1,0 +1,60 @@
+name: sync-t2c-gift
+
+on:
+  schedule:
+    # 매시 정각 (UTC 기준 cron; KST 매시 정각과 동일)
+    - cron: '0 * * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-t2c-gift
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install --quiet google-auth requests
+
+      - name: Sync Google Sheet -> top100.json
+        env:
+          GOOGLE_SHEETS_CREDENTIALS_JSON: ${{ secrets.GOOGLE_SHEETS_CREDENTIALS_JSON }}
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          NAVER_DATALAB_CLIENT_ID: ${{ secrets.NAVER_DATALAB_CLIENT_ID }}
+          NAVER_DATALAB_CLIENT_SECRET: ${{ secrets.NAVER_DATALAB_CLIENT_SECRET }}
+          NAVER_SEARCHAD_API_KEY: ${{ secrets.NAVER_SEARCHAD_API_KEY }}
+          NAVER_SEARCHAD_SECRET: ${{ secrets.NAVER_SEARCHAD_SECRET }}
+          NAVER_SEARCHAD_CUSTOMER_ID: ${{ secrets.NAVER_SEARCHAD_CUSTOMER_ID }}
+        run: |
+          python3 scripts/sync_sheet.py --out top100.json --prev top100.json --allow-skip
+
+      - name: Commit & push only when changed
+        run: |
+          set -e
+          git add top100.json
+          if [ -d data ]; then git add data; fi
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋·푸시 생략"
+            exit 0
+          fi
+          git config user.name "t2c-gift-bot"
+          git config user.email "t2c-gift-bot@users.noreply.github.com"
+          git commit -m "chore(sync): top100.json 자동 동기화 [skip ci]"
+          git push
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
