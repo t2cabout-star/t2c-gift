@@ -679,30 +679,6 @@
         color: var(--t2c-meta);
         white-space: nowrap;
       }
-      .t2c-soldout-badge {
-        display: inline-flex;
-        align-items: center;
-        padding: 2px 5px;
-        border: 1px solid currentColor;
-        border-radius: 2px;
-        font-size: 10px;
-        font-weight: 500;
-        line-height: 1.2;
-        letter-spacing: 0.03em;
-        color: var(--t2c-meta);
-        background: transparent;
-        white-space: nowrap;
-        vertical-align: middle;
-      }
-      .t2c-face--back .t2c-soldout-badge,
-      .t2c-modal-sheet .t2c-soldout-badge {
-        color: #d6d6d6;
-        background: rgba(255, 255, 255, 0.06);
-        border-color: rgba(255, 255, 255, 0.32);
-      }
-      .t2c-back-soldout { margin-top: 7px; }
-      .t2c-modal-soldout { margin-top: 6px; }
-
       .t2c-front-info {
         position: relative;
         z-index: 2;
@@ -1115,7 +1091,6 @@
         .t2c-rank { font-size: 10.5px; }
         .t2c-top-right { top: 12px; right: 12px; gap: 4px; }
         .t2c-floor-badge { font-size: 10px; letter-spacing: 0; }
-        .t2c-soldout-badge { padding: 1px 4px; font-size: 9px; }
         .t2c-front-info { padding: 0 12px 13px; }
         .t2c-front-name { font-size: 12.5px; line-height: 1.38; margin-bottom: 4px; }
         .t2c-score { gap: 3px; }
@@ -1214,11 +1189,6 @@
       return '<span class="t2c-info-btn" aria-hidden="true">ⓘ</span>';
     }
     return '<button type="button" class="t2c-info-btn" aria-label="T2C 지수 안내" aria-expanded="false" aria-describedby="t2c-index-tooltip">ⓘ</button>';
-  }
-
-  function soldoutBadgeHtml(item) {
-    if (!item || item.stock_status !== 'soldout') return '';
-    return '<span class="t2c-soldout-badge">일시 품절</span>';
   }
 
   const FLOOR_LABEL = { '1F': '1F Daily', '2F': '2F Story', '3F': '3F Moment' };
@@ -1383,7 +1353,6 @@
             <span class="t2c-rank">${rank}</span>${delta}
           </div>
           <div class="t2c-top-right">
-            ${soldoutBadgeHtml(item)}
             <span class="t2c-floor-badge">${esc(floorLabel(item.floor))}</span>
           </div>
           <div class="t2c-img-wrap">${media}</div>
@@ -1402,7 +1371,6 @@
             <div class="t2c-brand">${esc(item.brand)}</div>
             <div class="t2c-name">${esc(item.name)}</div>
             ${priceHtml(item, 't2c-price')}
-            ${soldoutBadgeHtml(item) ? `<div class="t2c-back-soldout">${soldoutBadgeHtml(item)}</div>` : ''}
             ${item.comment ? `<div class="t2c-comment">${esc(item.comment)}</div>` : ''}
             ${item.tip ? `<div class="t2c-tip">Tip · ${esc(item.tip)}</div>` : ''}
             ${score ? `<div class="t2c-ov-score"><span class="t2c-ov-label">T2C 지수</span>${infoBtnHtml()}<span class="t2c-ov-num">${score}</span></div>` : ''}
@@ -1518,7 +1486,6 @@
       <div class="t2c-modal-brand">${esc(item.brand)}</div>
       <div class="t2c-modal-name" id="t2c-modal-title">${esc(item.name)}</div>
       ${priceHtml(item, 't2c-modal-price')}
-      ${soldoutBadgeHtml(item) ? `<div class="t2c-modal-soldout">${soldoutBadgeHtml(item)}</div>` : ''}
       ${score ? `<div class="t2c-modal-score"><span class="t2c-ov-label">T2C 지수</span>${infoBtnHtml()}<span class="t2c-ov-num">${score}</span></div>` : ''}
       ${item.comment ? `<div class="t2c-modal-comment">${esc(item.comment)}</div>` : ''}
       ${item.tip ? `<div class="t2c-modal-tip">Tip · ${esc(item.tip)}</div>` : ''}
