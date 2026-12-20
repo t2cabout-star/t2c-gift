@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 15:26",
+  "updated_at": "2026-12-20 16:38",
   "items": [
     {
       "no": 1,
@@ -7,9 +7,11 @@
       "brand": "TEKLA",
       "name": "핸드타월",
       "price": "75,000원",
+      "score": 85.0,
+      "sheet_rank": 2,
       "url": "https://www.29cm.co.kr/products/2879700",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/01.webp"
     },
     {
@@ -18,9 +20,11 @@
       "brand": "HELOKI",
       "name": "꼴찌토마토 인센스홀더",
       "price": "53,000원",
+      "score": 54.4,
+      "sheet_rank": 71,
       "url": "https://www.29cm.co.kr/products/2426568",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/02.webp"
     },
     {
@@ -29,9 +33,11 @@
       "brand": "FE26",
       "name": "인센스 버너",
       "price": "110,000원",
+      "score": 70.0,
+      "sheet_rank": 44,
       "url": "https://www.29cm.co.kr/products/1033075",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/03.webp"
     },
     {
@@ -40,9 +46,11 @@
       "brand": "OIMU",
       "name": "복 캔들",
       "price": "29,000원",
+      "score": 79.4,
+      "sheet_rank": 9,
       "url": "https://www.29cm.co.kr/products/1502271",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/04.webp"
     },
     {
@@ -51,9 +59,11 @@
       "brand": "OIMU",
       "name": "식물채집 책갈피",
       "price": "14,000원",
+      "score": 76.9,
+      "sheet_rank": 19,
       "url": "https://www.29cm.co.kr/products/2653078",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/05.webp"
     },
     {
@@ -62,9 +72,11 @@
       "brand": "TEAMDIVIDER",
       "name": "알약케이스",
       "price": "10,000원",
+      "score": 56.3,
+      "sheet_rank": 68,
       "url": "https://www.29cm.co.kr/products/3661041",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/06.webp"
     },
     {
@@ -73,9 +85,11 @@
       "brand": "KINTO",
       "name": "데이 오프 텀블러",
       "price": "64,000원",
+      "score": 73.8,
+      "sheet_rank": 34,
       "url": "https://www.29cm.co.kr/products/517159",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/07.webp"
     },
     {
@@ -84,9 +98,11 @@
       "brand": "KINTO",
       "name": "캐스트 드링크 비어 글라스",
       "price": "13,000원",
+      "score": 55.6,
+      "sheet_rank": 70,
       "url": "https://www.29cm.co.kr/products/447724",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/08.webp"
     },
     {
@@ -95,9 +111,11 @@
       "brand": "LOFA SEOUL",
       "name": "배 모양 문진",
       "price": "45,000원",
+      "score": 62.5,
+      "sheet_rank": 57,
       "url": "https://www.29cm.co.kr/products/1312724",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/09.webp"
     },
     {
@@ -106,9 +124,11 @@
       "brand": "TOWELOGIST",
       "name": "해피 포니 타월",
       "price": "21,000원",
+      "score": 67.5,
+      "sheet_rank": 52,
       "url": "https://www.29cm.co.kr/products/1596971",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/10.webp"
     },
     {
@@ -117,9 +137,11 @@
       "brand": "LUSH",
       "name": "마사지 바 틴 케이스",
       "price": "8,000원",
+      "score": 11.3,
+      "sheet_rank": 79,
       "url": "https://www.29cm.co.kr/products/3705072",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/11.webp"
     },
     {
@@ -128,9 +150,11 @@
       "brand": "LUSH",
       "name": "바디 스프레이",
       "price": "70,000원",
+      "score": 60.0,
+      "sheet_rank": 63,
       "url": "https://www.29cm.co.kr/products/2617052",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/12.webp"
     },
     {
@@ -139,9 +163,11 @@
       "brand": "LUSH",
       "name": "로즈 아르간 보디 컨디셔너",
       "price": "50,000원",
+      "score": 41.9,
+      "sheet_rank": 77,
       "url": "https://www.29cm.co.kr/products/2278888",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/13.webp"
     },
     {
@@ -150,9 +176,11 @@
       "brand": "LUSH",
       "name": "립 서비스 립밤",
       "price": "18,000원",
+      "score": 33.8,
+      "sheet_rank": 78,
       "url": "https://www.29cm.co.kr/products/2279708",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/14.webp"
     },
     {
@@ -161,9 +189,11 @@
       "brand": "UNS",
       "name": "베이직 밀크글라스 머그컵",
       "price": "24,000원",
+      "score": 43.8,
+      "sheet_rank": 75,
       "url": "https://www.29cm.co.kr/products/1281176",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/15.webp"
     },
     {
@@ -172,9 +202,11 @@
       "brand": "HORANG",
       "name": "커트러리 디저트 세트",
       "price": "52,000원",
+      "score": 70.0,
+      "sheet_rank": 45,
       "url": "https://www.29cm.co.kr/products/2039339",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/16.webp"
     },
     {
@@ -183,9 +215,11 @@
       "brand": "GBH",
       "name": "스테인리스 티슈케이스",
       "price": "119,000원",
+      "score": 77.5,
+      "sheet_rank": 16,
       "url": "https://www.29cm.co.kr/products/948696",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/17.webp"
     },
     {
@@ -194,9 +228,11 @@
       "brand": "GBH",
       "name": "스테인리스 텀블러",
       "price": "38,000원",
+      "score": 46.3,
+      "sheet_rank": 74,
       "url": "https://www.29cm.co.kr/products/2699626",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/18.webp"
     },
     {
@@ -205,9 +241,11 @@
       "brand": "29' HOME",
       "name": "뮤지엄아카이브 거울",
       "price": "35,000원",
+      "score": 58.8,
+      "sheet_rank": 66,
       "url": "https://www.29cm.co.kr/products/3253525",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/19.webp"
     },
     {
@@ -216,9 +254,11 @@
       "brand": "KITTYBUNNYPONY",
       "name": "해피 버니 플럼프 파우치",
       "price": "16,000원",
+      "score": 70.0,
+      "sheet_rank": 46,
       "url": "https://www.29cm.co.kr/products/579117",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/20.webp"
     },
     {
@@ -227,9 +267,11 @@
       "brand": "GBH",
       "name": "3단 자동 우양산",
       "price": "41,000원",
+      "score": 73.1,
+      "sheet_rank": 38,
       "url": "https://www.29cm.co.kr/products/1196477",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/21.webp"
     },
     {
@@ -238,9 +280,11 @@
       "brand": "LLS",
       "name": "익스텐션 3구 멀티탭",
       "price": "79,000원",
+      "score": 64.4,
+      "sheet_rank": 54,
       "url": "https://www.29cm.co.kr/products/2635615",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/22.webp"
     },
     {
@@ -249,9 +293,11 @@
       "brand": "ILKW",
       "name": "스노우맨8 포터블 무드등",
       "price": "45,000원",
+      "score": 78.1,
+      "sheet_rank": 13,
       "url": "https://www.29cm.co.kr/products/2981666",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/23.webp"
     },
     {
@@ -260,9 +306,11 @@
       "brand": "WATER TANK BASEMENT",
       "name": "워터멜론 인센스 홀더",
       "price": "32,000원",
+      "score": 58.8,
+      "sheet_rank": 67,
       "url": "https://www.29cm.co.kr/products/366905",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/24.webp"
     },
     {
@@ -271,9 +319,11 @@
       "brand": "HANAHZO",
       "name": "테라조 데일리",
       "price": "28,000원",
+      "score": 70.6,
+      "sheet_rank": 42,
       "url": "https://www.29cm.co.kr/products/242864",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/25.webp"
     },
     {
@@ -282,9 +332,11 @@
       "brand": "CROW CANYON",
       "name": "D11 머그",
       "price": "21,000원",
+      "score": 70.0,
+      "sheet_rank": 47,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/26.webp"
     },
     {
@@ -293,9 +345,11 @@
       "brand": "ARTEMIDE",
       "name": "톨로메오 마이크로 테이블 램프",
       "price": "570,000원",
+      "score": 74.4,
+      "sheet_rank": 27,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/27.webp"
     },
     {
@@ -304,9 +358,11 @@
       "brand": "ARTEMIDE",
       "name": "톨로메오 마이크로 핀자",
       "price": "440,000원",
+      "score": 74.4,
+      "sheet_rank": 28,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/28.webp"
     },
     {
@@ -315,9 +371,11 @@
       "brand": "LOGITECH",
       "name": "리프트 버티컬 무선 마우스",
       "price": "89,900원",
+      "score": 63.1,
+      "sheet_rank": 56,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/29.webp"
     },
     {
@@ -326,9 +384,11 @@
       "brand": "SABRE PARIS",
       "name": "비스트로 버터 스프레더",
       "price": "22,500원",
+      "score": 73.1,
+      "sheet_rank": 37,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/30.webp"
     },
     {
@@ -337,9 +397,11 @@
       "brand": "LEMNOS",
       "name": "케하이 벽시계",
       "price": "130,000원",
+      "score": 67.5,
+      "sheet_rank": 51,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/31.webp"
     },
     {
@@ -348,9 +410,11 @@
       "brand": "LOGITECH",
       "name": "MX 버티컬 무선 마우스",
       "price": "149,000원",
+      "score": 53.1,
+      "sheet_rank": 72,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/32.webp"
     },
     {
@@ -359,9 +423,11 @@
       "brand": "STAUB",
       "name": "베이비웍",
       "price": "292,000원",
+      "score": 76.3,
+      "sheet_rank": 23,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/33.webp"
     },
     {
@@ -370,9 +436,11 @@
       "brand": "VITRA",
       "name": "아카리 1A 테이블 램프",
       "price": "561,000원",
+      "score": 70.6,
+      "sheet_rank": 41,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/34.webp"
     },
     {
@@ -381,9 +449,11 @@
       "brand": "BALMUDA",
       "name": "더 토스터 K11B",
       "price": "339,000원",
+      "score": 83.1,
+      "sheet_rank": 5,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/35.webp"
     },
     {
@@ -392,9 +462,11 @@
       "brand": "LE LABO",
       "name": "오 드 퍼퓸 & 퍼퓨밍 핸드크림",
       "price": "94,000원",
+      "score": 85.0,
+      "sheet_rank": 3,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/36.webp"
     },
     {
@@ -403,9 +475,11 @@
       "brand": "TAMBURINS",
       "name": "미니 퍼퓸 핸드크림",
       "price": "18,500원",
+      "score": 79.4,
+      "sheet_rank": 10,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/37.webp"
     },
     {
@@ -414,9 +488,11 @@
       "brand": "NESPRESSO",
       "name": "버츄오 팝+ 머신",
       "price": "218,000원",
+      "score": 71.3,
+      "sheet_rank": 40,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/38.webp"
     },
     {
@@ -425,9 +501,11 @@
       "brand": "LUSH",
       "name": "섹스 밤 배쓰 밤",
       "price": "15,000원",
+      "score": 65.0,
+      "sheet_rank": 53,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/39.webp"
     },
     {
@@ -436,9 +514,11 @@
       "brand": "LUSH",
       "name": "인터갈락틱 배쓰 밤",
       "price": "17,000원",
+      "score": 60.0,
+      "sheet_rank": 64,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/40.webp"
     },
     {
@@ -447,9 +527,11 @@
       "brand": "BOSE",
       "name": "QC 헤드폰 2세대",
       "price": "359,000원",
+      "score": 70.6,
+      "sheet_rank": 43,
       "url": "https://www.29cm.co.kr/products/4125670",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/41.webp"
     },
     {
@@ -458,9 +540,11 @@
       "brand": "SONY",
       "name": "유선 헤드폰 MDR-3R",
       "price": "89,000원",
+      "score": 48.1,
+      "sheet_rank": 73,
       "url": "https://www.29cm.co.kr/products/4362812",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/42.webp"
     },
     {
@@ -469,9 +553,11 @@
       "brand": "STAUB",
       "name": "원형 꼬꼬떼",
       "price": "544,000원",
+      "score": 81.3,
+      "sheet_rank": 7,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/43.webp"
     },
     {
@@ -480,9 +566,11 @@
       "brand": "FUJIFILM INSTAX",
       "name": "인스탁스 미니 에보",
       "price": "320,000원",
+      "score": 75.0,
+      "sheet_rank": 26,
       "url": "https://www.29cm.co.kr/products/2167000?search_keyword=%EC%A6%89%EC%84%9D%EC%B9%B4%EB%A9%94%EB%9D%BC",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/44.webp"
     },
     {
@@ -491,9 +579,11 @@
       "brand": "LOMOGRAPHY",
       "name": "로모키노 무비카메라",
       "price": "89,000원",
+      "score": 42.5,
+      "sheet_rank": 76,
       "url": "https://www.29cm.co.kr/products/2474792?search_keyword=%EC%A6%89%EC%84%9D%EC%B9%B4%EB%A9%94%EB%9D%BC",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/45.webp"
     },
     {
@@ -502,9 +592,11 @@
       "brand": "APPLE",
       "name": "에어팟 프로 3",
       "price": "369,000원",
+      "score": 76.9,
+      "sheet_rank": 22,
       "url": "https://www.apple.com/kr/airpods-pro/",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/46.webp"
     },
     {
@@ -513,9 +605,11 @@
       "brand": "APPLE",
       "name": "애플워치 SE 3",
       "price": "369,000원",
+      "score": 70.0,
+      "sheet_rank": 48,
       "url": "https://www.apple.com/kr/apple-watch-se/",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/47.webp"
     },
     {
@@ -524,9 +618,11 @@
       "brand": "OURA",
       "name": "링 4",
       "price": "",
+      "score": 59.4,
+      "sheet_rank": 65,
       "url": "https://ouraring.com",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/48.webp"
     },
     {
@@ -535,9 +631,11 @@
       "brand": "BALMUDA",
       "name": "더 클락",
       "price": "679,000원",
+      "score": 80.0,
+      "sheet_rank": 8,
       "url": "https://www.balmuda.co.kr/the_clock/story",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/49.webp"
     },
     {
@@ -546,9 +644,11 @@
       "brand": "HIGHTIDE",
       "name": "스테인리스 안경케이스",
       "price": "33,000원",
+      "score": 55.6,
+      "sheet_rank": 69,
       "url": "https://www.29cm.co.kr/products/3553362",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/50.webp"
     },
     {
@@ -557,9 +657,11 @@
       "brand": "VERGUM MAKING",
       "name": "굿럭피쉬 액막이 명태",
       "price": "32,000원",
+      "score": 63.1,
+      "sheet_rank": 55,
       "url": "https://www.29cm.co.kr/products/3771357",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/51.webp"
     },
     {
@@ -568,9 +670,11 @@
       "brand": "FLENSTED MOBILES",
       "name": "에어플로우 17 모빌",
       "price": "70,000원",
+      "score": 61.9,
+      "sheet_rank": 59,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/52.webp"
     },
     {
@@ -579,9 +683,11 @@
       "brand": "VITRA",
       "name": "툴박스 RE",
       "price": "69,000원",
+      "score": 73.1,
+      "sheet_rank": 35,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/53.webp"
     },
     {
@@ -590,9 +696,11 @@
       "brand": "MU:DS",
       "name": "반가사유상 미니어처 Ver.3",
       "price": "65,000원",
+      "score": 91.3,
+      "sheet_rank": 1,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/54.webp"
     },
     {
@@ -601,9 +709,11 @@
       "brand": "SANTA MARIA NOVELLA",
       "name": "피렌체 1221 왁스 타블렛",
       "price": "45,000원",
+      "score": 78.1,
+      "sheet_rank": 12,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/55.webp"
     },
     {
@@ -612,9 +722,11 @@
       "brand": "DIPTYQUE",
       "name": "베이 캔들",
       "price": "110,000원",
+      "score": 74.4,
+      "sheet_rank": 29,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/56.webp"
     },
     {
@@ -623,9 +735,11 @@
       "brand": "AESOP",
       "name": "올루스 아로마틱 룸 스프레이",
       "price": "79,000원",
+      "score": 76.9,
+      "sheet_rank": 20,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/57.webp"
     },
     {
@@ -634,9 +748,11 @@
       "brand": "HARIO",
       "name": "V60 핸드드립 세트",
       "price": "35,000원",
+      "score": 60.0,
+      "sheet_rank": 62,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/58.webp"
     },
     {
@@ -645,9 +761,11 @@
       "brand": "TWG TEA",
       "name": "티백 박스",
       "price": "39,000원",
+      "score": 72.5,
+      "sheet_rank": 39,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/59.webp"
     },
     {
@@ -656,9 +774,11 @@
       "brand": "BALMUDA",
       "name": "더 팟 전기포트",
       "price": "159,000원",
+      "score": 76.3,
+      "sheet_rank": 24,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/60.webp"
     },
     {
@@ -667,9 +787,11 @@
       "brand": "LEXON",
       "name": "미나 M 무드등",
       "price": "90,000원",
+      "score": 77.5,
+      "sheet_rank": 17,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/61.webp"
     },
     {
@@ -678,9 +800,11 @@
       "brand": "NONFICTION",
       "name": "핸드 워시 & 핸드 로션",
       "price": "70,000원",
+      "score": 74.4,
+      "sheet_rank": 30,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/62.webp"
     },
     {
@@ -689,9 +813,11 @@
       "brand": "NONFICTION",
       "name": "젠틀나잇 핸드크림",
       "price": "26,000원",
+      "score": 76.9,
+      "sheet_rank": 21,
       "url": "https://brand.naver.com/nonfiction/products/6942223420",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/63.webp"
     },
     {
@@ -700,9 +826,11 @@
       "brand": "KWANGJUYO",
       "name": "미송 소리잔",
       "price": "40,690원",
+      "score": 83.8,
+      "sheet_rank": 4,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/64.webp"
     },
     {
@@ -711,9 +839,11 @@
       "brand": "MARSHALL",
       "name": "엠버튼 3",
       "price": "289,000원",
+      "score": 81.9,
+      "sheet_rank": 6,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/65.webp"
     },
     {
@@ -722,9 +852,11 @@
       "brand": "MARSHALL",
       "name": "액톤 4",
       "price": "470,000원",
+      "score": 78.8,
+      "sheet_rank": 11,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/66.webp"
     },
     {
@@ -733,9 +865,11 @@
       "brand": "KEYCHRON",
       "name": "K3 SE2 슬림 무선 키보드",
       "price": "139,000원",
+      "score": 60.6,
+      "sheet_rank": 61,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/67.webp"
     },
     {
@@ -744,9 +878,11 @@
       "brand": "KEYCHRON",
       "name": "K10 MAX SE 우드 키보드",
       "price": "189,000원",
+      "score": 69.4,
+      "sheet_rank": 49,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/68.webp"
     },
     {
@@ -755,9 +891,11 @@
       "brand": "TRAVELER'S COMPANY",
       "name": "트래블러스노트 패스포트",
       "price": "60,000원",
+      "score": 73.8,
+      "sheet_rank": 33,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/69.webp"
     },
     {
@@ -766,9 +904,11 @@
       "brand": "FUJIFILM INSTAX",
       "name": "인스탁스 팔 2",
       "price": "239,000원",
+      "score": 73.1,
+      "sheet_rank": 36,
       "url": "https://www.fujifilm.co.kr/goods/detail.do?goodsIdx=57064",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/70.webp"
     },
     {
@@ -777,9 +917,11 @@
       "brand": "NONFICTION",
       "name": "바디워시 & 바디로션 세트",
       "price": "73,000원",
+      "score": 74.4,
+      "sheet_rank": 31,
       "url": "https://brand.naver.com/nonfiction/products/6938074527",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/71.webp"
     },
     {
@@ -788,9 +930,11 @@
       "brand": "NONFICTION",
       "name": "핸드케어 세트",
       "price": "58,000원",
+      "score": 74.4,
+      "sheet_rank": 32,
       "url": "https://brand.naver.com/nonfiction/products/6937561100",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/72.webp"
     },
     {
@@ -799,9 +943,11 @@
       "brand": "MIONJEON",
       "name": "패브릭 책커버",
       "price": "76,600원",
+      "score": 61.3,
+      "sheet_rank": 60,
       "url": "https://smartstore.naver.com/globalj3333/products/11909135607",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/73.webp"
     },
     {
@@ -810,9 +956,11 @@
       "brand": "AESOP",
       "name": "프로텍티브 립 밤",
       "price": "29,000원",
+      "score": 68.8,
+      "sheet_rank": 50,
       "url": "https://brand.naver.com/aesopskincare/products/6736714667",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/74.webp"
     },
     {
@@ -821,9 +969,11 @@
       "brand": "AESOP",
       "name": "레저렉션 아로마틱 핸드 워시",
       "price": "58,000원",
+      "score": 78.1,
+      "sheet_rank": 14,
       "url": "https://brand.naver.com/aesopskincare/products/6735374553",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/75.webp"
     },
     {
@@ -832,9 +982,11 @@
       "brand": "AESOP",
       "name": "레저렉션 아로마틱 핸드 밤",
       "price": "42,000원",
+      "score": 78.1,
+      "sheet_rank": 15,
       "url": "https://brand.naver.com/aesopskincare/products/7405305945",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/76.webp"
     },
     {
@@ -843,9 +995,11 @@
       "brand": "PARKER ASAHI",
       "name": "항균도마 홈 베이지",
       "price": "122,000원",
+      "score": 62.5,
+      "sheet_rank": 58,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/77.webp"
     },
     {
@@ -854,9 +1008,11 @@
       "brand": "PARKER ASAHI",
       "name": "항균도마 셰프 PRO",
       "price": "333,000원",
+      "score": 75.0,
+      "sheet_rank": 25,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/78.webp"
     },
     {
@@ -865,9 +1021,11 @@
       "brand": "EPICUREAN",
       "name": "우드페이퍼 도마",
       "price": "37,000원",
+      "score": 77.5,
+      "sheet_rank": 18,
       "url": "",
       "comment": "",
-      "updated_at": "2026-12-20 15:26",
+      "updated_at": "2026-12-20 16:38",
       "image": "https://t2c-gift.pages.dev/images/79.webp"
     }
   ]

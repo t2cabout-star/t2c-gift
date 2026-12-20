@@ -39,6 +39,21 @@
       color: #666;
       margin-top: 4px;
     }
+    .t2c-index-note {
+      max-width: 680px;
+      margin: -8px 0 24px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #666;
+      word-break: keep-all;
+    }
+    .t2c-index-label {
+      display: inline-block;
+      margin-right: 4px;
+      font-weight: 700;
+      color: #111;
+      letter-spacing: 0.01em;
+    }
     .t2c-tabs {
       display: flex;
       gap: 8px;
@@ -100,6 +115,29 @@
       color: #999;
       z-index: 2;
     }
+    .t2c-score {
+      position: absolute;
+      left: 16px;
+      bottom: 12px;
+      z-index: 2;
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      color: #111;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .t2c-score .t2c-score-label {
+      margin-right: 2px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #888;
+    }
+    @media (max-width: 768px) {
+      .t2c-score { left: 12px; bottom: 8px; font-size: 10px; }
+    }
     .t2c-img-wrap {
       width: 68%;
       height: 68%;
@@ -159,6 +197,15 @@
     .t2c-brand { font-size: 11px; letter-spacing: 0.08em; color: #aaa; margin-bottom: 4px; }
     .t2c-name { font-size: 15px; font-weight: 600; line-height: 1.35; margin-bottom: 8px; }
     .t2c-price { font-size: 13px; font-weight: 500; color: #fff; }
+    .t2c-ov-score {
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      color: #fff;
+    }
+    .t2c-ov-score span { color: #999; margin-right: 2px; font-weight: 600; letter-spacing: 0.04em; }
     .t2c-more {
       display: inline-block;
       align-self: flex-start;
@@ -184,8 +231,15 @@
     return /^https?:\/\//i.test(image) ? image : `${baseUrl}/${String(image).replace(/^\/+/, '')}`;
   }
 
+  function scoreText(item) {
+    if (item.score === null || item.score === undefined || item.score === '') return '';
+    const n = Number(item.score);
+    return Number.isFinite(n) ? n.toFixed(1) : '';
+  }
+
   function cardInner(item, idx) {
     const rank = String(idx + 1).padStart(2, '0');
+    const score = scoreText(item);
     const media = item.image
       ? `<img src="${esc(imgUrl(item.image))}" alt="${esc(item.brand)} ${esc(item.name)}" loading="lazy" decoding="async">`
       : `<div class="t2c-placeholder">${esc(item.brand)}</div>`;
@@ -193,10 +247,12 @@
       <span class="t2c-rank">${rank}</span>
       <span class="t2c-floor-badge">${esc(item.floor)}</span>
       <div class="t2c-img-wrap">${media}</div>
+      ${score ? `<span class="t2c-score"><span class="t2c-score-label">T2C</span> ${score}</span>` : ''}
       <div class="t2c-overlay">
         <div class="t2c-brand">${esc(item.brand)}</div>
         <div class="t2c-name">${esc(item.name)}</div>
         ${item.price ? `<div class="t2c-price">${esc(item.price)}</div>` : ''}
+        ${score ? `<div class="t2c-ov-score"><span>T2C</span> ${score}</div>` : ''}
         ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">자세히 보기 →</a>` : ''}
       </div>
     `;
@@ -231,6 +287,7 @@
           <button class="t2c-tab ${currentFloor === '3F' ? 'active' : ''}" data-floor="3F">3F 특별</button>
         </div>
       </div>
+      <div class="t2c-index-note"><span class="t2c-index-label">T2C 지수</span> 제품의 완성도와 사용자 반응을 기반으로 독자적인 기준에 따라 선물 지수를 표기합니다. 온라인의 다양한 반응과 후기, 함께 쓰이는 언어 등의 데이터 흐름에 따라 점수는 매시간 달라질 수 있습니다.</div>
       <div class="t2c-grid">
         ${filtered.map((item, idx) => `<div class="t2c-card${item.image ? ' t2c-has-photo' : ''}">${cardInner(item, idx)}</div>`).join('')}
       </div>
