@@ -1,95 +1,795 @@
 {
-  "updatedAt": "2026-12-18 15:00",
+  "updated_at": "2026-12-20 15:26",
   "items": [
     {
-      "rank": 1,
+      "no": 1,
+      "floor": "1F",
+      "brand": "TEKLA",
+      "name": "핸드타월",
+      "price": "75,000원",
+      "url": "https://www.29cm.co.kr/products/2879700",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 2,
+      "floor": "2F",
+      "brand": "HELOKI",
+      "name": "꼴찌토마토 인센스홀더",
+      "price": "53,000원",
+      "url": "https://www.29cm.co.kr/products/2426568",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 3,
+      "floor": "2F",
+      "brand": "FE26",
+      "name": "인센스 버너",
+      "price": "110,000원",
+      "url": "https://www.29cm.co.kr/products/1033075",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 4,
+      "floor": "2F",
+      "brand": "OIMU",
+      "name": "복 캔들",
+      "price": "29,000원",
+      "url": "https://www.29cm.co.kr/products/1502271",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 5,
+      "floor": "2F",
+      "brand": "OIMU",
+      "name": "식물채집 책갈피",
+      "price": "14,000원",
+      "url": "https://www.29cm.co.kr/products/2653078",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 6,
+      "floor": "1F",
+      "brand": "TEAMDIVIDER",
+      "name": "알약케이스",
+      "price": "10,000원",
+      "url": "https://www.29cm.co.kr/products/3661041",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 7,
+      "floor": "1F",
+      "brand": "KINTO",
+      "name": "데이 오프 텀블러",
+      "price": "64,000원",
+      "url": "https://www.29cm.co.kr/products/517159",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 8,
+      "floor": "1F",
+      "brand": "KINTO",
+      "name": "캐스트 드링크 비어 글라스",
+      "price": "13,000원",
+      "url": "https://www.29cm.co.kr/products/447724",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 9,
+      "floor": "2F",
+      "brand": "LOFA SEOUL",
+      "name": "배 모양 문진",
+      "price": "45,000원",
+      "url": "https://www.29cm.co.kr/products/1312724",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 10,
+      "floor": "1F",
+      "brand": "TOWELOGIST",
+      "name": "해피 포니 타월",
+      "price": "21,000원",
+      "url": "https://www.29cm.co.kr/products/1596971",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 11,
+      "floor": "1F",
+      "brand": "LUSH",
+      "name": "마사지 바 틴 케이스",
+      "price": "8,000원",
+      "url": "https://www.29cm.co.kr/products/3705072",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 12,
+      "floor": "1F",
+      "brand": "LUSH",
+      "name": "바디 스프레이",
+      "price": "70,000원",
+      "url": "https://www.29cm.co.kr/products/2617052",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 13,
+      "floor": "1F",
+      "brand": "LUSH",
+      "name": "로즈 아르간 보디 컨디셔너",
+      "price": "50,000원",
+      "url": "https://www.29cm.co.kr/products/2278888",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 14,
+      "floor": "1F",
+      "brand": "LUSH",
+      "name": "립 서비스 립밤",
+      "price": "18,000원",
+      "url": "https://www.29cm.co.kr/products/2279708",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 15,
+      "floor": "1F",
+      "brand": "UNS",
+      "name": "베이직 밀크글라스 머그컵",
+      "price": "24,000원",
+      "url": "https://www.29cm.co.kr/products/1281176",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 16,
+      "floor": "2F",
+      "brand": "HORANG",
+      "name": "커트러리 디저트 세트",
+      "price": "52,000원",
+      "url": "https://www.29cm.co.kr/products/2039339",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 17,
+      "floor": "2F",
+      "brand": "GBH",
+      "name": "스테인리스 티슈케이스",
+      "price": "119,000원",
+      "url": "https://www.29cm.co.kr/products/948696",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 18,
+      "floor": "1F",
+      "brand": "GBH",
+      "name": "스테인리스 텀블러",
+      "price": "38,000원",
+      "url": "https://www.29cm.co.kr/products/2699626",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 19,
+      "floor": "2F",
+      "brand": "29' HOME",
+      "name": "뮤지엄아카이브 거울",
+      "price": "35,000원",
+      "url": "https://www.29cm.co.kr/products/3253525",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 20,
+      "floor": "1F",
+      "brand": "KITTYBUNNYPONY",
+      "name": "해피 버니 플럼프 파우치",
+      "price": "16,000원",
+      "url": "https://www.29cm.co.kr/products/579117",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 21,
+      "floor": "1F",
+      "brand": "GBH",
+      "name": "3단 자동 우양산",
+      "price": "41,000원",
+      "url": "https://www.29cm.co.kr/products/1196477",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 22,
+      "floor": "2F",
+      "brand": "LLS",
+      "name": "익스텐션 3구 멀티탭",
+      "price": "79,000원",
+      "url": "https://www.29cm.co.kr/products/2635615",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 23,
+      "floor": "2F",
+      "brand": "ILKW",
+      "name": "스노우맨8 포터블 무드등",
+      "price": "45,000원",
+      "url": "https://www.29cm.co.kr/products/2981666",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 24,
+      "floor": "2F",
+      "brand": "WATER TANK BASEMENT",
+      "name": "워터멜론 인센스 홀더",
+      "price": "32,000원",
+      "url": "https://www.29cm.co.kr/products/366905",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 25,
+      "floor": "1F",
+      "brand": "HANAHZO",
+      "name": "테라조 데일리",
+      "price": "28,000원",
+      "url": "https://www.29cm.co.kr/products/242864",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 26,
+      "floor": "1F",
+      "brand": "CROW CANYON",
+      "name": "D11 머그",
+      "price": "21,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 27,
+      "floor": "3F",
+      "brand": "ARTEMIDE",
+      "name": "톨로메오 마이크로 테이블 램프",
+      "price": "570,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 28,
+      "floor": "3F",
+      "brand": "ARTEMIDE",
+      "name": "톨로메오 마이크로 핀자",
+      "price": "440,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 29,
+      "floor": "2F",
+      "brand": "LOGITECH",
+      "name": "리프트 버티컬 무선 마우스",
+      "price": "89,900원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 30,
+      "floor": "1F",
+      "brand": "SABRE PARIS",
+      "name": "비스트로 버터 스프레더",
+      "price": "22,500원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 31,
+      "floor": "2F",
+      "brand": "LEMNOS",
+      "name": "케하이 벽시계",
+      "price": "130,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 32,
+      "floor": "3F",
+      "brand": "LOGITECH",
+      "name": "MX 버티컬 무선 마우스",
+      "price": "149,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 33,
+      "floor": "3F",
+      "brand": "STAUB",
+      "name": "베이비웍",
+      "price": "292,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 34,
+      "floor": "3F",
+      "brand": "VITRA",
+      "name": "아카리 1A 테이블 램프",
+      "price": "561,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 35,
+      "floor": "3F",
+      "brand": "BALMUDA",
+      "name": "더 토스터 K11B",
+      "price": "339,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 36,
+      "floor": "2F",
+      "brand": "LE LABO",
+      "name": "오 드 퍼퓸 & 퍼퓨밍 핸드크림",
+      "price": "94,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 37,
+      "floor": "1F",
+      "brand": "TAMBURINS",
+      "name": "미니 퍼퓸 핸드크림",
+      "price": "18,500원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 38,
+      "floor": "3F",
+      "brand": "NESPRESSO",
+      "name": "버츄오 팝+ 머신",
+      "price": "218,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 39,
+      "floor": "1F",
+      "brand": "LUSH",
+      "name": "섹스 밤 배쓰 밤",
+      "price": "15,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 40,
+      "floor": "1F",
+      "brand": "LUSH",
+      "name": "인터갈락틱 배쓰 밤",
+      "price": "17,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 41,
+      "floor": "3F",
+      "brand": "BOSE",
+      "name": "QC 헤드폰 2세대",
+      "price": "359,000원",
+      "url": "https://www.29cm.co.kr/products/4125670",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 42,
+      "floor": "2F",
+      "brand": "SONY",
+      "name": "유선 헤드폰 MDR-3R",
+      "price": "89,000원",
+      "url": "https://www.29cm.co.kr/products/4362812",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 43,
+      "floor": "3F",
+      "brand": "STAUB",
+      "name": "원형 꼬꼬떼",
+      "price": "544,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 44,
+      "floor": "3F",
+      "brand": "FUJIFILM INSTAX",
+      "name": "인스탁스 미니 에보",
+      "price": "320,000원",
+      "url": "https://www.29cm.co.kr/products/2167000?search_keyword=%EC%A6%89%EC%84%9D%EC%B9%B4%EB%A9%94%EB%9D%BC",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 45,
+      "floor": "2F",
+      "brand": "LOMOGRAPHY",
+      "name": "로모키노 무비카메라",
+      "price": "89,000원",
+      "url": "https://www.29cm.co.kr/products/2474792?search_keyword=%EC%A6%89%EC%84%9D%EC%B9%B4%EB%A9%94%EB%9D%BC",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 46,
+      "floor": "3F",
+      "brand": "APPLE",
+      "name": "에어팟 프로 3",
+      "price": "369,000원",
+      "url": "https://www.apple.com/kr/airpods-pro/",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 47,
+      "floor": "3F",
+      "brand": "APPLE",
+      "name": "애플워치 SE 3",
+      "price": "369,000원",
+      "url": "https://www.apple.com/kr/apple-watch-se/",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 48,
+      "floor": "3F",
+      "brand": "OURA",
+      "name": "링 4",
+      "price": "",
+      "url": "https://ouraring.com",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 49,
+      "floor": "3F",
+      "brand": "BALMUDA",
+      "name": "더 클락",
+      "price": "679,000원",
+      "url": "https://www.balmuda.co.kr/the_clock/story",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 50,
+      "floor": "1F",
+      "brand": "HIGHTIDE",
+      "name": "스테인리스 안경케이스",
+      "price": "33,000원",
+      "url": "https://www.29cm.co.kr/products/3553362",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 51,
+      "floor": "2F",
+      "brand": "VERGUM MAKING",
+      "name": "굿럭피쉬 액막이 명태",
+      "price": "32,000원",
+      "url": "https://www.29cm.co.kr/products/3771357",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 52,
+      "floor": "2F",
+      "brand": "FLENSTED MOBILES",
+      "name": "에어플로우 17 모빌",
+      "price": "70,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 53,
+      "floor": "2F",
+      "brand": "VITRA",
+      "name": "툴박스 RE",
+      "price": "69,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 54,
+      "floor": "2F",
+      "brand": "MU:DS",
+      "name": "반가사유상 미니어처 Ver.3",
+      "price": "65,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 55,
+      "floor": "2F",
+      "brand": "SANTA MARIA NOVELLA",
+      "name": "피렌체 1221 왁스 타블렛",
+      "price": "45,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 56,
+      "floor": "2F",
+      "brand": "DIPTYQUE",
+      "name": "베이 캔들",
+      "price": "110,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 57,
+      "floor": "2F",
+      "brand": "AESOP",
+      "name": "올루스 아로마틱 룸 스프레이",
+      "price": "79,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 58,
+      "floor": "2F",
+      "brand": "HARIO",
+      "name": "V60 핸드드립 세트",
+      "price": "35,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 59,
+      "floor": "1F",
+      "brand": "TWG TEA",
+      "name": "티백 박스",
+      "price": "39,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 60,
+      "floor": "3F",
+      "brand": "BALMUDA",
+      "name": "더 팟 전기포트",
+      "price": "159,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 61,
+      "floor": "2F",
+      "brand": "LEXON",
+      "name": "미나 M 무드등",
+      "price": "90,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 62,
+      "floor": "1F",
+      "brand": "NONFICTION",
+      "name": "핸드 워시 & 핸드 로션",
+      "price": "70,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 63,
+      "floor": "1F",
+      "brand": "NONFICTION",
+      "name": "젠틀나잇 핸드크림",
+      "price": "26,000원",
+      "url": "https://brand.naver.com/nonfiction/products/6942223420",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 64,
+      "floor": "2F",
+      "brand": "KWANGJUYO",
+      "name": "미송 소리잔",
+      "price": "40,690원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 65,
+      "floor": "3F",
+      "brand": "MARSHALL",
+      "name": "엠버튼 3",
+      "price": "289,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 66,
+      "floor": "3F",
+      "brand": "MARSHALL",
+      "name": "액톤 4",
+      "price": "470,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 67,
+      "floor": "3F",
+      "brand": "KEYCHRON",
+      "name": "K3 SE2 슬림 무선 키보드",
+      "price": "139,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 68,
+      "floor": "3F",
+      "brand": "KEYCHRON",
+      "name": "K10 MAX SE 우드 키보드",
+      "price": "189,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 69,
+      "floor": "2F",
+      "brand": "TRAVELER'S COMPANY",
+      "name": "트래블러스노트 패스포트",
+      "price": "60,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 70,
+      "floor": "3F",
+      "brand": "FUJIFILM INSTAX",
+      "name": "인스탁스 팔 2",
+      "price": "239,000원",
+      "url": "https://www.fujifilm.co.kr/goods/detail.do?goodsIdx=57064",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 71,
+      "floor": "1F",
+      "brand": "NONFICTION",
+      "name": "바디워시 & 바디로션 세트",
+      "price": "73,000원",
+      "url": "https://brand.naver.com/nonfiction/products/6938074527",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 72,
+      "floor": "1F",
+      "brand": "NONFICTION",
+      "name": "핸드케어 세트",
+      "price": "58,000원",
+      "url": "https://brand.naver.com/nonfiction/products/6937561100",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 73,
+      "floor": "2F",
+      "brand": "MIONJEON",
+      "name": "패브릭 책커버",
+      "price": "76,600원",
+      "url": "https://smartstore.naver.com/globalj3333/products/11909135607",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 74,
+      "floor": "1F",
+      "brand": "AESOP",
+      "name": "프로텍티브 립 밤",
+      "price": "29,000원",
+      "url": "https://brand.naver.com/aesopskincare/products/6736714667",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 75,
+      "floor": "1F",
+      "brand": "AESOP",
+      "name": "레저렉션 아로마틱 핸드 워시",
+      "price": "58,000원",
+      "url": "https://brand.naver.com/aesopskincare/products/6735374553",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 76,
       "floor": "1F",
       "brand": "AESOP",
       "name": "레저렉션 아로마틱 핸드 밤",
-      "price": "39,000원",
-      "note": "호불호 없는 향과 실패 없는 패키지의 정석",
-      "url": "https://www.aesop.com/kr/",
-      "image": ""
-    },
-    {
-      "rank": 2,
-      "floor": "2F",
-      "brand": "TEKLA",
-      "name": "오가닉 코튼 핸드 타월",
-      "price": "45,000원",
-      "note": "일상적인 수건에 감도를 더하는 센스 있는 집들이 선물",
-      "url": "https://teklafabrics.com/",
-      "image": ""
-    },
-    {
-      "rank": 3,
-      "floor": "3F",
-      "brand": "BALMUDA",
-      "name": "더 랜턴 (The Lantern)",
-      "price": "199,000원",
-      "note": "공간의 분위기를 한 번에 바꾸는 확실한 기념일 오브제",
-      "url": "https://www.balmuda.co.kr/",
-      "image": ""
-    },
-    {
-      "rank": 4,
-      "floor": "1F",
-      "brand": "TAMBURINS",
-      "name": "쉘 퍼퓸 핸드 카모",
-      "price": "32,000원",
-      "note": "가볍게 건네기 좋으면서도 트렌디한 인상을 남김",
-      "url": "https://www.tamburins.com/",
-      "image": ""
-    },
-    {
-      "rank": 5,
-      "floor": "2F",
-      "brand": "NONFICTION",
-      "name": "상탈 크림 바디워시",
       "price": "42,000원",
-      "note": "차분한 우디 향으로 취향이 드러나는 안전한 선택",
-      "url": "https://nonfiction.com/",
-      "image": ""
+      "url": "https://brand.naver.com/aesopskincare/products/7405305945",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
     },
     {
-      "rank": 6,
-      "floor": "3F",
-      "brand": "LE LABO",
-      "name": "어나더 13 오 드 퍼퓸 50ml",
-      "price": "310,000원",
-      "note": "각인 서비스로 특별함을 더할 수 있는 하이엔드 향수",
-      "url": "https://www.lelabofragrances.co.kr/",
-      "image": ""
-    },
-    {
-      "rank": 7,
-      "floor": "1F",
-      "brand": "MARVIS",
-      "name": "클래식 스트롱 민트 치약 세트",
-      "price": "28,000원",
-      "note": "부담 없는 가격대에 욕실 분위기를 바꾸는 소품 역할",
-      "url": "https://www.marvis.com/",
-      "image": ""
-    },
-    {
-      "rank": 8,
+      "no": 77,
       "floor": "2F",
-      "brand": "SABRE",
-      "name": "비스트로 커트러리 2인 세트",
-      "price": "68,000원",
-      "note": "신혼부부나 자취 시작하는 친구에게 맥락이 딱 맞는 선물",
-      "url": "https://sabre-paris.com/",
-      "image": ""
+      "brand": "PARKER ASAHI",
+      "name": "항균도마 홈 베이지",
+      "price": "122,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
     },
     {
-      "rank": 9,
+      "no": 78,
       "floor": "3F",
-      "brand": "LEXON",
-      "name": "미나 M 포터블 램프",
-      "price": "89,000원",
-      "note": "미니멀한 디자인으로 어디에 두어도 잘 어울리는 조명",
-      "url": "https://lexon-design.com/",
-      "image": ""
+      "brand": "PARKER ASAHI",
+      "name": "항균도마 셰프 PRO",
+      "price": "333,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
+    },
+    {
+      "no": 79,
+      "floor": "1F",
+      "brand": "EPICUREAN",
+      "name": "우드페이퍼 도마",
+      "price": "37,000원",
+      "url": "",
+      "comment": "",
+      "updated_at": "2026-12-20 15:26"
     }
   ]
 }

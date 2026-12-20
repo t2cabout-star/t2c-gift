@@ -4,6 +4,10 @@
   const container = document.getElementById('t2c-gift-dept');
   if (!container) return;
 
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
   const style = document.createElement('style');
   style.textContent = `
     #t2c-gift-dept {
@@ -116,6 +120,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 12px;
+      text-align: center;
+      line-height: 1.3;
+      word-break: keep-all;
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.08em;
@@ -139,13 +147,41 @@
     .t2c-card:hover .t2c-img-wrap { transform: scale(1.04); }
     .t2c-brand { font-size: 11px; letter-spacing: 0.08em; color: #aaa; margin-bottom: 4px; }
     .t2c-name { font-size: 15px; font-weight: 600; line-height: 1.35; margin-bottom: 8px; }
-    .t2c-note { font-size: 12px; color: #ccc; line-height: 1.45; margin-bottom: 12px; }
     .t2c-price { font-size: 13px; font-weight: 500; color: #fff; }
+    .t2c-more {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 14px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #fff;
+    }
   `;
   document.head.appendChild(style);
 
   let allItems = [];
   let currentFloor = 'ALL';
+
+  function cardInner(item, idx) {
+    const rank = String(idx + 1).padStart(2, '0');
+    const media = item.image
+      ? `<img src="${esc(baseUrl)}/${esc(item.image)}" alt="${esc(item.name)}" loading="lazy">`
+      : `<div class="t2c-placeholder">${esc(item.brand)}</div>`;
+    return `
+      <span class="t2c-rank">${rank}</span>
+      <span class="t2c-floor-badge">${esc(item.floor)}</span>
+      <div class="t2c-img-wrap">${media}</div>
+      <div class="t2c-overlay">
+        <div class="t2c-brand">${esc(item.brand)}</div>
+        <div class="t2c-name">${esc(item.name)}</div>
+        ${item.price ? `<div class="t2c-price">${esc(item.price)}</div>` : ''}
+        ${item.url ? `<div class="t2c-more">자세히 보기 →</div>` : ''}
+      </div>
+    `;
+  }
 
   function render(updatedAt) {
     const filtered = currentFloor === 'ALL'
@@ -156,7 +192,7 @@
       <div class="t2c-header">
         <div>
           <h2 class="t2c-title">T2C GIFT DEPARTMENT</h2>
-          <div class="t2c-meta">${updatedAt} 기준 · 큐레이션 실시간 랭킹</div>
+          <div class="t2c-meta">${esc(updatedAt)} 기준 · 큐레이션 실시간 랭킹</div>
         </div>
         <div class="t2c-tabs">
           <button class="t2c-tab ${currentFloor === 'ALL' ? 'active' : ''}" data-floor="ALL">전체</button>
@@ -166,23 +202,10 @@
         </div>
       </div>
       <div class="t2c-grid">
-        ${filtered.map((item, idx) => `
-          <a class="t2c-card" href="${item.url}" target="_blank" rel="noopener noreferrer">
-            <span class="t2c-rank">${String(idx + 1).padStart(2, '0')}</span>
-            <span class="t2c-floor-badge">${item.floor}</span>
-            <div class="t2c-img-wrap">
-              ${item.image
-                ? `<img src="${baseUrl}/${item.image}" alt="${item.name}" loading="lazy">`
-                : `<div class="t2c-placeholder">${item.brand}</div>`}
-            </div>
-            <div class="t2c-overlay">
-              <div class="t2c-brand">${item.brand}</div>
-              <div class="t2c-name">${item.name}</div>
-              <div class="t2c-note">${item.note}</div>
-              <div class="t2c-price">${item.price} →</div>
-            </div>
-          </a>
-        `).join('')}
+        ${filtered.map((item, idx) => item.url
+          ? `<a class="t2c-card" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${cardInner(item, idx)}</a>`
+          : `<div class="t2c-card">${cardInner(item, idx)}</div>`
+        ).join('')}
       </div>
     `;
 
@@ -198,7 +221,7 @@
     .then(res => res.json())
     .then(data => {
       allItems = data.items || [];
-      render(data.updatedAt || '');
+      render(data.updated_at || data.updatedAt || '');
     })
     .catch(() => {
       container.innerHTML = '<p style="padding:40px;text-align:center;color:#999;">데이터를 불러오는 중 문제가 발생했습니다.</p>';
