@@ -13,7 +13,11 @@
        · 품절(시트1 K열 '현재 (일시)품절/판매정지')은 -1.5점
      - 외부 데이터 40점 (관심도 H6 + 수요 추이 I6)
        · GA4_PROPERTY_ID + 서비스 계정 → GA4 Realtime API(최근 30분 page_view·click 이벤트)
-       · NAVER_DATALAB_CLIENT_ID/SECRET → 네이버 데이터랩 검색어 트렌드 (일 1회 캐시 data/datalab_cache.json)
+       · NAVER_DATALAB_CLIENT_ID/SECRET → 네이버 검색어 트렌드 (일 1회 캐시 data/datalab_cache.json)
+         · 1순위: NAVER API HUB(NCP) https://naverapihub.apigw.ntruss.com/search-trend/v1/search
+           헤더 X-NCP-APIGW-API-KEY-ID / X-NCP-APIGW-API-KEY (2026-07-31 이관, 신규 키는 이쪽만)
+         · HUB가 401/403/404면 기존 개발자센터 https://openapi.naver.com/v1/datalab/search로 1회 fallback
+           헤더 X-Naver-Client-Id / X-Naver-Client-Secret (2027-06-30 지원 종료 예정)
        · NAVER_SEARCHAD_API_KEY/SECRET/CUSTOMER_ID → 네이버 검색광고 키워드도구 (주 1회 캐시 data/searchad_cache.json)
        · 키가 없는 항목은 채점표의 기존 임시 외부 데이터 점수(J열/K열)를 그대로 유지
   3) 출력
@@ -34,6 +38,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from decimal import Decimal, ROUND_HALF_UP, InvalidOperation
@@ -270,8 +275,27 @@ def ga4_interest(items, token, property_id):
         return None
 
 
+# 네이버 검색어 트렌드: 신규 NAVER API HUB(NCP) 우선, 401/403/404면 기존 개발자센터 1회 fallback
+NAVER_HUB_URL = 'https://naverapihub.apigw.ntruss.com/search-trend/v1/search'
+NAVER_LEGACY_URL = 'https://openapi.naver.com/v1/datalab/search'
+NAVER_HUB_FALLBACK_CODES = (401, 403, 404)
+
+
+def _datalab_post(url, headers, body):
+    req = urllib.request.Request(
+        url, data=json.dumps(body).encode('utf-8'), method='POST',
+        headers={**headers, 'Content-Type': 'application/json', 'User-Agent': UA})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.loads(resp.read().decode('utf-8', errors='replace'))
+
+
 def datalab_demand(items):
-    """네이버 데이터랩 검색어 트렌드(최근 30일) → {sheet_no: index 0..1}. 일 1회 캐시."""
+    """네이버 검색어 트렌드(최근 30일) → {sheet_no: index 0..1}. 일 1회 캐시.
+
+    NAVER API HUB(NCP) 엔드포인트를 먼저 호출하고, 401/403/404(구 개발자센터 키이거나
+    권한/경로 문제)일 때만 기존 openapi.naver.com으로 한 번 fallback한다.
+    키 값은 로그에 절대 찍지 않는다.
+    """
     cid = os.environ.get('NAVER_DATALAB_CLIENT_ID', '').strip()
     csec = os.environ.get('NAVER_DATALAB_CLIENT_SECRET', '').strip()
     if not (cid and csec):
@@ -280,6 +304,9 @@ def datalab_demand(items):
     if cached and cached.get('items'):
         log(f'[info] datalab 캐시 사용 ({cached.get("fetched_at")})')
         return {int(k): v for k, v in cached['items'].items()}
+    hub_headers = {'X-NCP-APIGW-API-KEY-ID': cid, 'X-NCP-APIGW-API-KEY': csec}
+    legacy_headers = {'X-Naver-Client-Id': cid, 'X-Naver-Client-Secret': csec}
+    endpoint = 'hub'  # 'hub' → 실패 시 'legacy'로 1회 전환해 이번 실행 동안 유지
     try:
         end = dt.datetime.now(KST).date() - dt.timedelta(days=1)
         start = end - dt.timedelta(days=30)
@@ -298,13 +325,23 @@ def datalab_demand(items):
                 'startDate': start.isoformat(), 'endDate': end.isoformat(), 'timeUnit': 'date',
                 'keywordGroups': chunk + anchors,
             }
-            req = urllib.request.Request(
-                'https://openapi.naver.com/v1/datalab/search',
-                data=json.dumps(body).encode('utf-8'), method='POST',
-                headers={'X-Naver-Client-Id': cid, 'X-Naver-Client-Secret': csec,
-                         'Content-Type': 'application/json', 'User-Agent': UA})
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                res = json.loads(resp.read().decode('utf-8', errors='replace'))
+            if endpoint == 'hub':
+                try:
+                    res = _datalab_post(NAVER_HUB_URL, hub_headers, body)
+                except urllib.error.HTTPError as e:
+                    if e.code not in NAVER_HUB_FALLBACK_CODES:
+                        raise
+                    log(f'[warn] NAVER API HUB 검색어 트렌드 실패 HTTP {e.code} → '
+                        '기존 openapi.naver.com 엔드포인트로 1회 fallback')
+                    res = _datalab_post(NAVER_LEGACY_URL, legacy_headers, body)
+                    endpoint = 'legacy'
+                    log('[info] 기존 openapi.naver.com 데이터랩 엔드포인트 성공 '
+                        '(이번 실행은 legacy 유지, 키 갱신 권장)')
+                else:
+                    if i == 0:
+                        log('[info] NAVER API HUB 검색어 트렌드 엔드포인트 성공')
+            else:
+                res = _datalab_post(NAVER_LEGACY_URL, legacy_headers, body)
             for grp in res.get('results', []):
                 name = grp.get('title', '')
                 if not name.startswith('n'):
@@ -315,10 +352,11 @@ def datalab_demand(items):
                 out[no] = round(min(1.0, avg / 100.0), 4)
             time.sleep(0.25)
         _cache_save(path, {'fetched_at': dt.datetime.now(KST).isoformat(timespec='seconds'),
-                           'source': 'naver_datalab', 'items': {str(k): v for k, v in out.items()}})
+                           'source': 'naver_datalab', 'endpoint': endpoint,
+                           'items': {str(k): v for k, v in out.items()}})
         return out
     except Exception as e:  # noqa: BLE001
-        log(f'[warn] 네이버 데이터랩 실패 → 시트 임시 수요 추이 유지: {e}')
+        log(f'[warn] 네이버 검색어 트렌드 실패 → 시트 임시 수요 추이 유지: {e}')
         if cached:
             return {int(k): v for k, v in cached['items'].items()}
         return None
@@ -374,11 +412,29 @@ def searchad_demand(items):
 
 
 # ────────────────────────────── 채점표 / 시트1 파싱 ──────────────────────────────
+def _find_header(rows):
+    """'브랜드'·'제품명' 헤더 행의 0-based index.
+
+    Sheets API 응답은 빈 행을 그대로 포함하지만 gviz CSV export는 빈 행을
+    생략해 행 번호가 밀리므로, 고정 행 번호 대신 헤더 행을 찾아 그 다음부터 읽는다.
+    """
+    for i, row in enumerate(rows):
+        if len(row) > 2 and str(row[1]).strip() == '브랜드' and str(row[2]).strip() == '제품명':
+            return i
+    return None
+
+
 def parse_weights(score_rows):
     w = {'C6': Decimal(15), 'D6': Decimal(20), 'E6': Decimal(15), 'F6': Decimal(10),
          'G6': Decimal(60), 'H6': Decimal(20), 'I6': Decimal(20), 'J6': Decimal(40)}
     try:
-        row = score_rows[5]
+        row = None
+        for r in score_rows[:15]:
+            if any('현재 배점' in str(c) for c in r[:3]):
+                row = r
+                break
+        if row is None:
+            row = score_rows[5]
         keys = ['C6', 'D6', 'E6', 'F6', 'G6', 'H6', 'I6', 'J6']
         cols = [2, 3, 4, 5, 6, 7, 8, 9]
         for k, c in zip(keys, cols):
@@ -393,8 +449,11 @@ def parse_weights(score_rows):
 def parse_score_rows(score_rows, weights):
     """채점표 → {No: {E,F,G,H,J,K,I_disp,M_disp,N_disp,O,row}}"""
     out = {}
-    for i, row in enumerate(score_rows, 1):
-        if i < 14 or not row:
+    hdr = _find_header(score_rows)
+    start = (hdr + 1) if hdr is not None else 13
+    for idx in range(start, len(score_rows)):
+        row = score_rows[idx]
+        if not row:
             continue
         a = str(row[0]).strip()
         if not a.isdigit():
@@ -410,7 +469,7 @@ def parse_score_rows(score_rows, weights):
         K = dec(row[10])
         if None in (E, F, G):
             continue
-        out[int(a)] = {'no': int(a), 'row': i, 'E': E, 'F': F, 'G': G, 'H': H, 'J': J, 'K': K,
+        out[int(a)] = {'no': int(a), 'row': idx + 1, 'E': E, 'F': F, 'G': G, 'H': H, 'J': J, 'K': K,
                        'I_disp': dec(row[8]), 'L_disp': dec(row[11]), 'M_disp': dec(row[12]),
                        'N_disp': dec(row[13]), 'O': int(o),
                        'category': str(row[3]).strip() if len(row) > 3 else ''}
@@ -419,8 +478,10 @@ def parse_score_rows(score_rows, weights):
 
 def parse_sheet1(sheet_rows):
     items = []
-    for r in range(8, len(sheet_rows) + 1):
-        row = sheet_rows[r - 1]
+    hdr = _find_header(sheet_rows)
+    start = (hdr + 1) if hdr is not None else 7
+    for idx in range(start, len(sheet_rows)):
+        row = sheet_rows[idx]
         if not row or len(row) < 3 or not str(row[0]).strip():
             continue
         a = str(row[0]).strip()
@@ -438,7 +499,7 @@ def parse_sheet1(sheet_rows):
         soldout = bool(re.search(r'현재\s*(일시\s*)?(품절|판매\s*정지)', ktext))
         items.append({
             'sheet_no': no,
-            'row': r,
+            'row': idx + 1,
             'brand': str(row[1]).strip(),
             'name': str(row[2]).strip(),
             'price': price,
