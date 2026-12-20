@@ -1740,7 +1740,7 @@
             return `<div class="t2c-card${item.image ? ' t2c-has-photo' : ''}" data-idx="${idx}" data-rank="${o.rank}" ${cardA11y}>${cardInner(item, o.rank, idx < 6, mobile)}</div>`;
           }).join('')}
         </div>
-        <div class="t2c-foot">${updatedAt ? `<span class="t2c-meta">데이터 갱신 ${esc(updatedAt)}</span>` : ''}</div>
+        <div class="t2c-foot">${updatedAt ? `<span class="t2c-meta">Updated ${esc(updatedAt)} KST</span>` : ''}</div>
       </div>
     `;
 
