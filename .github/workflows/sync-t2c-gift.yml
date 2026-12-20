@@ -54,7 +54,7 @@ jobs:
           fi
           git config user.name "t2c-gift-bot"
           git config user.email "t2c-gift-bot@users.noreply.github.com"
-          git commit -m "chore(sync): top100.json 자동 동기화 [skip ci]"
+          git commit -m "chore(sync): top100.json 자동 동기화"
           git push
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
