@@ -24,30 +24,17 @@
         --t2c-bg: transparent;
         --t2c-surface: #ffffff;
         --t2c-surface-subtle: #f7f7f7;
-        --t2c-niche-cavity: #dedede;
-        --t2c-niche-inset-1: rgba(0, 0, 0, 0.08);
-        --t2c-niche-inset-2: rgba(0, 0, 0, 0.035);
-        --t2c-spotlight: rgba(0, 0, 0, 0.045);
-        --t2c-drop-shadow: rgba(0, 0, 0, 0.16);
         --t2c-text: #111111;
-        --t2c-text-muted: #5e5e5e;
         --t2c-text-faint: #8c8c8c;
-        --t2c-border: #e4e4e4;
-        --t2c-border-strong: #111111;
-        --t2c-facade-stroke: #111111;
-        --t2c-facade-subtle: rgba(17, 17, 17, 0.22);
-        --t2c-wall: #141414;
-        --t2c-wall-soft: rgba(20, 20, 20, 0.22);
-        --t2c-frame-line: rgba(20, 20, 20, 0.16);
-        --t2c-card-cornice: rgba(20, 20, 20, 0.1);
-        --t2c-glow-hi: rgba(255, 214, 140, 0.18);
-        --t2c-glow-lo: rgba(255, 214, 140, 0.08);
-        --t2c-glint: rgba(255, 214, 150, 0.5);
-        --t2c-sheen: rgba(20, 20, 20, 0.16);
-        --t2c-tab-active-bg: #111111;
-        --t2c-tab-active-fg: #ffffff;
-        --t2c-back-bg: #161616;
-        --t2c-back-border: #161616;
+        --t2c-hair: #e5e5e5;
+        --t2c-meta: #8e8e8e;
+        --t2c-surface-hover: #fafafa;
+        --t2c-tab-fg: #8e8e8e;
+        --t2c-clock-ink: #141414;
+        --t2c-clock-face: rgba(255, 252, 244, 0.92);
+        --t2c-dormer-hi: rgba(255, 198, 122, 0.42);
+        --t2c-dormer-mid: rgba(255, 208, 146, 0.14);
+        --t2c-arch-glow: rgba(255, 208, 146, 0.20);
         --t2c-back-fg: #f5f5f5;
         --t2c-back-muted: #aaaaaa;
         --t2c-back-faint: #7a7a7a;
@@ -60,7 +47,6 @@
         --t2c-delta-down: #767676;
         --t2c-delta-new-bg: #111111;
         --t2c-delta-new-fg: #ffffff;
-        --t2c-card-hover-shadow: rgba(17, 17, 17, 0.12);
 
         font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
         color: var(--t2c-text);
@@ -75,30 +61,17 @@
           --t2c-bg: #111111;
           --t2c-surface: #1a1a1a;
           --t2c-surface-subtle: #222222;
-          --t2c-niche-cavity: #0a0a0a;
-          --t2c-niche-inset-1: rgba(0, 0, 0, 0.65);
-          --t2c-niche-inset-2: rgba(255, 255, 255, 0.035);
-          --t2c-spotlight: rgba(255, 255, 255, 0.065);
-          --t2c-drop-shadow: rgba(0, 0, 0, 0.62);
           --t2c-text: #ececec;
-          --t2c-text-muted: #a3a3a3;
           --t2c-text-faint: #737373;
-          --t2c-border: #333333;
-          --t2c-border-strong: #ececec;
-          --t2c-facade-stroke: #ececec;
-          --t2c-facade-subtle: rgba(232, 232, 232, 0.24);
-          --t2c-wall: #ececec;
-          --t2c-wall-soft: rgba(236, 236, 236, 0.18);
-          --t2c-frame-line: rgba(236, 236, 236, 0.14);
-          --t2c-card-cornice: rgba(236, 236, 236, 0.1);
-          --t2c-glow-hi: rgba(255, 232, 190, 0.38);
-          --t2c-glow-lo: rgba(255, 232, 190, 0.16);
-          --t2c-glint: rgba(255, 238, 205, 0.55);
-          --t2c-sheen: rgba(236, 236, 236, 0.22);
-          --t2c-tab-active-bg: #f3f3f3;
-          --t2c-tab-active-fg: #111111;
-          --t2c-back-bg: #161616;
-          --t2c-back-border: #363636;
+          --t2c-hair: #2c2c2c;
+          --t2c-meta: #8a8a8a;
+          --t2c-surface-hover: #202020;
+          --t2c-tab-fg: #8e8e8e;
+          --t2c-clock-ink: #ececec;
+          --t2c-clock-face: rgba(24, 21, 16, 0.90);
+          --t2c-dormer-hi: rgba(255, 216, 154, 0.50);
+          --t2c-dormer-mid: rgba(255, 216, 154, 0.16);
+          --t2c-arch-glow: rgba(255, 214, 150, 0.22);
           --t2c-tooltip-bg: #ececec;
           --t2c-tooltip-fg: #111111;
           --t2c-tooltip-border: rgba(0, 0, 0, 0.12);
@@ -107,37 +80,23 @@
           --t2c-delta-down: #8a8a8a;
           --t2c-delta-new-bg: #ececec;
           --t2c-delta-new-fg: #111111;
-          --t2c-card-hover-shadow: rgba(0, 0, 0, 0.55);
         }
       }
       html.t2c-dark #t2c-gift-dept {
         --t2c-bg: #111111;
         --t2c-surface: #1a1a1a;
         --t2c-surface-subtle: #222222;
-        --t2c-niche-cavity: #0a0a0a;
-        --t2c-niche-inset-1: rgba(0, 0, 0, 0.65);
-        --t2c-niche-inset-2: rgba(255, 255, 255, 0.035);
-        --t2c-spotlight: rgba(255, 255, 255, 0.065);
-        --t2c-drop-shadow: rgba(0, 0, 0, 0.62);
         --t2c-text: #ececec;
-        --t2c-text-muted: #a3a3a3;
         --t2c-text-faint: #737373;
-        --t2c-border: #333333;
-        --t2c-border-strong: #ececec;
-        --t2c-facade-stroke: #ececec;
-        --t2c-facade-subtle: rgba(232, 232, 232, 0.24);
-        --t2c-wall: #ececec;
-        --t2c-wall-soft: rgba(236, 236, 236, 0.18);
-        --t2c-frame-line: rgba(236, 236, 236, 0.14);
-        --t2c-card-cornice: rgba(236, 236, 236, 0.1);
-        --t2c-glow-hi: rgba(255, 232, 190, 0.38);
-        --t2c-glow-lo: rgba(255, 232, 190, 0.16);
-        --t2c-glint: rgba(255, 238, 205, 0.55);
-        --t2c-sheen: rgba(236, 236, 236, 0.22);
-        --t2c-tab-active-bg: #f3f3f3;
-        --t2c-tab-active-fg: #111111;
-        --t2c-back-bg: #161616;
-        --t2c-back-border: #363636;
+        --t2c-hair: #2c2c2c;
+        --t2c-meta: #8a8a8a;
+        --t2c-surface-hover: #202020;
+        --t2c-tab-fg: #8e8e8e;
+        --t2c-clock-ink: #ececec;
+        --t2c-clock-face: rgba(24, 21, 16, 0.90);
+        --t2c-dormer-hi: rgba(255, 216, 154, 0.50);
+        --t2c-dormer-mid: rgba(255, 216, 154, 0.16);
+        --t2c-arch-glow: rgba(255, 214, 150, 0.22);
         --t2c-tooltip-bg: #ececec;
         --t2c-tooltip-fg: #111111;
         --t2c-tooltip-border: rgba(0, 0, 0, 0.12);
@@ -146,7 +105,6 @@
         --t2c-delta-down: #8a8a8a;
         --t2c-delta-new-bg: #ececec;
         --t2c-delta-new-fg: #111111;
-        --t2c-card-hover-shadow: rgba(0, 0, 0, 0.55);
       }
 
       #t2c-gift-dept *,
@@ -155,7 +113,7 @@
         box-sizing: border-box;
       }
 
-      /* ── ① 백화점 파사드 (A안 파리 펜화 일체형 건물) ── */
+      /* ── ① 백화점 파사드 (A안 파리 펜화 + 조용한 키네틱) ── */
       .t2c-root {
         width: 100%;
       }
@@ -174,124 +132,149 @@
         user-select: none;
         -webkit-user-select: none;
         pointer-events: none;
+        transition: filter 0.45s ease, opacity 0.45s ease;
       }
       @media (prefers-color-scheme: dark) {
         .t2c-facade-roof { filter: invert(1); opacity: 0.9; }
       }
       html.t2c-dark .t2c-facade-roof { filter: invert(1); opacity: 0.9; }
 
-      /* 지붕 도머 창문 5개 불빛 호흡 + 첨탑 글린트 (순수 CSS 오버레이) */
+      /* 지붕 라이브 레이어: 중앙 아치 시계(단 하나의 키네틱 초점) + 도머 4개 은은한 호흡 */
       .t2c-roof-fx {
         position: absolute;
         inset: 0;
         pointer-events: none;
+        transition: opacity 0.45s ease;
       }
-      .t2c-roof-glow {
+      /* 라이트 ↔ 다크: 0.45s 건축적 페이드 (잠시 가라앉았다가 새 빛으로 정착) */
+      .t2c-root.t2c-facade-switching .t2c-roof-fx {
+        opacity: 0.55;
+        transition: opacity 0.2s ease;
+      }
+      .t2c-root.t2c-facade-switching .t2c-facade-roof {
+        opacity: 0.55;
+        transition: opacity 0.2s ease;
+      }
+      /* 도머 창 4개: 실측 유리 타원 중심(facade-roof.webp 1269×398)
+         w1 (14.46%, 56.1%) · w2 (27.97%, 56.1%) · w3 (71.99%, 56.1%) · w4 (85.42%, 56.1%) */
+      .t2c-dormer-glow {
         position: absolute;
         transform: translate(-50%, -50%);
         border-radius: 50%;
-        background: radial-gradient(ellipse at center, var(--t2c-glow-hi) 0%, var(--t2c-glow-lo) 42%, rgba(0, 0, 0, 0) 72%);
+        background: radial-gradient(ellipse at center, var(--t2c-dormer-hi) 0%, var(--t2c-dormer-mid) 46%, rgba(0, 0, 0, 0) 74%);
         opacity: 0.4;
         will-change: opacity;
-        animation: t2cGlowBreath 5.4s ease-in-out infinite;
+        animation: t2cDormerBreath 7s ease-in-out infinite;
+        transition: background 0.45s ease;
       }
-      .t2c-roof-glow--w1 { left: 13.6%; top: 51.2%; width: 5.2%; height: 17.5%; animation-duration: 4.6s; animation-delay: -0.4s; }
-      .t2c-roof-glow--w2 { left: 27.8%; top: 51.2%; width: 5.2%; height: 17.5%; animation-duration: 5.8s; animation-delay: -2.1s; }
-      .t2c-roof-glow--w3 { left: 71.8%; top: 51.2%; width: 5.2%; height: 17.5%; animation-duration: 6.8s; animation-delay: -1.2s; }
-      .t2c-roof-glow--w4 { left: 85.7%; top: 51.2%; width: 5.2%; height: 17.5%; animation-duration: 4.2s; animation-delay: -3.0s; }
-      .t2c-roof-glow--arch { left: 50.4%; top: 54.5%; width: 10.5%; height: 25%; animation-duration: 6.2s; animation-delay: -2.6s; }
-      .t2c-roof-glint {
+      .t2c-dormer-glow--1 { left: 14.46%; top: 56.1%; width: 4.4%; height: 20%; animation-duration: 6.4s; animation-delay: -0.8s; }
+      .t2c-dormer-glow--2 { left: 27.97%; top: 56.1%; width: 4.4%; height: 20%; animation-duration: 7.4s; animation-delay: -3.1s; }
+      .t2c-dormer-glow--3 { left: 71.99%; top: 56.1%; width: 4.4%; height: 20%; animation-duration: 6.8s; animation-delay: -1.9s; }
+      .t2c-dormer-glow--4 { left: 85.42%; top: 56.1%; width: 4.4%; height: 20%; animation-duration: 7.8s; animation-delay: -4.6s; }
+
+      /* 중앙 아치 창: 실측 유리 중심 (49.92%, 53.64%), 지름 4.5%(=57px/1269px) */
+      .t2c-arch-glow {
         position: absolute;
-        width: 1.6%;
-        height: 4.4%;
+        left: 49.92%;
+        top: 53.6%;
+        width: 12.5%;
+        height: 32%;
         transform: translate(-50%, -50%);
         border-radius: 50%;
-        background: radial-gradient(ellipse at center, var(--t2c-glint) 0%, rgba(255, 238, 205, 0) 70%);
-        opacity: 0;
+        background: radial-gradient(ellipse at center, var(--t2c-arch-glow) 0%, rgba(0, 0, 0, 0) 70%);
+        opacity: 0.5;
         will-change: opacity;
-        animation: t2cGlint 7s ease-in-out infinite;
+        animation: t2cArchBreath 8s ease-in-out infinite;
+        transition: background 0.45s ease;
       }
-      .t2c-roof-glint--l { left: 19.1%; top: 8.5%; animation-delay: 0.8s; }
-      .t2c-roof-glint--r { left: 80.8%; top: 8.5%; animation-delay: 4.2s; animation-duration: 8s; }
+      .t2c-clock {
+        position: absolute;
+        left: 49.92%;
+        top: 53.64%;
+        width: 4.5%;
+        aspect-ratio: 1 / 1;
+        transform: translate(-50%, -50%);
+      }
+      .t2c-clock-svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .t2c-clock-face {
+        fill: var(--t2c-clock-face);
+        transition: fill 0.45s ease;
+      }
+      .t2c-clock-ring {
+        fill: none;
+        stroke: var(--t2c-clock-ink);
+        stroke-width: 1;
+        opacity: 0.86;
+        transition: stroke 0.45s ease;
+      }
+      .t2c-clock-tick {
+        stroke: var(--t2c-clock-ink);
+        stroke-width: 0.8;
+        opacity: 0.32;
+        transition: stroke 0.45s ease;
+      }
+      .t2c-clock-tick--major { opacity: 0.76; }
+      .t2c-clock-hand {
+        stroke: var(--t2c-clock-ink);
+        stroke-linecap: round;
+        transform-box: view-box;
+        transform-origin: 50% 50%;
+        transition: stroke 0.45s ease, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .t2c-clock-hour { stroke-width: 1.4; }
+      .t2c-clock-minute { stroke-width: 1.05; }
+      .t2c-clock-second {
+        stroke: var(--t2c-clock-ink);
+        stroke-width: 0.85;
+        stroke-linecap: round;
+        opacity: 0.72;
+        transform-box: view-box;
+        transform-origin: 50% 50%;
+        transition: stroke 0.45s ease, transform 0.18s cubic-bezier(0.3, 0, 0.2, 1);
+      }
+      .t2c-clock-pin {
+        fill: var(--t2c-clock-ink);
+        transition: fill 0.45s ease;
+      }
 
-      /* 건물 몸체: 좌·우 외벽 기둥 (바깥 1px + 안쪽 4px 간격 보조선) */
+      /* 건물 몸체: 단일 1px 헤어라인 외곽 (파리 지붕 → 그리드가 한 선으로 이어짐) */
       .t2c-building {
         position: relative;
-        border-left: 1px solid var(--t2c-wall);
-        border-right: 1px solid var(--t2c-wall);
+        border-left: 1px solid var(--t2c-hair);
+        border-right: 1px solid var(--t2c-hair);
+        transition: border-color 0.45s ease;
       }
-      .t2c-building::before,
-      .t2c-building::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        width: 1px;
-        background: var(--t2c-wall-soft);
-        pointer-events: none;
-        z-index: 6;
-      }
-      .t2c-building::before { left: 4px; }
-      .t2c-building::after { right: 4px; }
 
-      /* 간판: 상·하단 더블 라인 처마 */
+      /* 간판: 상·하단 단일 1px 헤어라인 + 넉넉한 여백 */
       .t2c-facade-sign {
         position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
         text-align: center;
-        padding: 24px 24px 22px;
-      }
-      .t2c-facade-sign::before {
-        content: "";
-        position: absolute;
-        left: 0; right: 0; top: 0;
-        height: 5px;
-        background: linear-gradient(to bottom, var(--t2c-wall) 0 1px, transparent 1px 4px, var(--t2c-wall-soft) 4px 5px);
-        pointer-events: none;
-      }
-      .t2c-facade-sign::after {
-        content: "";
-        position: absolute;
-        left: 0; right: 0; bottom: 0;
-        height: 5px;
-        background: linear-gradient(to top, var(--t2c-wall) 0 1px, transparent 1px 4px, var(--t2c-wall-soft) 4px 5px);
-        pointer-events: none;
-      }
-      /* 간판 상단 더블 라인 위 은은한 빛 스침 (12s 주기) */
-      .t2c-sign-sheen {
-        position: absolute;
-        top: 0; left: 0; right: 0;
-        height: 5px;
-        overflow: hidden;
-        pointer-events: none;
-        z-index: 2;
-      }
-      .t2c-sign-sheen::before {
-        content: "";
-        position: absolute;
-        top: 0; left: 0;
-        width: 24%;
-        height: 1px;
-        background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--t2c-sheen), rgba(255, 255, 255, 0));
-        transform: translateX(-140%);
-        will-change: transform;
-        animation: t2cSheen 12s linear infinite;
+        padding: 38px 24px 34px;
+        border-top: 1px solid var(--t2c-hair);
+        border-bottom: 1px solid var(--t2c-hair);
+        transition: border-color 0.45s ease;
       }
       .t2c-title {
-        font-size: 22px;
-        font-weight: 700;
-        letter-spacing: 0.14em;
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
         line-height: 1.2;
         margin: 0;
         color: var(--t2c-text);
       }
       .t2c-concept {
-        margin: 11px 0 0;
+        margin: 13px 0 0;
         font-size: 12.5px;
-        line-height: 1.55;
-        color: var(--t2c-text-muted);
+        line-height: 1.65;
+        color: var(--t2c-meta);
         word-break: keep-all;
         max-width: 780px;
       }
@@ -300,83 +283,74 @@
         white-space: nowrap;
       }
 
-      /* 탭 바: 가운데 정렬 + 하단 더블 라인 */
+      /* 탭 바: 밑줄형 모노크롬 텍스트 탭 (비활성 #8e8e8e / 활성 잉크 + 1px 밑줄) */
       .t2c-header {
         position: relative;
         display: flex;
         justify-content: center;
         align-items: center;
-        padding: 15px 16px 15px;
-      }
-      .t2c-header::before {
-        content: "";
-        position: absolute;
-        left: 0; right: 0; bottom: 0;
-        height: 5px;
-        background: linear-gradient(to top, var(--t2c-wall) 0 1px, transparent 1px 4px, var(--t2c-wall-soft) 4px 5px);
-        pointer-events: none;
+        padding: 18px 16px 16px;
+        border-bottom: 1px solid var(--t2c-hair);
+        transition: border-color 0.45s ease;
       }
       .t2c-tabs {
         display: flex;
         justify-content: center;
-        gap: 8px;
+        align-items: center;
+        gap: 30px;
         flex-wrap: wrap;
       }
       .t2c-tab {
+        position: relative;
         background: transparent;
-        border: 1px solid var(--t2c-border);
+        border: none;
+        border-bottom: 1px solid transparent;
         border-radius: 0;
-        padding: 8px 16px;
+        padding: 4px 1px 6px;
+        margin: 0;
         font-family: inherit;
-        font-size: 12.5px;
+        font-size: 13px;
         font-weight: 500;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.03em;
+        line-height: 1.2;
         cursor: pointer;
-        color: var(--t2c-text-muted);
-        transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        color: var(--t2c-tab-fg);
+        transition: color 0.2s ease, border-color 0.2s ease;
       }
       .t2c-tab:hover {
-        border-color: var(--t2c-border-strong);
         color: var(--t2c-text);
+        border-bottom-color: var(--t2c-meta);
       }
-      /* 테마 전역 button:focus(파란 배경) 차단 */
       .t2c-tab:focus {
-        background: transparent;
         outline: none;
-        border-color: var(--t2c-border);
-      }
-      .t2c-tab.active:focus {
-        background: var(--t2c-tab-active-bg);
-        border-color: var(--t2c-tab-active-bg);
+        color: var(--t2c-tab-fg);
       }
       .t2c-tab:focus-visible {
-        outline: 2px solid var(--t2c-focus-ring);
-        outline-offset: 2px;
+        outline: 1.5px solid var(--t2c-focus-ring);
+        outline-offset: 4px;
       }
-      .t2c-tab.active {
-        background: var(--t2c-tab-active-bg);
-        color: var(--t2c-tab-active-fg);
-        border-color: var(--t2c-tab-active-bg);
+      .t2c-tab.active,
+      .t2c-tab.active:focus {
+        color: var(--t2c-text);
+        border-bottom-color: var(--t2c-text);
+        background: transparent;
       }
 
-      /* 그리드 하단 메타(기준 시각) & 기단(Plinth) */
+      /* 그리드 하단 메타(기준 시각) */
       .t2c-foot {
         display: flex;
         justify-content: flex-end;
         align-items: center;
-        padding: 4px 24px 10px;
-        min-height: 26px;
+        padding: 11px 18px 13px;
+        min-height: 0;
+        border-top: 1px solid var(--t2c-hair);
+        transition: border-color 0.45s ease;
       }
       .t2c-meta {
         font-size: 10.5px;
         letter-spacing: 0.02em;
-        color: #9a9a9a;
+        color: var(--t2c-meta);
         font-variant-numeric: tabular-nums;
-      }
-      .t2c-plinth {
-        height: 9px;
-        background: linear-gradient(to top, var(--t2c-wall) 0 1px, transparent 1px 4px, var(--t2c-wall-soft) 4px 5px, transparent 5px 9px);
-        pointer-events: none;
       }
 
       /* ── 첫 진입 등장 애니메이션 (1회성, 총 1.1s 이내) ── */
@@ -399,18 +373,13 @@
         0% { opacity: 0; transform: translateY(10px); }
         100% { opacity: 1; transform: translateY(0); }
       }
-      @keyframes t2cGlowBreath {
-        0%, 100% { opacity: 0.52; }
-        50% { opacity: 1; }
+      @keyframes t2cDormerBreath {
+        0%, 100% { opacity: 0.36; }
+        50% { opacity: 0.94; }
       }
-      @keyframes t2cGlint {
-        0%, 100% { opacity: 0; }
-        50% { opacity: 0.55; }
-      }
-      @keyframes t2cSheen {
-        0% { transform: translateX(-140%); }
-        22% { transform: translateX(520%); }
-        100% { transform: translateX(520%); }
+      @keyframes t2cArchBreath {
+        0%, 100% { opacity: 0.42; }
+        50% { opacity: 0.86; }
       }
 
       /* ── T2C 지수 ⓘ 툴팁 버튼 & 포털 말풍선 ── */
@@ -505,15 +474,17 @@
         transform: translateY(0);
       }
 
-      /* ── 그리드 & ② 진열장 니치(Display Niche) ── */
+      /* ── 그리드 & ② 진열장: 단일 1px 헤어라인 그리드 (평면·저소음, 미술관 선반) ── */
       .t2c-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        padding: 16px 22px 2px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        padding: 0;
+        background: var(--t2c-hair);
+        transition: background-color 0.45s ease;
       }
       @media (max-width: 768px) {
-        .t2c-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 12px 10px 2px; }
+        .t2c-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
 
       .t2c-card {
@@ -521,15 +492,15 @@
         aspect-ratio: 1 / 1.08;
         perspective: 1100px;
         -webkit-perspective: 1100px;
-        background: var(--t2c-niche-cavity);
+        background: var(--t2c-surface);
         border-radius: 0;
-        box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.18);
+        box-shadow: none;
         color: inherit;
         contain: layout style;
         -webkit-tap-highlight-color: transparent;
         opacity: 0;
-        transform: translateY(8px);
-        transition: opacity 0.34s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        transform: translateY(6px);
+        transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
       }
       .t2c-card.is-in {
         opacity: 1;
@@ -539,8 +510,8 @@
         transition-duration: 0.2s;
       }
       .t2c-card:focus-visible {
-        outline: 2px solid var(--t2c-focus-ring);
-        outline-offset: 2px;
+        outline: 1.5px solid var(--t2c-focus-ring);
+        outline-offset: -3px;
       }
       @media (max-width: 768px) {
         .t2c-card { aspect-ratio: 4 / 5; cursor: pointer; }
@@ -561,58 +532,22 @@
         overflow: hidden;
         backface-visibility: hidden;
         -webkit-backface-visibility: hidden;
-        transition: box-shadow 0.3s ease;
-      }
-      /* 직각 이중 테두리 쇼윈도 프레임 */
-      .t2c-frame {
-        position: absolute;
-        inset: 4px;
-        border: 1px solid var(--t2c-frame-line);
-        pointer-events: none;
-        z-index: 4;
-      }
-      .t2c-face--back .t2c-frame {
-        border-color: rgba(255, 255, 255, 0.16);
+        transition: background-color 0.25s ease;
       }
       .t2c-face--front {
         background: var(--t2c-surface);
-        border: 1px solid var(--t2c-border);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.06),
-          inset 0 10px 22px -12px var(--t2c-niche-inset-1),
-          inset 0 -8px 18px -12px var(--t2c-niche-inset-2);
+        border: none;
+        box-shadow: none;
         display: flex;
         flex-direction: column;
         align-items: stretch;
         padding: 0;
         pointer-events: auto;
       }
-      /* 상단 은은한 스포트라이트 */
-      .t2c-face--front::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(68% 48% at 50% 0%, var(--t2c-spotlight) 0%, transparent 72%);
-        pointer-events: none;
-        z-index: 1;
-      }
-      /* 카드 상단 얇은 수평 코니스 선: 01 / 2F Story 헤더 줄과 진열 칸 분리 */
-      .t2c-face--front::after,
-      .t2c-face--back::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 34px;
-        height: 1px;
-        background: var(--t2c-card-cornice);
-        pointer-events: none;
-        z-index: 3;
-      }
       .t2c-face--back {
         background: #161616;
         color: var(--t2c-back-fg);
-        border: 1px solid var(--t2c-back-border);
+        border: none;
         transform: rotateY(180deg);
         display: flex;
         flex-direction: column;
@@ -620,15 +555,21 @@
         pointer-events: none;
       }
 
-      /* PC 전용 3D 플립 (모바일/터치 focus-within 충돌 방지) */
+      /* PC 전용 3D 플립 (모바일/터치 focus-within 충돌 방지) — 조용한 톤 전환 */
       @media (hover: hover) and (min-width: 769px) {
         .t2c-card:hover .t2c-card-inner,
         .t2c-card:focus-within .t2c-card-inner {
           transform: rotateY(180deg);
         }
-        .t2c-card:hover .t2c-face,
-        .t2c-card:focus-within .t2c-face {
-          box-shadow: 0 10px 22px var(--t2c-card-hover-shadow);
+        .t2c-card:hover,
+        .t2c-card:focus-within {
+          background: var(--t2c-surface-hover);
+        }
+        .t2c-card:hover .t2c-face--front,
+        .t2c-card:hover .t2c-face--back,
+        .t2c-card:focus-within .t2c-face--front,
+        .t2c-card:focus-within .t2c-face--back {
+          background: var(--t2c-surface-hover);
         }
         .t2c-card:hover .t2c-face--front,
         .t2c-card:focus-within .t2c-face--front {
@@ -637,6 +578,7 @@
         .t2c-card:hover .t2c-face--back,
         .t2c-card:focus-within .t2c-face--back {
           pointer-events: auto;
+          background: #1a1a1a;
         }
       }
 
@@ -660,22 +602,23 @@
         }
       }
 
-      /* ── 앞면 메타 & 순위 변동 뱃지 ── */
+      /* ── 앞면 메타: 01 · 2F Story · T2C 지수 (저음역 메타 / 선명한 숫자) ── */
       .t2c-rank-wrap {
         position: absolute;
-        top: 14px;
-        left: 16px;
+        top: 16px;
+        left: 18px;
         display: inline-flex;
         align-items: center;
         gap: 5px;
         z-index: 2;
       }
       .t2c-rank {
-        font-size: 13px;
-        font-weight: 600;
+        font-size: 11px;
+        font-weight: 500;
         font-variant-numeric: tabular-nums;
+        letter-spacing: 0.04em;
         line-height: 1;
-        color: var(--t2c-text);
+        color: var(--t2c-meta);
       }
       .t2c-delta {
         font-size: 10px;
@@ -706,8 +649,8 @@
 
       .t2c-top-right {
         position: absolute;
-        top: 14px;
-        right: 16px;
+        top: 16px;
+        right: 18px;
         display: inline-flex;
         align-items: center;
         gap: 6px;
@@ -717,7 +660,7 @@
       .t2c-floor-badge {
         font-size: 11px;
         line-height: 1;
-        color: var(--t2c-text-faint);
+        color: var(--t2c-meta);
         white-space: nowrap;
       }
       .t2c-soldout-badge {
@@ -727,11 +670,11 @@
         border: 1px solid currentColor;
         border-radius: 2px;
         font-size: 10px;
-        font-weight: 600;
+        font-weight: 500;
         line-height: 1.2;
         letter-spacing: 0.03em;
-        color: var(--t2c-text-muted);
-        background: var(--t2c-surface-subtle);
+        color: var(--t2c-meta);
+        background: transparent;
         white-space: nowrap;
         vertical-align: middle;
       }
@@ -748,13 +691,13 @@
         position: relative;
         z-index: 2;
         flex: 0 0 auto;
-        padding: 0 16px 12px;
+        padding: 0 18px 17px;
         min-width: 0;
       }
       .t2c-front-name {
         font-size: 14px;
-        font-weight: 700;
-        line-height: 1.3;
+        font-weight: 500;
+        line-height: 1.4;
         letter-spacing: -0.01em;
         color: var(--t2c-text);
         word-break: keep-all;
@@ -763,7 +706,7 @@
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
-        margin-bottom: 4px;
+        margin-bottom: 5px;
       }
       .t2c-score {
         display: inline-flex;
@@ -773,14 +716,14 @@
         white-space: nowrap;
       }
       .t2c-score .t2c-score-label {
-        font-size: 11.5px;
-        font-weight: 500;
+        font-size: 11px;
+        font-weight: 400;
         letter-spacing: 0.01em;
-        color: var(--t2c-text-muted);
+        color: var(--t2c-meta);
       }
       .t2c-score .t2c-score-num {
-        font-size: 13px;
-        font-weight: 700;
+        font-size: 12px;
+        font-weight: 600;
         font-variant-numeric: tabular-nums;
         letter-spacing: 0.02em;
         color: var(--t2c-text);
@@ -795,7 +738,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 38px 10px 4px;
+        padding: 46px 20px 10px;
         overflow: hidden;
       }
       .t2c-img-wrap img {
@@ -804,7 +747,7 @@
         height: 100%;
         object-fit: contain;
         padding: 0;
-        filter: drop-shadow(0 10px 14px var(--t2c-drop-shadow));
+        filter: none;
       }
 
       .t2c-placeholder {
@@ -1103,40 +1046,52 @@
       }
 
       @media (max-width: 768px) {
-        .t2c-building::before,
-        .t2c-building::after { display: none; }
-        .t2c-facade-sign { padding: 15px 10px 15px; }
-        .t2c-title { font-size: 17px; letter-spacing: 0.11em; }
-        .t2c-concept { font-size: 11.5px; margin-top: 8px; }
-        .t2c-header { padding: 12px 8px 12px; }
-        .t2c-tab { padding: 7px 11px; font-size: 12px; }
-        .t2c-tabs { gap: 6px; }
-        .t2c-foot { padding: 4px 12px 9px; }
-        .t2c-rank-wrap { top: 11px; left: 12px; gap: 4px; }
-        .t2c-rank { font-size: 12px; }
-        .t2c-top-right { top: 11px; right: 12px; gap: 4px; }
-        .t2c-floor-badge { font-size: 9.5px; letter-spacing: 0; }
+        .t2c-facade-sign { padding: 24px 14px 22px; }
+        .t2c-title { font-size: 16px; letter-spacing: 0.14em; }
+        .t2c-concept { font-size: 11.5px; margin-top: 9px; line-height: 1.6; }
+        .t2c-header { padding: 12px 8px 10px; }
+        .t2c-tabs { gap: 18px; }
+        .t2c-tab { padding: 4px 0 5px; font-size: 12.5px; letter-spacing: 0.02em; }
+        .t2c-foot { padding: 9px 12px 10px; }
+        .t2c-rank-wrap { top: 12px; left: 12px; gap: 4px; }
+        .t2c-rank { font-size: 10.5px; }
+        .t2c-top-right { top: 12px; right: 12px; gap: 4px; }
+        .t2c-floor-badge { font-size: 10px; letter-spacing: 0; }
         .t2c-soldout-badge { padding: 1px 4px; font-size: 9px; }
-        .t2c-front-info { padding: 0 12px 9px; }
-        .t2c-front-name { font-size: 12px; margin-bottom: 3px; }
+        .t2c-front-info { padding: 0 12px 13px; }
+        .t2c-front-name { font-size: 12.5px; line-height: 1.38; margin-bottom: 4px; }
         .t2c-score { gap: 3px; }
         .t2c-score .t2c-score-label { font-size: 10.5px; }
-        .t2c-score .t2c-score-num { font-size: 12px; }
-        .t2c-img-wrap { padding: 37px 6px 3px; }
+        .t2c-score .t2c-score-num { font-size: 11.5px; }
+        .t2c-img-wrap { padding: 38px 8px 4px; }
+        /* 모바일: 헤어라인 시계 획을 살짝 가늘게 */
+        .t2c-clock-ring { stroke-width: 0.8; }
+        .t2c-clock-tick { stroke-width: 0.55; }
+        .t2c-clock-hour { stroke-width: 1.2; }
+        .t2c-clock-minute { stroke-width: 0.95; }
+        .t2c-clock-second { stroke-width: 0.75; }
       }
-      /* 모션 최소화 대응: 진입/배경 모션 전부 정지, 카드 항상 표시 */
+      /* 모션 최소화 대응: 진입/배경 모션 전부 정지, 정적 시계 표시, 카드 항상 표시 */
       @media (prefers-reduced-motion: reduce) {
         .t2c-root.t2c-intro .t2c-facade-roof-wrap,
         .t2c-root.t2c-intro .t2c-facade-sign,
         .t2c-root.t2c-intro .t2c-header {
           animation: none !important;
         }
-        .t2c-roof-glow,
-        .t2c-roof-glint,
-        .t2c-sign-sheen::before {
+        .t2c-dormer-glow,
+        .t2c-arch-glow {
           animation: none !important;
         }
-        .t2c-roof-glow { opacity: 0.55; }
+        .t2c-dormer-glow { opacity: 0.55; }
+        .t2c-arch-glow { opacity: 0.55; }
+        .t2c-clock-second { display: none; }
+        .t2c-facade-roof,
+        .t2c-roof-fx,
+        .t2c-clock-hand,
+        .t2c-clock-face,
+        .t2c-clock-ring,
+        .t2c-clock-tick,
+        .t2c-clock-pin { transition: none !important; }
         .t2c-card {
           opacity: 1 !important;
           transform: none !important;
@@ -1206,19 +1161,140 @@
     return FLOOR_LABEL[floor] || floor || '';
   }
 
+  /* ── 중앙 아치 시계: 실제 KST(Asia/Seoul) 시각, 1Hz ── */
+  const kstClockFmt = (typeof Intl !== 'undefined' && Intl.DateTimeFormat)
+    ? new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' })
+    : null;
+
+  function kstNow() {
+    const d = new Date();
+    if (!kstClockFmt) return { h: d.getHours(), m: d.getMinutes(), s: d.getSeconds() };
+    const parts = kstClockFmt.formatToParts(d);
+    const pick = (type) => {
+      const p = parts.find(x => x.type === type);
+      const n = p ? parseInt(p.value, 10) : 0;
+      return Number.isFinite(n) ? n : 0;
+    };
+    return { h: pick('hour') % 24, m: pick('minute'), s: pick('second') };
+  }
+
+  let clockTimer = null;
+  let lastClockMinute = -1;
+
+  function setClockHand(selector, deg) {
+    const el = container.querySelector(selector);
+    if (el) el.style.transform = `rotate(${deg}deg)`;
+  }
+
+  function updateClock(force) {
+    const root = container.querySelector('.t2c-root');
+    if (!root || !root.querySelector('.t2c-clock')) return false;
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const { h, m, s } = kstNow();
+    if (reduce) {
+      /* 모션 최소화: 정적 시계 — 분이 바뀔 때만 갱신(초침은 CSS로 숨김) */
+      if (!force && m === lastClockMinute) return true;
+      lastClockMinute = m;
+    }
+    setClockHand('.t2c-clock-hour', ((h % 12) + m / 60) * 30);
+    setClockHand('.t2c-clock-minute', (m + s / 60) * 6);
+    setClockHand('.t2c-clock-second', s * 6);
+    return true;
+  }
+
+  function scheduleClockTick() {
+    const delay = 1000 - (Date.now() % 1000) + 6;
+    clockTimer = setTimeout(() => {
+      if (updateClock(false)) {
+        scheduleClockTick();
+      } else {
+        clockTimer = null;
+      }
+    }, delay);
+  }
+
+  function startClock() {
+    if (clockTimer) return;
+    scheduleClockTick();
+  }
+
+  /* ── 라이트 ↔ 다크 전환: 0.45s 건축적 페이드 (html.t2c-dark 감지) ── */
+  let facadeSwitchTimer = null;
+  let wasDarkMode = document.documentElement.classList.contains('t2c-dark');
+
+  function playFacadeSwitch() {
+    const root = container.querySelector('.t2c-root');
+    if (!root) return;
+    root.classList.remove('t2c-facade-switching');
+    void root.offsetWidth;
+    root.classList.add('t2c-facade-switching');
+    if (facadeSwitchTimer) clearTimeout(facadeSwitchTimer);
+    facadeSwitchTimer = setTimeout(() => {
+      const r = container.querySelector('.t2c-root');
+      if (r) r.classList.remove('t2c-facade-switching');
+      facadeSwitchTimer = null;
+    }, 220);
+  }
+
+  function watchTheme() {
+    if (typeof MutationObserver !== 'undefined') {
+      const mo = new MutationObserver(() => {
+        const isDark = document.documentElement.classList.contains('t2c-dark');
+        if (isDark !== wasDarkMode) {
+          wasDarkMode = isDark;
+          playFacadeSwitch();
+        }
+      });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
+    if (window.matchMedia) {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const onScheme = () => {
+        if (!document.documentElement.classList.contains('t2c-dark')) {
+          wasDarkMode = mq.matches;
+          playFacadeSwitch();
+        }
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onScheme);
+      else if (mq.addListener) mq.addListener(onScheme);
+    }
+  }
+
   function facadeRoofHtml() {
     const roofSrc = `${baseUrl}/images/facade-roof.webp`;
+    // 중앙 아치 창 유리 중심(실측 49.92%, 53.64%) 안에 들어가는 헤어라인 시계 눈금
+    let ticks = '';
+    for (let i = 0; i < 12; i++) {
+      const a = (i * 30) * Math.PI / 180;
+      const major = i % 3 === 0;
+      const r1 = major ? 35.5 : 39.5;
+      const r2 = 43.5;
+      const x1 = (50 + r1 * Math.sin(a)).toFixed(2);
+      const y1 = (50 - r1 * Math.cos(a)).toFixed(2);
+      const x2 = (50 + r2 * Math.sin(a)).toFixed(2);
+      const y2 = (50 - r2 * Math.cos(a)).toFixed(2);
+      ticks += `<line class="t2c-clock-tick${major ? ' t2c-clock-tick--major' : ''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" vector-effect="non-scaling-stroke"/>`;
+    }
     return `
       <div class="t2c-facade-roof-wrap">
         <img class="t2c-facade-roof" src="${esc(roofSrc)}" alt="" aria-hidden="true" width="1269" height="398" decoding="async">
         <div class="t2c-roof-fx" aria-hidden="true">
-          <span class="t2c-roof-glow t2c-roof-glow--w1"></span>
-          <span class="t2c-roof-glow t2c-roof-glow--w2"></span>
-          <span class="t2c-roof-glow t2c-roof-glow--arch"></span>
-          <span class="t2c-roof-glow t2c-roof-glow--w3"></span>
-          <span class="t2c-roof-glow t2c-roof-glow--w4"></span>
-          <span class="t2c-roof-glint t2c-roof-glint--l"></span>
-          <span class="t2c-roof-glint t2c-roof-glint--r"></span>
+          <span class="t2c-arch-glow"></span>
+          <span class="t2c-dormer-glow t2c-dormer-glow--1"></span>
+          <span class="t2c-dormer-glow t2c-dormer-glow--2"></span>
+          <span class="t2c-dormer-glow t2c-dormer-glow--3"></span>
+          <span class="t2c-dormer-glow t2c-dormer-glow--4"></span>
+          <div class="t2c-clock">
+            <svg class="t2c-clock-svg" viewBox="0 0 100 100" focusable="false" aria-hidden="true">
+              <circle class="t2c-clock-face" cx="50" cy="50" r="48"/>
+              <circle class="t2c-clock-ring" cx="50" cy="50" r="47" vector-effect="non-scaling-stroke"/>
+              <g class="t2c-clock-ticks">${ticks}</g>
+              <line class="t2c-clock-hand t2c-clock-hour" x1="50" y1="53" x2="50" y2="29" vector-effect="non-scaling-stroke"/>
+              <line class="t2c-clock-hand t2c-clock-minute" x1="50" y1="55" x2="50" y2="17" vector-effect="non-scaling-stroke"/>
+              <line class="t2c-clock-second" x1="50" y1="60" x2="50" y2="11" vector-effect="non-scaling-stroke"/>
+              <circle class="t2c-clock-pin" cx="50" cy="50" r="2.4"/>
+            </svg>
+          </div>
         </div>
       </div>
     `;
@@ -1235,7 +1311,6 @@
     return `
       <div class="t2c-card-inner">
         <div class="t2c-face t2c-face--front">
-          <span class="t2c-frame" aria-hidden="true"></span>
           <div class="t2c-rank-wrap">
             <span class="t2c-rank">${rank}</span>${delta}
           </div>
@@ -1250,7 +1325,6 @@
           </div>
         </div>
         <div class="t2c-face t2c-face--back">
-          <span class="t2c-frame" aria-hidden="true"></span>
           <div class="t2c-back-top">
             <span class="t2c-back-rank-wrap"><span class="t2c-back-rank">${rank}</span>${delta}</span>
             <span class="t2c-back-floor">${esc(floorLabel(item.floor))}</span>
@@ -1556,7 +1630,6 @@
       ${facadeRoofHtml()}
       <div class="t2c-building">
         <header class="t2c-facade-sign">
-          <div class="t2c-sign-sheen" aria-hidden="true"></div>
           <h2 class="t2c-title">T2C GIFT DEPARTMENT</h2>
           <p class="t2c-concept">${esc(CONCEPT_HEAD)} <span class="t2c-nowrap">${esc(CONCEPT_TAIL)}</span></p>
         </header>
@@ -1578,7 +1651,6 @@
           }).join('')}
         </div>
         <div class="t2c-foot">${updatedAt ? `<span class="t2c-meta">${esc(updatedAt)} 기준</span>` : ''}</div>
-        <div class="t2c-plinth" aria-hidden="true"></div>
       </div>
     `;
 
@@ -1617,7 +1689,11 @@
     });
 
     setupCardReveal(root, intro);
+    updateClock(true);
+    startClock();
   }
+
+  watchTheme();
 
   fetch(`${baseUrl}/top100.json?t=${Date.now()}`)
     .then(res => {
