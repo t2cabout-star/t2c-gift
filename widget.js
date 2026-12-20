@@ -6,7 +6,7 @@
 
   const STYLE_ID = 't2c-gift-dept-style';
   const CAPACITY = 100;
-  const CONCEPT_LINE = '100개의 선물만을 큐레이션하는 백화점입니다. 선물로서의 매력과 실제 데이터를 기반으로 제안합니다.';
+  const CONCEPT_LINE = '“T2C 백화점은 100개의 선물만을 큐레이션합니다. 선물로서의 매력과 유저 데이터를 기반하여 제안합니다”';
   const CONCEPT_WORDS = CONCEPT_LINE.split(' ');
   const CONCEPT_TAIL = CONCEPT_WORDS.pop();
   const CONCEPT_HEAD = CONCEPT_WORDS.join(' ');
@@ -586,6 +586,11 @@
           pointer-events: auto;
           background: #1a1a1a;
         }
+        .t2c-card:hover .t2c-back-thumb,
+        .t2c-card:focus-within .t2c-back-thumb {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
       }
 
       /* 모션 최소화 대응: 3D 회전 대신 크로스페이드 */
@@ -596,6 +601,11 @@
         .t2c-tooltip,
         .t2c-modal-backdrop,
         .t2c-modal-sheet {
+          transition: none !important;
+        }
+        .t2c-back-thumb {
+          transform: none !important;
+          opacity: 1 !important;
           transition: none !important;
         }
         @media (hover: hover) and (min-width: 769px) {
@@ -791,6 +801,30 @@
         align-items: center;
         gap: 5px;
       }
+      .t2c-back-thumb {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: translateY(34px) scale(1.38);
+        opacity: 0;
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, opacity 0.32s ease 0.12s;
+        will-change: transform, opacity;
+        pointer-events: none;
+      }
+      .t2c-back-thumb img {
+        display: block;
+        height: 92px;
+        max-height: 100%;
+        width: auto;
+        max-width: 62%;
+        object-fit: contain;
+      }
+      /* 좁은 데스크톱(카드 뒷면 여유 < 92px)에서는 썸네일 숨김 — 본문 겹침 방지 */
+      @media (max-width: 960px) {
+        .t2c-back-thumb { display: none; }
+      }
       .t2c-back-body { margin-top: auto; min-width: 0; }
       .t2c-brand {
         font-size: 11px;
@@ -813,11 +847,20 @@
         overflow-wrap: anywhere;
       }
       .t2c-price {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 5px;
         font-size: 13px;
         font-weight: 500;
         font-variant-numeric: tabular-nums;
         line-height: 1.3;
         color: #eeeeee;
+      }
+      .t2c-price .t2c-price-label {
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        color: var(--t2c-meta);
       }
       .t2c-comment {
         margin-top: 7px;
@@ -1009,11 +1052,20 @@
       }
       .t2c-modal-price {
         margin-top: 6px;
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
         font-size: 14px;
         font-weight: 500;
         font-variant-numeric: tabular-nums;
         color: #eeeeee;
         line-height: 1.3;
+      }
+      .t2c-modal-price .t2c-price-label {
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        color: var(--t2c-meta);
       }
       .t2c-modal-score {
         margin-top: 8px;
@@ -1125,6 +1177,13 @@
     if (item.score === null || item.score === undefined || item.score === '') return '';
     const n = Number(item.score);
     return Number.isFinite(n) ? n.toFixed(1) : '';
+  }
+
+  function priceHtml(item, cls) {
+    if (!item || item.price === null || item.price === undefined) return '';
+    const p = String(item.price).trim();
+    if (!p || p === '-') return '';
+    return `<div class="${cls}"><span class="t2c-price-label">정가</span><span class="t2c-price-val">${esc(p)}</span></div>`;
   }
 
   function sortByScore(list) {
@@ -1314,6 +1373,9 @@
     const media = item.image
       ? `<img src="${esc(imgUrl(item.image))}" alt="${esc(item.brand)} ${esc(item.name)}" loading="${loadingAttr}" decoding="async">`
       : `<div class="t2c-placeholder">${esc(item.brand)}</div>`;
+    const backThumb = item.image
+      ? `<div class="t2c-back-thumb" aria-hidden="true"><img src="${esc(imgUrl(item.image))}" alt="" loading="lazy" decoding="async"></div>`
+      : '';
     return `
       <div class="t2c-card-inner">
         <div class="t2c-face t2c-face--front">
@@ -1335,10 +1397,11 @@
             <span class="t2c-back-rank-wrap"><span class="t2c-back-rank">${rank}</span>${delta}</span>
             <span class="t2c-back-floor">${esc(floorLabel(item.floor))}</span>
           </div>
+          ${backThumb}
           <div class="t2c-back-body">
             <div class="t2c-brand">${esc(item.brand)}</div>
             <div class="t2c-name">${esc(item.name)}</div>
-            ${item.price ? `<div class="t2c-price">${esc(item.price)}</div>` : ''}
+            ${priceHtml(item, 't2c-price')}
             ${soldoutBadgeHtml(item) ? `<div class="t2c-back-soldout">${soldoutBadgeHtml(item)}</div>` : ''}
             ${item.comment ? `<div class="t2c-comment">${esc(item.comment)}</div>` : ''}
             ${item.tip ? `<div class="t2c-tip">Tip · ${esc(item.tip)}</div>` : ''}
@@ -1454,7 +1517,7 @@
       <div class="t2c-modal-idx"><span>${rank}</span>${delta}<span>·</span><span>${esc(floorLabel(item.floor))}</span></div>
       <div class="t2c-modal-brand">${esc(item.brand)}</div>
       <div class="t2c-modal-name" id="t2c-modal-title">${esc(item.name)}</div>
-      ${item.price ? `<div class="t2c-modal-price">${esc(item.price)}</div>` : ''}
+      ${priceHtml(item, 't2c-modal-price')}
       ${soldoutBadgeHtml(item) ? `<div class="t2c-modal-soldout">${soldoutBadgeHtml(item)}</div>` : ''}
       ${score ? `<div class="t2c-modal-score"><span class="t2c-ov-label">T2C 지수</span>${infoBtnHtml()}<span class="t2c-ov-num">${score}</span></div>` : ''}
       ${item.comment ? `<div class="t2c-modal-comment">${esc(item.comment)}</div>` : ''}
@@ -1636,7 +1699,7 @@
       ${facadeRoofHtml()}
       <div class="t2c-building">
         <header class="t2c-facade-sign">
-          <h2 class="t2c-title">T2C GIFT DEPARTMENT</h2>
+          <h2 class="t2c-title">T2C DEPARTMENT</h2>
           <p class="t2c-concept">${esc(CONCEPT_HEAD)} <span class="t2c-nowrap">${esc(CONCEPT_TAIL)}</span></p>
         </header>
         <div class="t2c-header">
