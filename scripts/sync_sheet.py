@@ -19,6 +19,7 @@
   3) 출력
      - top100.json: score 내림차순(동점은 타이브레이커 N), 이전 커밋 대비 rank_delta,
        updated_at KST, comment=시트1 P열, tip=시트1 O열, url=시트1 L열, floor=1F/2F/3F
+     - 영구 규칙: 점수 내림차순 상위 TOP_N(100)개만 노출 (그 아래는 제외)
      - --dry-run: 파일을 쓰지 않고 현재 top100.json과 필드별 일치 리포트만 출력
 """
 import argparse
@@ -44,6 +45,7 @@ IMAGE_BASE = os.environ.get('T2C_GIFT_IMAGE_BASE', 'https://t2c-gift.pages.dev/i
 CACHE_DIR = os.environ.get('T2C_GIFT_CACHE_DIR', 'data')
 KST = dt.timezone(dt.timedelta(hours=9))
 UA = 'Mozilla/5.0 (compatible; t2c-gift-sync/1.0)'
+TOP_N = 100  # '상위 100개만 노출' 영구 규칙 — 정렬 후 이 개수만큼만 발행
 
 FLOOR_MAP = {'1F Daily': '1F', '2F Story': '2F', '3F Moment': '3F'}
 SHEETS_SCOPE = 'https://www.googleapis.com/auth/spreadsheets.readonly'
@@ -511,9 +513,13 @@ def build_items(sheet_items, score_map, weights, interest_idx, demand_idx):
             'image': f'{IMAGE_BASE}/{no:02d}.webp',
             '_src': f'{interest_src}+{demand_src}',
         })
-    # 정렬: score desc → (채점표 전체순위 O asc) → 타이브레이커 N desc
-    out.sort(key=lambda x: (-x['_score'], x['_O'], -x['_tie']))
-    return out
+    # 정렬: score desc → (채점표 전체순위 O asc) → 타이브레이커 N desc → No asc
+    out.sort(key=lambda x: (-x['_score'], x['_O'], -x['_tie'], x['sheet_no']))
+    # 영구 규칙: 상위 TOP_N(100)개만 노출
+    if len(out) > TOP_N:
+        dropped = ', '.join(f'No.{x["sheet_no"]} {x["brand"]} {x["name"]} ({float(x["_score"]):.1f}점)' for x in out[TOP_N:])
+        log(f'[info] TOP {TOP_N} 상한 적용: 전체 {len(out)}개 중 {len(out) - TOP_N}개 제외 → {dropped}')
+    return out[:TOP_N]
 
 
 def image_no(it):

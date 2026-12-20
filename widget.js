@@ -1166,7 +1166,7 @@
       const sa = Number(a.score), sb = Number(b.score);
       if (Number.isFinite(sa) && Number.isFinite(sb) && sb !== sa) return sb - sa;
       return Number(a.sheet_rank || 0) - Number(b.sheet_rank || 0);
-    });
+    }).slice(0, CAPACITY); // 영구 규칙: 상위 100개만 노출 (클라이언트 이중 안전장치)
   }
 
   function rankDeltaHtml(item) {
