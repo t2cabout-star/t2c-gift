@@ -36,6 +36,14 @@
         --t2c-border-strong: #111111;
         --t2c-facade-stroke: #111111;
         --t2c-facade-subtle: rgba(17, 17, 17, 0.22);
+        --t2c-wall: #141414;
+        --t2c-wall-soft: rgba(20, 20, 20, 0.22);
+        --t2c-frame-line: rgba(20, 20, 20, 0.16);
+        --t2c-card-cornice: rgba(20, 20, 20, 0.1);
+        --t2c-glow-hi: rgba(255, 214, 140, 0.18);
+        --t2c-glow-lo: rgba(255, 214, 140, 0.08);
+        --t2c-glint: rgba(255, 214, 150, 0.5);
+        --t2c-sheen: rgba(20, 20, 20, 0.16);
         --t2c-tab-active-bg: #111111;
         --t2c-tab-active-fg: #ffffff;
         --t2c-back-bg: #161616;
@@ -79,6 +87,14 @@
           --t2c-border-strong: #ececec;
           --t2c-facade-stroke: #ececec;
           --t2c-facade-subtle: rgba(232, 232, 232, 0.24);
+          --t2c-wall: #ececec;
+          --t2c-wall-soft: rgba(236, 236, 236, 0.18);
+          --t2c-frame-line: rgba(236, 236, 236, 0.14);
+          --t2c-card-cornice: rgba(236, 236, 236, 0.1);
+          --t2c-glow-hi: rgba(255, 232, 190, 0.38);
+          --t2c-glow-lo: rgba(255, 232, 190, 0.16);
+          --t2c-glint: rgba(255, 238, 205, 0.55);
+          --t2c-sheen: rgba(236, 236, 236, 0.22);
           --t2c-tab-active-bg: #f3f3f3;
           --t2c-tab-active-fg: #111111;
           --t2c-back-bg: #161616;
@@ -110,6 +126,14 @@
         --t2c-border-strong: #ececec;
         --t2c-facade-stroke: #ececec;
         --t2c-facade-subtle: rgba(232, 232, 232, 0.24);
+        --t2c-wall: #ececec;
+        --t2c-wall-soft: rgba(236, 236, 236, 0.18);
+        --t2c-frame-line: rgba(236, 236, 236, 0.14);
+        --t2c-card-cornice: rgba(236, 236, 236, 0.1);
+        --t2c-glow-hi: rgba(255, 232, 190, 0.38);
+        --t2c-glow-lo: rgba(255, 232, 190, 0.16);
+        --t2c-glint: rgba(255, 238, 205, 0.55);
+        --t2c-sheen: rgba(236, 236, 236, 0.22);
         --t2c-tab-active-bg: #f3f3f3;
         --t2c-tab-active-fg: #111111;
         --t2c-back-bg: #161616;
@@ -131,29 +155,129 @@
         box-sizing: border-box;
       }
 
-      /* ── ① 백화점 파사드 (Architectural Facade) ── */
-      .t2c-facade {
-        margin-bottom: 18px;
+      /* ── ① 백화점 파사드 (A안 파리 펜화 일체형 건물) ── */
+      .t2c-root {
+        width: 100%;
+      }
+      /* 지붕: 투명 WebP 펜 라인아트 (라이트=검정 잉크 / 다크=invert 흰 잉크) */
+      .t2c-facade-roof-wrap {
+        position: relative;
+        width: 100%;
+        line-height: 0;
+        overflow: hidden;
+        transform-origin: 50% 100%;
       }
       .t2c-facade-roof {
         display: block;
         width: 100%;
-        height: 58px;
-        color: var(--t2c-facade-stroke);
-        overflow: visible;
+        height: auto;
+        user-select: none;
+        -webkit-user-select: none;
+        pointer-events: none;
       }
-      .t2c-facade-roof .t2c-line-subtle {
-        stroke: var(--t2c-facade-subtle);
+      @media (prefers-color-scheme: dark) {
+        .t2c-facade-roof { filter: invert(1); opacity: 0.9; }
       }
+      html.t2c-dark .t2c-facade-roof { filter: invert(1); opacity: 0.9; }
+
+      /* 지붕 도머 창문 5개 불빛 호흡 + 첨탑 글린트 (순수 CSS 오버레이) */
+      .t2c-roof-fx {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .t2c-roof-glow {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, var(--t2c-glow-hi) 0%, var(--t2c-glow-lo) 42%, rgba(0, 0, 0, 0) 72%);
+        opacity: 0.4;
+        will-change: opacity;
+        animation: t2cGlowBreath 5.4s ease-in-out infinite;
+      }
+      .t2c-roof-glow--w1 { left: 13.6%; top: 51.2%; width: 5.2%; height: 17.5%; animation-duration: 4.6s; animation-delay: -0.4s; }
+      .t2c-roof-glow--w2 { left: 27.8%; top: 51.2%; width: 5.2%; height: 17.5%; animation-duration: 5.8s; animation-delay: -2.1s; }
+      .t2c-roof-glow--w3 { left: 71.8%; top: 51.2%; width: 5.2%; height: 17.5%; animation-duration: 6.8s; animation-delay: -1.2s; }
+      .t2c-roof-glow--w4 { left: 85.7%; top: 51.2%; width: 5.2%; height: 17.5%; animation-duration: 4.2s; animation-delay: -3.0s; }
+      .t2c-roof-glow--arch { left: 50.4%; top: 54.5%; width: 10.5%; height: 25%; animation-duration: 6.2s; animation-delay: -2.6s; }
+      .t2c-roof-glint {
+        position: absolute;
+        width: 1.6%;
+        height: 4.4%;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, var(--t2c-glint) 0%, rgba(255, 238, 205, 0) 70%);
+        opacity: 0;
+        will-change: opacity;
+        animation: t2cGlint 7s ease-in-out infinite;
+      }
+      .t2c-roof-glint--l { left: 19.1%; top: 8.5%; animation-delay: 0.8s; }
+      .t2c-roof-glint--r { left: 80.8%; top: 8.5%; animation-delay: 4.2s; animation-duration: 8s; }
+
+      /* 건물 몸체: 좌·우 외벽 기둥 (바깥 1px + 안쪽 4px 간격 보조선) */
+      .t2c-building {
+        position: relative;
+        border-left: 1px solid var(--t2c-wall);
+        border-right: 1px solid var(--t2c-wall);
+      }
+      .t2c-building::before,
+      .t2c-building::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: var(--t2c-wall-soft);
+        pointer-events: none;
+        z-index: 6;
+      }
+      .t2c-building::before { left: 4px; }
+      .t2c-building::after { right: 4px; }
+
+      /* 간판: 상·하단 더블 라인 처마 */
       .t2c-facade-sign {
+        position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
         text-align: center;
-        padding: 18px 16px 20px;
-        border-left: 1px solid var(--t2c-border);
-        border-right: 1px solid var(--t2c-border);
-        border-bottom: 1px solid var(--t2c-border-strong);
+        padding: 24px 24px 22px;
+      }
+      .t2c-facade-sign::before {
+        content: "";
+        position: absolute;
+        left: 0; right: 0; top: 0;
+        height: 5px;
+        background: linear-gradient(to bottom, var(--t2c-wall) 0 1px, transparent 1px 4px, var(--t2c-wall-soft) 4px 5px);
+        pointer-events: none;
+      }
+      .t2c-facade-sign::after {
+        content: "";
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        height: 5px;
+        background: linear-gradient(to top, var(--t2c-wall) 0 1px, transparent 1px 4px, var(--t2c-wall-soft) 4px 5px);
+        pointer-events: none;
+      }
+      /* 간판 상단 더블 라인 위 은은한 빛 스침 (12s 주기) */
+      .t2c-sign-sheen {
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 5px;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 2;
+      }
+      .t2c-sign-sheen::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 24%;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--t2c-sheen), rgba(255, 255, 255, 0));
+        transform: translateX(-140%);
+        will-change: transform;
+        animation: t2cSheen 12s linear infinite;
       }
       .t2c-title {
         font-size: 22px;
@@ -163,81 +287,50 @@
         margin: 0;
         color: var(--t2c-text);
       }
-      .t2c-facade-stats {
-        margin-top: 9px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 6px 10px;
-        font-size: 12px;
-        color: var(--t2c-text-muted);
-        font-variant-numeric: tabular-nums;
-      }
-      .t2c-occupancy {
-        color: var(--t2c-text);
-        font-weight: 600;
-        letter-spacing: 0.02em;
-      }
-      .t2c-sep {
-        color: var(--t2c-text-faint);
-      }
-      .t2c-meta {
-        font-size: 12px;
-        color: var(--t2c-text-muted);
-      }
-      .t2c-floor-guide {
-        margin-top: 8px;
-        font-size: 11px;
-        letter-spacing: 0.08em;
-        color: var(--t2c-text-faint);
-      }
-      .t2c-floor-guide strong {
-        font-weight: 600;
-        color: var(--t2c-text-muted);
-      }
-
-      /* ── 상단 컨트롤 바: 콘셉트 1줄 + 층별 탭 ── */
-      .t2c-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 12px 16px;
-        margin-bottom: 18px;
-        padding-bottom: 14px;
-        border-bottom: 1px solid var(--t2c-border);
-      }
       .t2c-concept {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 4px 6px;
-        margin: 0;
+        margin: 11px 0 0;
         font-size: 12.5px;
-        line-height: 1.5;
+        line-height: 1.55;
         color: var(--t2c-text-muted);
         word-break: keep-all;
+        max-width: 780px;
       }
-      /* 문장 마지막 단어 + ⓘ 아이콘을 한 덩어리로 묶어 줄바꿈 시 아이콘만 떨어지지 않게 */
       .t2c-concept .t2c-nowrap {
-        display: inline-flex;
-        align-items: center;
+        display: inline-block;
         white-space: nowrap;
+      }
+
+      /* 탭 바: 가운데 정렬 + 하단 더블 라인 */
+      .t2c-header {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 15px 16px 15px;
+      }
+      .t2c-header::before {
+        content: "";
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        height: 5px;
+        background: linear-gradient(to top, var(--t2c-wall) 0 1px, transparent 1px 4px, var(--t2c-wall-soft) 4px 5px);
+        pointer-events: none;
       }
       .t2c-tabs {
         display: flex;
-        gap: 6px;
+        justify-content: center;
+        gap: 8px;
         flex-wrap: wrap;
       }
       .t2c-tab {
         background: transparent;
         border: 1px solid var(--t2c-border);
-        padding: 7px 14px;
+        border-radius: 0;
+        padding: 8px 16px;
         font-family: inherit;
         font-size: 12.5px;
         font-weight: 500;
-        letter-spacing: 0.01em;
+        letter-spacing: 0.04em;
         cursor: pointer;
         color: var(--t2c-text-muted);
         transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
@@ -264,6 +357,60 @@
         background: var(--t2c-tab-active-bg);
         color: var(--t2c-tab-active-fg);
         border-color: var(--t2c-tab-active-bg);
+      }
+
+      /* 그리드 하단 메타(기준 시각) & 기단(Plinth) */
+      .t2c-foot {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 4px 24px 10px;
+        min-height: 26px;
+      }
+      .t2c-meta {
+        font-size: 10.5px;
+        letter-spacing: 0.02em;
+        color: #9a9a9a;
+        font-variant-numeric: tabular-nums;
+      }
+      .t2c-plinth {
+        height: 9px;
+        background: linear-gradient(to top, var(--t2c-wall) 0 1px, transparent 1px 4px, var(--t2c-wall-soft) 4px 5px, transparent 5px 9px);
+        pointer-events: none;
+      }
+
+      /* ── 첫 진입 등장 애니메이션 (1회성, 총 1.1s 이내) ── */
+      .t2c-root.t2c-intro .t2c-facade-roof-wrap {
+        animation: t2cRoofReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .t2c-root.t2c-intro .t2c-facade-sign {
+        animation: t2cFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: 0.22s;
+      }
+      .t2c-root.t2c-intro .t2c-header {
+        animation: t2cFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: 0.42s;
+      }
+      @keyframes t2cRoofReveal {
+        0% { opacity: 0; transform: scale(1.035); clip-path: inset(0 0 100% 0); }
+        100% { opacity: 1; transform: scale(1); clip-path: inset(0 0 0 0); }
+      }
+      @keyframes t2cFadeUp {
+        0% { opacity: 0; transform: translateY(10px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes t2cGlowBreath {
+        0%, 100% { opacity: 0.52; }
+        50% { opacity: 1; }
+      }
+      @keyframes t2cGlint {
+        0%, 100% { opacity: 0; }
+        50% { opacity: 0.55; }
+      }
+      @keyframes t2cSheen {
+        0% { transform: translateX(-140%); }
+        22% { transform: translateX(520%); }
+        100% { transform: translateX(520%); }
       }
 
       /* ── T2C 지수 ⓘ 툴팁 버튼 & 포털 말풍선 ── */
@@ -363,9 +510,10 @@
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 10px;
+        padding: 16px 22px 2px;
       }
       @media (max-width: 768px) {
-        .t2c-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .t2c-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 12px 10px 2px; }
       }
 
       .t2c-card {
@@ -374,11 +522,21 @@
         perspective: 1100px;
         -webkit-perspective: 1100px;
         background: var(--t2c-niche-cavity);
-        border-radius: 6px;
+        border-radius: 0;
         box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.18);
         color: inherit;
         contain: layout style;
         -webkit-tap-highlight-color: transparent;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 0.34s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .t2c-card.is-in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .t2c-grid--fast .t2c-card {
+        transition-duration: 0.2s;
       }
       .t2c-card:focus-visible {
         outline: 2px solid var(--t2c-focus-ring);
@@ -399,11 +557,22 @@
       .t2c-face {
         position: absolute;
         inset: 0;
-        border-radius: 6px;
+        border-radius: 0;
         overflow: hidden;
         backface-visibility: hidden;
         -webkit-backface-visibility: hidden;
         transition: box-shadow 0.3s ease;
+      }
+      /* 직각 이중 테두리 쇼윈도 프레임 */
+      .t2c-frame {
+        position: absolute;
+        inset: 4px;
+        border: 1px solid var(--t2c-frame-line);
+        pointer-events: none;
+        z-index: 4;
+      }
+      .t2c-face--back .t2c-frame {
+        border-color: rgba(255, 255, 255, 0.16);
       }
       .t2c-face--front {
         background: var(--t2c-surface);
@@ -427,8 +596,21 @@
         pointer-events: none;
         z-index: 1;
       }
+      /* 카드 상단 얇은 수평 코니스 선: 01 / 2F Story 헤더 줄과 진열 칸 분리 */
+      .t2c-face--front::after,
+      .t2c-face--back::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 34px;
+        height: 1px;
+        background: var(--t2c-card-cornice);
+        pointer-events: none;
+        z-index: 3;
+      }
       .t2c-face--back {
-        background: var(--t2c-back-bg);
+        background: #161616;
         color: var(--t2c-back-fg);
         border: 1px solid var(--t2c-back-border);
         transform: rotateY(180deg);
@@ -530,11 +712,13 @@
         align-items: center;
         gap: 6px;
         z-index: 2;
+        white-space: nowrap;
       }
       .t2c-floor-badge {
         font-size: 11px;
         line-height: 1;
         color: var(--t2c-text-faint);
+        white-space: nowrap;
       }
       .t2c-soldout-badge {
         display: inline-flex;
@@ -611,7 +795,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 36px 10px 4px;
+        padding: 38px 10px 4px;
         overflow: hidden;
       }
       .t2c-img-wrap img {
@@ -919,25 +1103,45 @@
       }
 
       @media (max-width: 768px) {
-        .t2c-facade-roof { height: 42px; }
-        .t2c-facade-sign { padding: 14px 12px 16px; }
+        .t2c-building::before,
+        .t2c-building::after { display: none; }
+        .t2c-facade-sign { padding: 15px 10px 15px; }
         .t2c-title { font-size: 17px; letter-spacing: 0.11em; }
-        .t2c-facade-stats { font-size: 11px; margin-top: 7px; }
-        .t2c-floor-guide { font-size: 10px; letter-spacing: 0.05em; }
-        .t2c-header { margin-bottom: 14px; padding-bottom: 12px; }
-        .t2c-concept { font-size: 11.5px; }
-        .t2c-tab { padding: 6px 11px; font-size: 12px; }
+        .t2c-concept { font-size: 11.5px; margin-top: 8px; }
+        .t2c-header { padding: 12px 8px 12px; }
+        .t2c-tab { padding: 7px 11px; font-size: 12px; }
+        .t2c-tabs { gap: 6px; }
+        .t2c-foot { padding: 4px 12px 9px; }
         .t2c-rank-wrap { top: 11px; left: 12px; gap: 4px; }
         .t2c-rank { font-size: 12px; }
         .t2c-top-right { top: 11px; right: 12px; gap: 4px; }
-        .t2c-floor-badge { font-size: 10px; }
+        .t2c-floor-badge { font-size: 9.5px; letter-spacing: 0; }
         .t2c-soldout-badge { padding: 1px 4px; font-size: 9px; }
         .t2c-front-info { padding: 0 12px 9px; }
         .t2c-front-name { font-size: 12px; margin-bottom: 3px; }
         .t2c-score { gap: 3px; }
         .t2c-score .t2c-score-label { font-size: 10.5px; }
         .t2c-score .t2c-score-num { font-size: 12px; }
-        .t2c-img-wrap { padding: 30px 6px 3px; }
+        .t2c-img-wrap { padding: 37px 6px 3px; }
+      }
+      /* 모션 최소화 대응: 진입/배경 모션 전부 정지, 카드 항상 표시 */
+      @media (prefers-reduced-motion: reduce) {
+        .t2c-root.t2c-intro .t2c-facade-roof-wrap,
+        .t2c-root.t2c-intro .t2c-facade-sign,
+        .t2c-root.t2c-intro .t2c-header {
+          animation: none !important;
+        }
+        .t2c-roof-glow,
+        .t2c-roof-glint,
+        .t2c-sign-sheen::before {
+          animation: none !important;
+        }
+        .t2c-roof-glow { opacity: 0.55; }
+        .t2c-card {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
       }
     `;
     document.head.appendChild(style);
@@ -997,30 +1201,26 @@
     return '<span class="t2c-soldout-badge">일시 품절</span>';
   }
 
-  function facadeSvgHtml() {
+  const FLOOR_LABEL = { '1F': '1F Daily', '2F': '2F Story', '3F': '3F Moment' };
+  function floorLabel(floor) {
+    return FLOOR_LABEL[floor] || floor || '';
+  }
+
+  function facadeRoofHtml() {
+    const roofSrc = `${baseUrl}/images/facade-roof.webp`;
     return `
-      <svg class="t2c-facade-roof" viewBox="0 0 1100 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="none">
-        <!-- 최상단 계단식 코니스 -->
-        <line x1="370" y1="8" x2="730" y2="8" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <line x1="250" y1="18" x2="850" y2="18" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <line x1="0" y1="28" x2="1100" y2="28" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <!-- 수직 단차 라인 -->
-        <line x1="370" y1="8" x2="370" y2="18" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <line x1="730" y1="8" x2="730" y2="18" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <line x1="250" y1="18" x2="250" y2="28" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <line x1="850" y1="18" x2="850" y2="28" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <!-- 중앙 아치 & 좌우 파사드 기둥 -->
-        <path d="M476 72 A74 44 0 0 1 624 72" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <path class="t2c-line-subtle" d="M494 72 A56 32 0 0 1 606 72" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <line x1="0.5" y1="28" x2="0.5" y2="72" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <line x1="1099.5" y1="28" x2="1099.5" y2="72" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <line class="t2c-line-subtle" x1="120" y1="28" x2="120" y2="72" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <line class="t2c-line-subtle" x1="250" y1="28" x2="250" y2="72" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <line class="t2c-line-subtle" x1="850" y1="28" x2="850" y2="72" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <line class="t2c-line-subtle" x1="980" y1="28" x2="980" y2="72" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <!-- 하단 기준선 -->
-        <line class="t2c-line-subtle" x1="0" y1="71.5" x2="1100" y2="71.5" stroke-width="1" vector-effect="non-scaling-stroke"/>
-      </svg>
+      <div class="t2c-facade-roof-wrap">
+        <img class="t2c-facade-roof" src="${esc(roofSrc)}" alt="" aria-hidden="true" width="1269" height="398" decoding="async">
+        <div class="t2c-roof-fx" aria-hidden="true">
+          <span class="t2c-roof-glow t2c-roof-glow--w1"></span>
+          <span class="t2c-roof-glow t2c-roof-glow--w2"></span>
+          <span class="t2c-roof-glow t2c-roof-glow--arch"></span>
+          <span class="t2c-roof-glow t2c-roof-glow--w3"></span>
+          <span class="t2c-roof-glow t2c-roof-glow--w4"></span>
+          <span class="t2c-roof-glint t2c-roof-glint--l"></span>
+          <span class="t2c-roof-glint t2c-roof-glint--r"></span>
+        </div>
+      </div>
     `;
   }
 
@@ -1035,12 +1235,13 @@
     return `
       <div class="t2c-card-inner">
         <div class="t2c-face t2c-face--front">
+          <span class="t2c-frame" aria-hidden="true"></span>
           <div class="t2c-rank-wrap">
             <span class="t2c-rank">${rank}</span>${delta}
           </div>
           <div class="t2c-top-right">
             ${soldoutBadgeHtml(item)}
-            <span class="t2c-floor-badge">${esc(item.floor)}</span>
+            <span class="t2c-floor-badge">${esc(floorLabel(item.floor))}</span>
           </div>
           <div class="t2c-img-wrap">${media}</div>
           <div class="t2c-front-info">
@@ -1049,9 +1250,10 @@
           </div>
         </div>
         <div class="t2c-face t2c-face--back">
+          <span class="t2c-frame" aria-hidden="true"></span>
           <div class="t2c-back-top">
             <span class="t2c-back-rank-wrap"><span class="t2c-back-rank">${rank}</span>${delta}</span>
-            <span class="t2c-back-floor">${esc(item.floor)}</span>
+            <span class="t2c-back-floor">${esc(floorLabel(item.floor))}</span>
           </div>
           <div class="t2c-back-body">
             <div class="t2c-brand">${esc(item.brand)}</div>
@@ -1169,7 +1371,7 @@
         <div class="t2c-modal-thumb">${thumb}</div>
         <button class="t2c-modal-close" type="button" aria-label="닫기">×</button>
       </div>
-      <div class="t2c-modal-idx"><span>${rank}</span>${delta}<span>·</span><span>${esc(item.floor)}</span></div>
+      <div class="t2c-modal-idx"><span>${rank}</span>${delta}<span>·</span><span>${esc(floorLabel(item.floor))}</span></div>
       <div class="t2c-modal-brand">${esc(item.brand)}</div>
       <div class="t2c-modal-name" id="t2c-modal-title">${esc(item.name)}</div>
       ${item.price ? `<div class="t2c-modal-price">${esc(item.price)}</div>` : ''}
@@ -1296,7 +1498,45 @@
   }, { passive: true });
 
   /* ── 렌더링 ── */
-  function render(updatedAt) {
+  let revealObserver = null;
+  let hasIntroduced = false;
+
+  function setupCardReveal(root, intro) {
+    const cards = Array.from(root.querySelectorAll('.t2c-card'));
+    if (!cards.length) return;
+    const maxStagger = intro ? 12 : 10;
+    const step = intro ? 35 : 6;
+    const cap = intro ? 420 : 60;
+    cards.forEach((card, idx) => {
+      if (idx < maxStagger) {
+        const d = Math.min(idx * step, cap);
+        if (d > 0) card.style.transitionDelay = `${d}ms`;
+      }
+    });
+    if (typeof IntersectionObserver === 'undefined') {
+      cards.forEach(c => c.classList.add('is-in'));
+      return;
+    }
+    if (revealObserver) revealObserver.disconnect();
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-in');
+          revealObserver.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -4% 0px', threshold: 0.01 });
+    cards.forEach(c => revealObserver.observe(c));
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        cards.slice(0, maxStagger).forEach(c => c.classList.add('is-in'));
+      });
+    });
+  }
+
+  function render(updatedAt, opts) {
+    const intro = !!(opts && opts.intro) && !hasIntroduced;
+    if (intro) hasIntroduced = true;
     currentUpdatedAt = updatedAt;
     const ordered = sortByScore(allItems).map((item, i) => ({ item, rank: i + 1 }));
     const filtered = currentFloor === 'ALL'
@@ -1310,36 +1550,35 @@
       root.className = 't2c-root';
       container.appendChild(root);
     }
+    root.className = 't2c-root' + (intro ? ' t2c-intro' : '');
 
     root.innerHTML = `
-      <header class="t2c-facade">
-        ${facadeSvgHtml()}
-        <div class="t2c-facade-sign">
+      ${facadeRoofHtml()}
+      <div class="t2c-building">
+        <header class="t2c-facade-sign">
+          <div class="t2c-sign-sheen" aria-hidden="true"></div>
           <h2 class="t2c-title">T2C GIFT DEPARTMENT</h2>
-          <div class="t2c-facade-stats">
-            <span class="t2c-occupancy">${allItems.length} / ${CAPACITY} 입점</span>
-            ${updatedAt ? `<span class="t2c-sep" aria-hidden="true">·</span><span class="t2c-meta">${esc(updatedAt)} 기준</span>` : ''}
+          <p class="t2c-concept">${esc(CONCEPT_HEAD)} <span class="t2c-nowrap">${esc(CONCEPT_TAIL)}</span></p>
+        </header>
+        <div class="t2c-header">
+          <div class="t2c-tabs" role="group" aria-label="층별 안내">
+            <button type="button" aria-pressed="${currentFloor === 'ALL'}" class="t2c-tab ${currentFloor === 'ALL' ? 'active' : ''}" data-floor="ALL">전체</button>
+            <button type="button" aria-pressed="${currentFloor === '1F'}" class="t2c-tab ${currentFloor === '1F' ? 'active' : ''}" data-floor="1F">1F Daily</button>
+            <button type="button" aria-pressed="${currentFloor === '2F'}" class="t2c-tab ${currentFloor === '2F' ? 'active' : ''}" data-floor="2F">2F Story</button>
+            <button type="button" aria-pressed="${currentFloor === '3F'}" class="t2c-tab ${currentFloor === '3F' ? 'active' : ''}" data-floor="3F">3F Moment</button>
           </div>
-          <div class="t2c-floor-guide"><strong>FLOOR GUIDE</strong> — 1F Daily · 2F Story · 3F Moment</div>
         </div>
-      </header>
-      <div class="t2c-header">
-        <p class="t2c-concept">${esc(CONCEPT_HEAD)} <span class="t2c-nowrap">${esc(CONCEPT_TAIL)}&nbsp;${infoBtnHtml()}</span></p>
-        <div class="t2c-tabs" role="group" aria-label="층별 안내">
-          <button type="button" aria-pressed="${currentFloor === 'ALL'}" class="t2c-tab ${currentFloor === 'ALL' ? 'active' : ''}" data-floor="ALL">전체</button>
-          <button type="button" aria-pressed="${currentFloor === '1F'}" class="t2c-tab ${currentFloor === '1F' ? 'active' : ''}" data-floor="1F">1F Daily</button>
-          <button type="button" aria-pressed="${currentFloor === '2F'}" class="t2c-tab ${currentFloor === '2F' ? 'active' : ''}" data-floor="2F">2F Story</button>
-          <button type="button" aria-pressed="${currentFloor === '3F'}" class="t2c-tab ${currentFloor === '3F' ? 'active' : ''}" data-floor="3F">3F Moment</button>
+        <div class="t2c-grid${intro ? '' : ' t2c-grid--fast'}">
+          ${filtered.map((o, idx) => {
+            const item = o.item;
+            const cardA11y = mobile
+              ? `tabindex="0" aria-haspopup="dialog" aria-label="${esc(item.brand)} ${esc(item.name)} 상세 보기"`
+              : `tabindex="0" aria-label="${esc(item.brand)} ${esc(item.name)}"`;
+            return `<div class="t2c-card${item.image ? ' t2c-has-photo' : ''}" data-idx="${idx}" data-rank="${o.rank}" ${cardA11y}>${cardInner(item, o.rank, idx < 6, mobile)}</div>`;
+          }).join('')}
         </div>
-      </div>
-      <div class="t2c-grid">
-        ${filtered.map((o, idx) => {
-          const item = o.item;
-          const cardA11y = mobile
-            ? `tabindex="0" aria-haspopup="dialog" aria-label="${esc(item.brand)} ${esc(item.name)} 상세 보기"`
-            : `tabindex="0" aria-label="${esc(item.brand)} ${esc(item.name)}"`;
-          return `<div class="t2c-card${item.image ? ' t2c-has-photo' : ''}" data-idx="${idx}" data-rank="${o.rank}" ${cardA11y}>${cardInner(item, o.rank, idx < 6, mobile)}</div>`;
-        }).join('')}
+        <div class="t2c-foot">${updatedAt ? `<span class="t2c-meta">${esc(updatedAt)} 기준</span>` : ''}</div>
+        <div class="t2c-plinth" aria-hidden="true"></div>
       </div>
     `;
 
@@ -1348,7 +1587,7 @@
         currentFloor = btn.dataset.floor;
         closeTooltip();
         closeModal();
-        render(currentUpdatedAt);
+        render(currentUpdatedAt, { intro: false });
       });
     });
 
@@ -1376,6 +1615,8 @@
         }
       });
     });
+
+    setupCardReveal(root, intro);
   }
 
   fetch(`${baseUrl}/top100.json?t=${Date.now()}`)
@@ -1385,7 +1626,7 @@
     })
     .then(data => {
       allItems = Array.isArray(data.items) ? data.items : [];
-      render(data.updated_at || data.updatedAt || '');
+      render(data.updated_at || data.updatedAt || '', { intro: true });
     })
     .catch(() => {
       container.innerHTML = '<p class="t2c-error">데이터를 불러오는 중 문제가 발생했습니다.</p>';
