@@ -1,7 +1,7 @@
 # T2C 선물 백화점 자동 동기화 (sync_sheet.py + GitHub Actions)
 
-매시 정각(`cron: '0 * * * *'`)에 구글 시트 **`시트1`**(상품·설명·링크) + **`평가 채점표`**(점수)를 읽어
-`top100.json`을 다시 만들고, **실제로 바뀐 게 있을 때만** 커밋·푸시합니다(`[skip ci]`).
+매 2시간 정각(`cron: '0 */2 * * *'`)에 구글 시트 **`시트1`**(상품·설명·링크) + **`평가 채점표`**(점수)를 읽어
+`top100.json`을 다시 만들고, **실제로 바뀐 게 있을 때만** 커밋·푸시합니다.
 Cloudflare Pages는 `main` 푸시를 자동 배포하므로 변경이 생기면 실사이트 `https://text2context.com/gift/`도 함께 갱신됩니다.
 
 ---
@@ -21,7 +21,7 @@ GitHub 저장소 `t2cabout-star/t2c-gift` → **Settings ▸ Secrets and variabl
 ### 선택 (외부 데이터 40점 — 없으면 시트의 임시 J·K값을 그대로 유지)
 | 시크릿 | 쓰임 | 추가 준비 |
 |---|---|---|
-| `NAVER_DATALAB_CLIENT_ID`, `NAVER_DATALAB_CLIENT_SECRET` | NAVER API HUB 실측 (**같은 키 1쌍, 0원**)<br>· 층별 검색어트렌드 12점 (`data/datalab_cache.json` · 24h)<br>· 층별 블로그 후기량 6점 (`data/blog_cache.json` · 50분)<br>· 카페 선물 글 수 — 층별 선물 언급량·선물친화도 (`data/cafe_cache.json` · 50분)<br>· 블로그 선물 표본 30건 — 선물 언급량·클린 만족도 (`data/blog_gift_cache.json` · 50분)<br>· 쇼핑인사이트 (`data/shopping_cache.json` · 24h) — **참고 지표, 점수 미반영** | ncloud.com ▸ NAVER API HUB에서 Application 등록(검색어트렌드·쇼핑인사이트·블로그·카페 사용 체크) 후 Client ID/Secret을 이 두 시크릿에 저장 |
+| `NAVER_DATALAB_CLIENT_ID`, `NAVER_DATALAB_CLIENT_SECRET` | NAVER API HUB 실측 (**같은 키 1쌍, 0원**)<br>· 층별 검색어트렌드 5점 (`data/datalab_cache.json` · 24h)<br>· 층별 블로그 후기량 0점 — 선물친화도 분모(블로그 전체 글 수) 전용 (`data/blog_cache.json` · 50분)<br>· 카페 선물 글 수 — 층별 선물 언급량 5점·선물친화도 15점 (`data/cafe_cache.json` · 50분)<br>· 블로그 선물 표본 100건 — 선물 언급량·클린 만족도 15점 (`data/blog_gift_cache.json` · 50분)<br>· 쇼핑인사이트 (`data/shopping_cache.json` · 24h) — **참고 지표, 점수 미반영** | ncloud.com ▸ NAVER API HUB에서 Application 등록(검색어트렌드·쇼핑인사이트·블로그·카페 사용 체크) 후 Client ID/Secret을 이 두 시크릿에 저장 |
 | `NAVER_SEARCHAD_API_KEY`, `NAVER_SEARCHAD_SECRET`, `NAVER_SEARCHAD_CUSTOMER_ID` | 네이버 검색광고 키워드도구 월간 검색수 — **참고 지표(점수 미반영)** | searchad.naver.com ▸ 도구 ▸ API 사용관리. 결과는 `data/searchad_cache.json`에 **주 1회** 캐시 |
 | `GA4_PROPERTY_ID` | 현재 공식에서 미사용(함수만 보존) | — |
 
@@ -35,42 +35,46 @@ GitHub ▸ **Actions ▸ sync-t2c-gift ▸ Run workflow** (`workflow_dispatch`) 
 
 ## 점수 계산 규칙 — **T2C 지수 v2 (LIVE)** (`scripts/sync_sheet.py`)
 
-`AI MD (60)` + `외부 데이터 (40)` = `100점`
+`AI MD (60)` + `외부 데이터 (40: 5/5/15/15)` = `100점`
 
 | 구분 | 배점 | 계산 |
 |---|---|---|
-| **AI MD** | 60 | 완성도 15 · 선물의 매력 20 · 수령 안전성 15 · 가격 납득도 10 — 각 `(점수−1)/4 × 가중치`. 가격 납득도가 비면 앞 세 항목으로 60점 환산. **품절 −1.5** (`시트1` K열 “현재 (일시)품절/판매정지”) |
-| **층별 검색어트렌드** | 12 | DataLab 검색어트렌드(일 1회 캐시) → **같은 층(1F Daily·2F Story·3F Moment) 안에서만** `0.5·midrank + 0.5·log1p` 정규화 |
-| **층별 선물 언급량** | 12 | `카페 선물 글 수`(`"{브랜드 제품명} 선물"` cafearticle total) + `블로그 선물 클린 추정 수`(`"{브랜드 제품명} 선물"` blog total × 클린 표본 비율) → 층별 정규화 |
-| **선물친화도** | 6 | 베이즈 스무딩 비율 → 101개 전체 정규화. 아래 수식 참조 |
-| **클린 만족도** | 4 | 블로그 선물 표본(display=30, sort=sim) title+description → 광고 필터 → 베이즈 스무딩 만족 비율 × 4.0. 아래 수식 참조 |
-| **층별 블로그 후기량** | 6 | `"{브랜드 제품명}"` blog total(50분 캐시) → 층별 정규화 |
+| **AI MD** | 60 | 완성도 15 · 선물의 매력 15 · 수령 안전성 15 · 가격 납득도 15 (채점표 6행에서 읽음) — 각 `(점수−1)/4 × 가중치`. 가격 납득도가 비면 앞 세 항목으로 60점 환산. **품절 −1.5** (`시트1` K열 “현재 (일시)품절/판매정지”) |
+| **층별 검색어트렌드** | 5 | DataLab 검색어트렌드(일 1회 캐시) → **같은 층(1F Daily·2F Story·3F Moment) 안에서만** `0.5·midrank + 0.5·log1p` 정규화 |
+| **층별 선물 언급량** | 5 | `카페 선물 글 수`(`"{브랜드 제품명} 선물"` cafearticle total) + `블로그 선물 클린 추정 수`(`"{브랜드 제품명} 선물"` blog total × 클린 표본 비율) → 층별 정규화 |
+| **선물친화도** | 15 | 베이즈 스무딩 비율 → 101개 전체 정규화. 아래 수식 참조 |
+| **클린 만족도** | 15 | 블로그 선물 표본(display=100, sort=sim) title+description → 광고·협찬 + 추천 모음글 필터 → 베이즈 스무딩 만족 비율 → 101개 midrank 백분위를 `0.45 + 0.55 × pct`로 완만하게 상대점수화(6.8~15.0점). 아래 수식 참조 |
+| **층별 블로그 후기량** | 0 | `"{브랜드 제품명}"` blog total(50분 캐시) → 층별 정규화. **점수 미반영** — 선물친화도(15점)의 분모(블로그 전체 글 수)로만 계속 조회·사용 |
 
 - **정규화 공통**: `0.5·(백분위 평균순위) + 0.5·(log1p 규모/최대값)` (`_normalized_index`). 층별 지표는 각 층 안에서만 적용해 전자제품·명품 브랜드가 다른 층을 0으로 누르지 않게 함.
-- **선물친화도 (6점)**:
+- **선물친화도 (15점)**:
   - `raw = 카페 선물 글 수 + 블로그 선물 클린 추정 수`
   - `gift_mentions_capped = min(raw, blog_total)` — 100% 초과 비율 방지
   - `p0 = clip( Σ gift_mentions_capped ÷ Σ blog_total , 0.05, 0.5 )` — `blog_total >= 30` 품목만 사용(통합 비율)
   - `smoothed_rate = (gift_mentions_capped + m·p0) / (blog_total + m)`, **`m = 50`** (`AFFINITY_M`)
-  - 101개 전체 기준 `_normalized_index(smoothed_rate, scale=1.0)` → × 6점
-- **클린 만족도 (4점)**: 표본 `GET /search/v1/blog?query={브랜드 제품명} 선물&display=30&start=1&sort=sim&format=json`의 최대 30건
-  - 광고·협찬 필터(제목+요약, HTML 태그 제거 후) 매칭 게시물은 **제외**: 아래 키워드 목록
+  - 101개 전체 기준 `_normalized_index(smoothed_rate, scale=1.0)` → × 15점
+- **클린 만족도 (15점)**: 표본 `GET /search/v1/blog?query={브랜드 제품명} 선물&display=100&start=1&sort=sim&format=json`의 최대 100건 (1품목 1회 호출 · 추가 호출 비용 0)
+  - 광고·협찬 필터 + 추천 모음글 필터(제목+요약, HTML 태그 제거 후) 매칭 게시물은 **제외**: 아래 키워드 목록. 추천 모음글은 `listicle_filtered_count`로 따로 기록
+  - 클린 표본 = `sample_count − ad_filtered_count − listicle_filtered_count`, 클린 비율 = `clean_sample_count / sample_count`
   - 클린 게시물에서 긍정/부정 키워드 매칭 — **게시물당 긍정·부정 각 최대 1회**
-  - `rate = (pos + α) / (pos + neg + α + β)` · `α + β = 6` · `α/(α+β) = 전체 클린 표본의 경험적 평균 pos/(pos+neg)`
-  - 점수 = `rate × 4.0` (0..4 직접 해석)
+  - `raw_rate = (pos + α) / (pos + neg + α + β)` · `α + β = 6` · `α/(α+β) = 전체 클린 표본의 경험적 평균 pos/(pos+neg)`
+  - 완만한 상대점수화: `pct = 101개 전체 만족도 midrank 백분위` · `index = 0.45 + 0.55 × pct` (동점은 같은 점수) → 점수 = `index × 15.0` = **6.8~15.0점** (감사용 `raw_rate`·`satisfaction_pct`는 debug에 그대로 보존)
+- **층별 블로그 후기량 (0점)**: `"{브랜드 제품명}"` blog total은 계속 조회해 선물친화도(15점)의 분모 `blog_total`로만 사용합니다(점수 미반영).
+- **캐시 무효화**: `blog_gift_cache.json`은 `display`·`ad_filter_re`·`listicle_filter_re`·`pos_re`·`neg_re`가 현재 코드와 모두 같을 때만 재사용합니다.
 - **참고 지표(점수 미반영)**: 쇼핑인사이트(`/shopping/v1/categories`, 일 1회 캐시)·SearchAd(주 1회 캐시)는 계속 수집·기록만 함.
 - **무료 한도**: 101품목 × 3검색(blog·cafe·blog 선물) × 24회 = **7,272회/일** — 검색 API 무료 한도 25,000회/일의 **29%**. + DataLab ≈ 26회/일, 쇼핑인사이트 ≤4회/일.
 - **실패 처리**: 실패/누락된 외부 항목은 검색어트렌드 지수로 비례 대체, 키 없음/전부 실패면 `시트 임시 J·K` 유지.
 - **광고·협찬 필터 키워드 (`AD_FILTER_RE`)**: `협찬|체험단|제공받아|제공받|원고료|소정의|서포터즈|유료광고|파트너스|광고|무상제공|리뷰어|기자단`
-- **긍정 키워드 (`POS_RE`)**: `만족|감동|추천|인생템|최애|센스|잘샀|잘 샀|기분 좋|기분좋|완벽|예뻐|고급|좋아해|좋아하|성공적|찰떡|딱이|호평`
-- **부정 키워드 (`NEG_RE`)**: `아쉽|아쉬|별로|호불호|실망|불편|비싸|부담스럽|교환|환불|반품|불량|후회|애매`
+- **추천 모음글 필터 (`LISTICLE_FILTER_RE`)**: `추천\s*(리스트|모음|템|순위|베스트|BEST|가이드)|TOP\s*\d+|베스트\s*\d+|선물\s*모음|선물\s*리스트|선물\s*총정리|기프트\s*가이드|모음집|총정리|큐레이션|\b\d+\s*(가지|선)\b`
+- **긍정 키워드 (`POS_RE`)**: `만족|감동|추천|인생템|최애|센스|잘샀|잘 샀|기분 좋|기분좋|완벽|예뻐|고급|좋아해|좋아하|성공적|찰떡|딱이|호평|반응\s*좋|센스\s*있|고맙다|감사해|인생\s*선물|또\s*사|재구매|최고의\s*선물`
+- **부정 키워드 (`NEG_RE`)**: `아쉽|아쉬|별로|호불호|실망|불편|비싸|부담스럽|교환|환불|반품|불량|후회|애매|취향\s*타|이미\s*있|흔하|흔해|흔한|안\s*씀|안씀|처치곤란|난감`
 
-- 외부 40점 배점은 코드 상수 `EXT_WEIGHTS = {'trend': 12, 'gift_mentions': 12, 'affinity': 6, 'satisfaction': 4, 'blog': 6}`에 고정, AI MD 가중치(C6~F6)는 `평가 채점표` 6행에서 읽습니다.
+- 외부 40점 배점은 코드 상수 `EXT_WEIGHTS = {'trend': 5, 'gift_mentions': 5, 'affinity': 15, 'satisfaction': 15, 'blog': 0}`으로 고정(5 / 5 / 15 / 15 = 40, `blog`는 선물친화도 분모 전용 0점), AI MD 가중치(C6~F6)는 `평가 채점표` 6행에서 읽습니다.
 - 표시 반올림은 시트와 같은 half-up 1자리: `AI 소계(반올림) + 외부 소계(반올림) = 종합 점수`.
 - 정렬: `score` 내림차순 → 채점표 전체 순위(O열) 오름차순 → 타이브레이커 N.
 - `rank_delta` = 이전 커밋 `top100.json` 순위 − 새 순위 (신규 상품은 `null` → 위젯 `NEW`).
 - `url` = `시트1` L열(값이 http로 시작할 때만), `comment` = P열, `tip` = O열, `floor` = Q열의 `1F/2F/3F`.
-- `top100.json` 최상위 `debug` 블록에 배점·`p0`·`m`·`α`·`β`·필터 정규식과 101품목 전체(제외된 101위 포함)의 구성점수·`ad_filtered_count`·`clean_sample_count`·`pos_count`·`neg_count`·`satisfaction_pct`·`raw_affinity_pct`를 기록합니다(감사용, `widget.js` 미사용).
+- `top100.json` 최상위 `debug` 블록에 배점·`blog_gift_display`·`p0`·`m`·`α`·`β`·만족도 상대점수화 파라미터(`scale_floor`·`scale_ceil`·`scaling`)·필터 정규식(`ad`·`listicle`·`pos`·`neg`)과 101품목 전체(제외된 101위 포함)의 구성점수·`ad_filtered_count`·`listicle_filtered_count`·`clean_sample_count`·`pos_count`·`neg_count`·`satisfaction_rate`·`satisfaction_pct`·`satisfaction_percentile`·`satisfaction_index`·`raw_affinity_pct`를 기록합니다(감사용, `widget.js` 미사용).
 
 ## 로컬 검증 (시트 접근 없이)
 
@@ -83,7 +87,5 @@ python3 scripts/sync_sheet.py --sheet-json sheet1.json --score-json score.json -
 ## 배포 메모 — Cloudflare Pages와 스킵 지시문
 
 Cloudflare Pages Git 연동은 커밋 메시지에 `[skip ci]` 계열 스킵 지시문이 들어 있으면 해당 푸시의 배포를 **건너뜁니다**.
-매시 자동 동기화 봇 커밋(`chore(sync): top100.json 자동 동기화 [skip ci]`)은 그래서 Pages에 배포되지 않습니다.
-`top100.json`이 바뀐 봇 커밋 뒤에는 스킵 지시문이 없는 커밋(문서·코드 변경)을 한 번 푸시하거나
-Pages 대시보드에서 별도로 배포해야 실사이트(`https://t2c-gift.pages.dev`, `https://text2context.com/gift/`)에 반영됩니다.
-(동기화 워크플로 트리거는 `schedule`·`workflow_dispatch`뿐이라 봇 커밋에서 스킵 지시문을 빼도 GitHub Actions 루프는 생기지 않습니다.)
+현재 자동 동기화 봇 커밋(`chore(sync): top100.json 자동 동기화`)은 스킵 지시문 없이 커밋되므로 `top100.json`이 바뀐 푸시는 Pages에도 자동 배포됩니다.
+(동기화 워크플로 트리거는 `schedule`·`workflow_dispatch`뿐이라 봇 커밋으로 GitHub Actions 루프는 생기지 않습니다.)
