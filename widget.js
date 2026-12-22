@@ -968,6 +968,7 @@
         border-radius: 2px;
         background: var(--t2c-delta-new-bg);
         color: var(--t2c-delta-new-fg);
+        font-family: "Space Grotesk", "Gothic A1", sans-serif;
         font-size: 9px;
         letter-spacing: 0.06em;
       }
@@ -2083,7 +2084,7 @@
     if (!item || !Object.prototype.hasOwnProperty.call(item, 'rank_delta')) return '';
     const d = item.rank_delta;
     if (d === null) {
-      return '<span class="t2c-delta t2c-delta--new" aria-label="신규">신규</span>';
+      return '<span class="t2c-delta t2c-delta--new" aria-label="New">New</span>';
     }
     const n = Number(d);
     if (!Number.isFinite(n) || n === 0) return '';
