@@ -6,7 +6,7 @@
 
   const STYLE_ID = 't2c-gift-dept-style';
   const CAPACITY = 100;
-  const RUNNER_SUB_HTML = '백선 백화점은 지금 건네기 좋은 선물 <strong>100가지</strong>를 제안합니다.';
+  const RUNNER_SUB_HTML = '백선 백화점은 지금 건네기 좋은 선물 <br class="t2c-mo-br">100가지를 제안합니다.';
   const FOOTER_ABOUT = '백선 백화점은 지금 건네기 좋은 선물 100가지를 제안하는 큐레이팅 기프트 가이드입니다. 모든 선물은 받는 이의 일상과 주는 이의 마음을 먼저 살피는 엄격한 기준으로 큐레이팅합니다. 제품의 실제 검색량, 제품 후기, 만족도, 쇼핑 등의 데이터를 실시간으로 읽어, 지금 가장 적합한 선물을 제안합니다. 선물로서의 매력과 시장 반응에 기반한 백선 지수를 통해 늘 새로운 100가지의 선물 리스트를 만나보세요.';
   const FOOTER_FEE = '일부 링크를 통해 구매하면 제휴 포인트 또는 일정액의 수수료를 받습니다.';
   /* 백선 지수 정의 — 툴팁과 '백선 지수' 모달이 공유 */
@@ -601,33 +601,47 @@
         overflow: visible;
       }
 
-      /* 러너 아래 메타·부제 라인 — 상단 콘셉트 문장 B안(에디토리얼 세리프 · 확대) */
+      /* 러너 아래 메타·부제 라인 — 3단 도록 밴드(좌 INDEX · 중앙 문장 · 우 01—100) */
       .t2c-runner-meta {
-        padding: 0 12px;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: baseline;
+        gap: 16px;
+        margin: 28px 0 0;
+        padding: 0 0 18px;
         text-align: center;
       }
       .t2c-runner-sub {
-        margin: 34px 0 32px;
+        margin: 0;
         font-family: "Noto Serif KR", Georgia, "AppleMyungjo", serif !important;
-        font-size: 19px;
+        font-size: 17.5px;
         font-weight: 500;
-        letter-spacing: -0.015em;
+        letter-spacing: -0.02em;
         line-height: 1.5;
-        color: var(--t2c-ink-soft);
+        color: var(--t2c-ink);
         word-break: keep-all;
         text-wrap: balance;
       }
-      .t2c-runner-sub strong {
-        color: var(--t2c-ink);
-        font-weight: 700;
+      .t2c-runner-anchor {
+        font-family: "Space Grotesk", sans-serif !important;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: 0.08em;
+        color: var(--t2c-meta);
+        white-space: nowrap;
+        user-select: none;
       }
+      .t2c-runner-anchor-l { justify-self: start; }
+      .t2c-runner-anchor-r { justify-self: end; }
+      .t2c-mo-br { display: none; }
 
       /* 건물 몸체: 섹션 상단 1px 잉크 수평선만 (좌우·하단 박스 테두리 제거) */
       .t2c-building {
         position: relative;
         margin-left: calc(2.79748% - 0.5px);
         margin-right: calc(2.87628% - 0.5px);
-        margin-top: 30px;
+        margin-top: 0;
         border-top: 1px solid var(--t2c-ink);
         border-left: 0;
         border-right: 0;
@@ -2099,9 +2113,11 @@
         .t2c-packhead-code { font-size: 8.5px; letter-spacing: 0.06em; opacity: 0.82; }
         .t2c-tear { padding: 11px 2px 10px; gap: 9px; }
         .t2c-tear-label { font-size: 8.5px; letter-spacing: 0.16em; }
-        .t2c-runner-meta { padding: 0 8px; }
-        .t2c-runner-sub { font-size: 15.5px; line-height: 1.55; margin: 24px 0 22px; }
-        .t2c-building { margin-top: 22px; }
+        .t2c-runner-meta { display: block; margin: 20px 0 0; padding: 0 0 16px; }
+        .t2c-runner-anchor { display: none; }
+        .t2c-runner-sub { font-size: 15px; line-height: 1.55; letter-spacing: -0.02em; }
+        .t2c-mo-br { display: inline; }
+        .t2c-building { margin-top: 0; }
         .t2c-header { flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px 18px; }
         .t2c-tabs { justify-content: center; gap: 16px; }
         .t2c-tab { padding: 2px 0 4px; font-size: 14px; letter-spacing: 0.005em; }
@@ -3203,7 +3219,9 @@
           <div class="t2c-tear" aria-hidden="true"><span class="t2c-tear-line"></span><span class="t2c-tear-label">&#9986; TEAR HERE</span><span class="t2c-tear-line"></span></div>
           <div class="t2c-runner">${RUNNER_SVG}</div>
           <div class="t2c-runner-meta">
+            <span class="t2c-runner-anchor t2c-runner-anchor-l" aria-hidden="true">INDEX</span>
             <p class="t2c-runner-sub">${RUNNER_SUB_HTML}</p>
+            <span class="t2c-runner-anchor t2c-runner-anchor-r" aria-hidden="true">01—100</span>
           </div>
         </div>
       </div>
