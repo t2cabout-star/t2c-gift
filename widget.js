@@ -110,7 +110,7 @@
     document.head.appendChild(fl);
   }
 
-  /* 에디토리얼 세리프 — Libre Bodoni(탭 영문·숫자 + 카드 뒷면 브랜드명, 전체 문자) + Noto Serif KR 서브셋(탭 '전체' + 상단 콘셉트 문장) */
+  /* 에디토리얼 세리프 — Libre Bodoni(탭 영문·숫자 + 카드 뒷면 브랜드명, 전체 문자) + Noto Serif KR 서브셋(탭 '전체' + 상단 콘셉트 문장 + 안내 모달 제목·기준 소제목) */
   if (!document.getElementById('t2c-gift-font-libre')) {
     const fb = document.createElement('link');
     fb.id = 't2c-gift-font-libre';
@@ -122,7 +122,7 @@
     const ft = document.createElement('link');
     ft.id = 't2c-gift-font-serif-tabs';
     ft.rel = 'stylesheet';
-    ft.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&text=%EC%A0%84%EC%B2%B41230FDSailytorMmen%EB%B0%B1%EC%84%A0%ED%99%94%EC%A0%90%EC%9D%80%EC%A7%80%EA%B8%88%EA%B1%B4%EB%84%A4%EA%B8%B0%EC%A2%8B%EB%AC%BC%EA%B0%80%EC%9D%84%EC%A0%9C%EC%95%88%ED%95%A9%EB%8B%88%EB%8B%A4.&display=swap';
+    ft.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&text=%EC%A0%84%EC%B2%B41230FDSailytorMmen%EB%B0%B1%EC%84%A0%ED%99%94%EC%A0%90%EC%9D%80%EC%A7%80%EA%B8%88%EA%B1%B4%EB%84%A4%EA%B8%B0%EC%A2%8B%EB%AC%BC%EA%B0%80%EC%9D%84%EC%A0%9C%EC%95%88%ED%95%A9%EB%8B%88%EB%8B%A4.%ED%81%90%EB%A0%88%EC%9D%B4%ED%8C%85%EC%A4%80%EC%86%8C%EA%B0%9C%EC%88%98%EB%82%B4%EC%9A%B4%EC%98%81%EB%A1%9C%EC%83%88%EC%B7%A8%ED%96%A5%EA%BE%B8%ED%95%9C%EC%93%B0%EC%9E%84%EB%B6%84%EB%AA%85%EB%B0%B0%EA%B2%BD%EC%95%8C%EB%A7%9E%EA%B5%AC%EC%84%B1%EB%A5%BC%20&display=swap';
     document.head.appendChild(ft);
   }
 
@@ -192,6 +192,20 @@
         --t2c-paper: #ffffff;
         --t2c-sheen-hi: rgba(255, 255, 255, 0.32);
         --t2c-sheen-edge: rgba(198, 214, 232, 0.20);
+        /* 안내 모달 4종 — 시안 ① 중앙 560px 에디토리얼 모달 */
+        --t2c-info-backdrop: rgba(255, 255, 255, 0.55);
+        --t2c-info-bg: #ffffff;
+        --t2c-info-border: #d4d4d0;
+        --t2c-info-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+        --t2c-info-rule: #111111;
+        --t2c-info-title: #111111;
+        --t2c-info-close: #111111;
+        --t2c-info-close-hover: #000000;
+        --t2c-info-text: #3a3a37;
+        --t2c-info-desc: #454542;
+        --t2c-info-kw: #111111;
+        --t2c-info-num: #a3a39e;
+        --t2c-info-row: #e5e5e1;
 
         font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
         color: var(--t2c-text);
@@ -259,6 +273,19 @@
           --t2c-sheet-close-fg: #dddddd;
           --t2c-sheet-close-active-bg: rgba(255, 255, 255, 0.08);
           --t2c-sheet-meta: #888888;
+          --t2c-info-backdrop: rgba(17, 17, 17, 0.58);
+          --t2c-info-bg: #141414;
+          --t2c-info-border: #2c2c2c;
+          --t2c-info-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+          --t2c-info-rule: #ececec;
+          --t2c-info-title: #ececec;
+          --t2c-info-close: #ececec;
+          --t2c-info-close-hover: #ffffff;
+          --t2c-info-text: #b0b0ad;
+          --t2c-info-desc: #b0b0ad;
+          --t2c-info-kw: #ececec;
+          --t2c-info-num: #5e5e5e;
+          --t2c-info-row: #2c2c2c;
         }
         #t2c-gift-dept .t2c-brand { color: #b3b3b3; }
       }
@@ -319,6 +346,19 @@
         --t2c-sheet-close-fg: #dddddd;
         --t2c-sheet-close-active-bg: rgba(255, 255, 255, 0.08);
         --t2c-sheet-meta: #888888;
+        --t2c-info-backdrop: rgba(17, 17, 17, 0.58);
+        --t2c-info-bg: #141414;
+        --t2c-info-border: #2c2c2c;
+        --t2c-info-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+        --t2c-info-rule: #ececec;
+        --t2c-info-title: #ececec;
+        --t2c-info-close: #ececec;
+        --t2c-info-close-hover: #ffffff;
+        --t2c-info-text: #b0b0ad;
+        --t2c-info-desc: #b0b0ad;
+        --t2c-info-kw: #ececec;
+        --t2c-info-num: #5e5e5e;
+        --t2c-info-row: #2c2c2c;
       }
       html.t2c-dark #t2c-gift-dept .t2c-brand,
       .t2c-dark .t2c-brand { color: #b3b3b3; }
@@ -1630,8 +1670,8 @@
         color: var(--t2c-mut);
       }
 
-      /* ── 백선 지수 기준 안내 모달 ── */
-      .t2c-info-modal {
+      /* ── 안내 모달 4종 — 시안 ① 중앙 560px 에디토리얼 모달 ── */
+      #t2c-gift-dept .t2c-info-modal {
         position: fixed;
         inset: 0;
         z-index: 10000;
@@ -1642,88 +1682,192 @@
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-        transition: opacity 0.2s ease, visibility 0.2s ease;
+        transition: opacity 0.28s var(--t2c-ease), visibility 0.28s var(--t2c-ease);
       }
-      .t2c-info-modal.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
-      .t2c-info-backdrop {
+      #t2c-gift-dept .t2c-info-modal.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+      #t2c-gift-dept .t2c-info-backdrop {
         position: absolute;
         inset: 0;
-        background: rgba(0, 0, 0, 0.32);
+        background: var(--t2c-info-backdrop);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
       }
-      .t2c-info-dialog {
+      #t2c-gift-dept .t2c-info-dialog {
         position: relative;
-        width: min(100%, 400px);
-        padding: 22px 22px 20px;
-        background: var(--t2c-surface);
-        color: var(--t2c-text);
-        border: 1px solid var(--t2c-hair);
-        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.12);
+        width: min(100%, 560px);
+        max-height: min(86vh, 720px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        padding: 36px 40px 40px;
+        background: var(--t2c-info-bg);
+        color: var(--t2c-info-text);
+        border: 1px solid var(--t2c-info-border);
+        border-radius: 0;
+        box-shadow: var(--t2c-info-shadow);
+        transform: translateY(10px);
+        transition: transform 0.28s var(--t2c-ease);
       }
-      .t2c-info-head {
+      #t2c-gift-dept .t2c-info-modal.is-open .t2c-info-dialog { transform: translateY(0); }
+      #t2c-gift-dept .t2c-info-head {
         display: flex;
-        align-items: center;
+        align-items: baseline;
         justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 14px;
+        gap: 16px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--t2c-info-rule);
       }
-      .t2c-info-title {
+      #t2c-gift-dept .t2c-info-title {
         margin: 0;
-        font-size: 14px;
-        font-weight: 700;
-        letter-spacing: -0.01em;
+        font-family: "Noto Serif KR", Georgia, "AppleMyungjo", serif;
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
         line-height: 1.3;
-        color: var(--t2c-text);
+        color: var(--t2c-info-title);
+        white-space: nowrap;
       }
-      .t2c-info-close {
+      #t2c-gift-dept .t2c-info-close {
         display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 24px;
-        height: 24px;
-        padding: 0;
-        margin: 0;
-        border: 1px solid var(--t2c-hair);
-        border-radius: 50%;
+        align-items: baseline;
+        gap: 4px;
+        margin: -8px -4px;
+        padding: 8px 4px;
+        border: 0;
+        border-radius: 0;
         background: transparent;
         box-shadow: none;
-        font-size: 14px;
+        -webkit-appearance: none;
+        appearance: none;
+        font-family: "Space Grotesk", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0;
         line-height: 1;
-        color: var(--t2c-text);
+        color: var(--t2c-info-close);
+        white-space: nowrap;
         cursor: pointer;
+        text-transform: none;
+        text-decoration: none;
+        transition: color 0.18s var(--t2c-ease);
       }
-      .t2c-info-close:hover { background: var(--t2c-surface-subtle); }
-      .t2c-info-body {
+      #t2c-gift-dept .t2c-info-close-x {
+        display: inline-block;
+        font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 15px;
+        line-height: 1;
+        transform: translateY(1px);
+      }
+      #t2c-gift-dept .t2c-info-close:hover,
+      #t2c-gift-dept .t2c-info-close:focus {
+        color: var(--t2c-info-close-hover);
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        text-decoration: none;
+      }
+      #t2c-gift-dept .t2c-info-close:focus:not(:focus-visible) { outline: none; }
+      #t2c-gift-dept .t2c-info-close:focus-visible {
+        outline: 1px solid var(--t2c-focus-ring);
+        outline-offset: 4px;
+        box-shadow: none;
+      }
+      #t2c-gift-dept .t2c-info-body {
         margin: 0;
-        font-size: 12.5px;
-        line-height: 1.65;
-        color: var(--t2c-text);
+        padding-top: 22px;
+        font-family: "Pretendard", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.78;
+        letter-spacing: -0.005em;
+        color: var(--t2c-info-text);
         word-break: keep-all;
+        overflow-wrap: break-word;
+        text-wrap: pretty;
       }
-      .t2c-info-list {
+      #t2c-gift-dept .t2c-info-body--list { padding-top: 0; }
+      #t2c-gift-dept .t2c-info-body p { margin: 0; }
+      #t2c-gift-dept .t2c-info-body--about p + p { margin-top: 15px; }
+      #t2c-gift-dept .t2c-info-list {
         list-style: none;
         margin: 0;
         padding: 0;
+      }
+      #t2c-gift-dept .t2c-info-list li {
         display: grid;
-        gap: 7px;
+        grid-template-columns: 140px minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--t2c-info-row);
       }
-      .t2c-info-list li {
-        font-size: 12.5px;
-        line-height: 1.55;
-        color: var(--t2c-text);
+      #t2c-gift-dept .t2c-info-list li:last-child { border-bottom: none; padding-bottom: 0; }
+      #t2c-gift-dept .t2c-info-k {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        min-width: 0;
+      }
+      #t2c-gift-dept .t2c-info-num {
+        font-family: "Space Grotesk", "Gothic A1", sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.07em;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        color: var(--t2c-info-num);
+        transform: translateY(-1px);
+      }
+      #t2c-gift-dept .t2c-info-kw {
+        font-family: "Noto Serif KR", Georgia, "AppleMyungjo", serif;
+        font-size: 14.5px;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        line-height: 1.4;
+        color: var(--t2c-info-kw);
+        white-space: nowrap;
+      }
+      #t2c-gift-dept .t2c-info-list p {
+        margin: 0;
+        padding-top: 1px;
+        font-family: "Pretendard", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.68;
+        letter-spacing: -0.005em;
+        color: var(--t2c-info-desc);
         word-break: keep-all;
+        overflow-wrap: break-word;
       }
-      .t2c-info-list strong {
-        font-weight: 700;
-        color: var(--t2c-ink);
-      }
-      .t2c-info-note {
+      #t2c-gift-dept .t2c-info-note {
         margin: 12px 0 0;
         padding-top: 10px;
-        border-top: 1px solid var(--t2c-hair);
+        border-top: 1px solid var(--t2c-info-row);
         font-family: "Space Grotesk", "Gothic A1", sans-serif;
         font-size: 10px;
         letter-spacing: 0.04em;
         color: var(--t2c-meta);
+      }
+      @media (max-width: 600px) {
+        #t2c-gift-dept .t2c-info-modal { padding: 20px; }
+        #t2c-gift-dept .t2c-info-dialog { padding: 28px 22px 30px; }
+        #t2c-gift-dept .t2c-info-head { padding-bottom: 13px; gap: 10px; }
+        #t2c-gift-dept .t2c-info-title { font-size: 20px; }
+        #t2c-gift-dept .t2c-info-close { font-size: 12px; }
+        #t2c-gift-dept .t2c-info-close-x { font-size: 14px; }
+        #t2c-gift-dept .t2c-info-body { padding-top: 18px; }
+        #t2c-gift-dept .t2c-info-body--list { padding-top: 0; }
+        #t2c-gift-dept .t2c-info-body--about p + p { margin-top: 14px; }
+        #t2c-gift-dept .t2c-info-list li { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 14px 0; }
+        #t2c-gift-dept .t2c-info-list li:last-child { padding-bottom: 0; }
+        #t2c-gift-dept .t2c-info-k { flex-direction: column; align-items: flex-start; gap: 5px; }
+        #t2c-gift-dept .t2c-info-num { font-size: 10px; transform: none; }
+        #t2c-gift-dept .t2c-info-kw { font-size: 15px; line-height: 1.3; white-space: normal; }
+        #t2c-gift-dept .t2c-info-list p { font-size: 13px; line-height: 1.66; padding-top: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #t2c-gift-dept .t2c-info-modal { transition: none; }
+        #t2c-gift-dept .t2c-info-dialog { transform: none; transition: none; }
       }
 
       @media (max-width: 768px) {
@@ -1920,7 +2064,7 @@
       <footer class="t2c-site-foot">
         <div class="t2c-site-foot-grid">
           <div class="t2c-site-foot-col t2c-site-foot-col--brand">
-            <p class="t2c-foot-brandname">백선 백화점</p>
+            <p class="t2c-foot-brandname t2c-foot-label">About</p>
             <p class="t2c-foot-line">${esc(FOOTER_ABOUT)}</p>
           </div>
           <div class="t2c-site-foot-col t2c-site-foot-col--floors">
@@ -2136,10 +2280,26 @@
     }
   }
 
-  /* ── 백선 지수 기준 안내 모달 ── */
+  /* ── 안내 모달 4종 (시안 ① 중앙 560px 에디토리얼 모달) ── */
   let infoModalEl = null;
   let infoPrevOverflow = null;
   let infoLastFocused = null;
+
+  /* '백선 백화점 소개' 원문은 그대로 두고 3문단 호흡으로만 나눈다 */
+  function aboutParagraphs(text) {
+    const s = String(text || '');
+    const marks = ['가이드입니다. ', '제안합니다. '];
+    const out = [];
+    let rest = s;
+    for (const mk of marks) {
+      const i = rest.indexOf(mk);
+      if (i === -1) return [s];
+      out.push(rest.slice(0, i + mk.length - 1));
+      rest = rest.slice(i + mk.length);
+    }
+    out.push(rest);
+    return out;
+  }
 
   function ensureInfoModal() {
     if (infoModalEl) return infoModalEl;
@@ -2151,10 +2311,10 @@
       <div class="t2c-info-dialog" role="dialog" aria-modal="true" aria-labelledby="t2c-info-title">
         <div class="t2c-info-head">
           <h3 class="t2c-info-title" id="t2c-info-title">백선 지수 안내</h3>
-          <button type="button" class="t2c-info-close" data-info-close aria-label="닫기">×</button>
+          <button type="button" class="t2c-info-close" data-info-close aria-label="닫기"><span class="t2c-info-close-label">Close</span><span class="t2c-info-close-x" aria-hidden="true">×</span></button>
         </div>
         <div class="t2c-info-body">${esc(INDEX_TOOLTIP_TEXT)}</div>
-        <p class="t2c-info-note">실시간 반영</p>
+        <p class="t2c-info-note" style="display:none"></p>
       </div>
     `;
     infoModalEl.addEventListener('click', (e) => {
@@ -2174,8 +2334,13 @@
     const noteEl = m.querySelector('.t2c-info-note');
     if (titleEl) titleEl.textContent = info.title;
     if (bodyEl) {
+      bodyEl.className = 't2c-info-body';
       if (info.list) {
-        bodyEl.innerHTML = `<ul class="t2c-info-list">${info.list.map(([k, v]) => `<li><strong>${esc(k)}</strong> — ${esc(v)}</li>`).join('')}</ul>`;
+        bodyEl.classList.add('t2c-info-body--list');
+        bodyEl.innerHTML = `<ol class="t2c-info-list">${info.list.map(([k, v], i) => `<li><span class="t2c-info-k"><span class="t2c-info-num">${String(i + 1).padStart(2, '0')}</span><span class="t2c-info-kw">${esc(k)}</span></span><p>${esc(v)}</p></li>`).join('')}</ol>`;
+      } else if (key === 'about' || info === FOOTER_INFO.about) {
+        bodyEl.classList.add('t2c-info-body--about');
+        bodyEl.innerHTML = aboutParagraphs(info.body).map(p => `<p>${esc(p)}</p>`).join('');
       } else {
         bodyEl.textContent = info.body || '';
       }
