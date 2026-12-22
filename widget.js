@@ -1682,9 +1682,14 @@
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-        transition: opacity 0.28s var(--t2c-ease), visibility 0.28s var(--t2c-ease);
+        transition: opacity 0.28s var(--t2c-ease), visibility 0s linear 0.28s;
       }
-      #t2c-gift-dept .t2c-info-modal.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+      #t2c-gift-dept .t2c-info-modal.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 0.28s var(--t2c-ease), visibility 0s linear 0s;
+      }
       #t2c-gift-dept .t2c-info-backdrop {
         position: absolute;
         inset: 0;
@@ -2356,8 +2361,16 @@
     m.setAttribute('aria-hidden', 'false');
     void m.offsetWidth;
     m.classList.add('is-open');
+    void m.offsetWidth; /* visibility: visible 반영 후 닫기 버튼으로 포커스 이동 */
     const closeBtn = m.querySelector('.t2c-info-close');
-    if (closeBtn) closeBtn.focus();
+    if (closeBtn) {
+      closeBtn.focus({ preventScroll: true });
+      if (document.activeElement !== closeBtn && typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => {
+          if (infoModalEl && infoModalEl.classList.contains('is-open')) closeBtn.focus({ preventScroll: true });
+        });
+      }
+    }
   }
 
   function closeInfoModal() {
