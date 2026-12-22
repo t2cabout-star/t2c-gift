@@ -877,6 +877,16 @@
         outline-offset: 2px;
         box-shadow: none;
       }
+      /* ?gift= 딥링크 진입 카드 — 1px 하이라이트가 ~1.8초에 걸쳐 은은하게 사라짐 */
+      @keyframes t2cGiftTargetFade {
+        0%, 55% { outline-color: var(--t2c-focus-ring); }
+        100% { outline-color: transparent; }
+      }
+      .t2c-card.is-gift-target {
+        outline: 1px solid transparent;
+        outline-offset: 3px;
+        animation: t2cGiftTargetFade 1.8s ease-out both;
+      }
       @media (max-width: 768px) {
         .t2c-card { aspect-ratio: 1 / 1.42; cursor: pointer; }
       }
@@ -937,6 +947,10 @@
         .t2c-card:focus-visible .t2c-card-inner { transform: rotateY(180deg); }
         .t2c-card:focus-visible .t2c-face--front { pointer-events: none; }
         .t2c-card:focus-visible .t2c-face--back { pointer-events: auto; background: var(--t2c-back-bg); }
+        /* ?gift= 딥링크: 해당 카드 뒷면 펼침 (카드 바깥 클릭 시 해제) */
+        .t2c-card.is-flipped .t2c-card-inner { transform: rotateY(180deg); }
+        .t2c-card.is-flipped .t2c-face--front { pointer-events: none; }
+        .t2c-card.is-flipped .t2c-face--back { pointer-events: auto; background: var(--t2c-back-bg); }
       }
       @supports selector(:has(*)) {
         @media (min-width: 769px) {
@@ -973,6 +987,8 @@
         @media (min-width: 769px) {
           .t2c-card:focus-visible .t2c-face--back { opacity: 1; }
           .t2c-card:focus-visible .t2c-face--front { opacity: 0; }
+          .t2c-card.is-flipped .t2c-face--back { opacity: 1; }
+          .t2c-card.is-flipped .t2c-face--front { opacity: 0; }
         }
         @supports selector(:has(*)) {
           @media (min-width: 769px) {
@@ -1281,7 +1297,15 @@
         inset: -4px;
         border-radius: 50%;
       }
-      .t2c-back-foot .t2c-more { margin-top: 0; margin-left: auto; flex: 0 0 auto; }
+      .t2c-back-foot .t2c-back-actions {
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex: 0 0 auto;
+        min-width: 0;
+      }
+      .t2c-back-foot .t2c-back-actions .t2c-more { margin-top: 0; margin-left: 0; }
       .t2c-more {
         display: inline-block;
         margin-top: 8px;
@@ -1312,6 +1336,95 @@
         outline: 1px solid currentColor;
         outline-offset: 2px;
         box-shadow: none;
+      }
+
+      /* ── 공유 버튼 — 카드 뒷면은 아이콘만 · 바텀시트는 텍스트+아이콘 ── */
+      .t2c-share-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        color: var(--t2c-back-strong);
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        line-height: 1.2;
+        white-space: nowrap;
+        cursor: pointer;
+        -webkit-appearance: none;
+        appearance: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: opacity 0.15s ease;
+      }
+      .t2c-share-btn svg { display: block; width: 13px; height: 13px; pointer-events: none; }
+      .t2c-share-btn:hover,
+      .t2c-share-btn:active,
+      .t2c-share-btn:focus {
+        color: var(--t2c-back-strong);
+        background: transparent;
+        box-shadow: none;
+        border: 0;
+      }
+      .t2c-share-btn:focus:not(:focus-visible) {
+        outline: none;
+        box-shadow: none;
+      }
+      .t2c-share-btn:focus-visible {
+        outline: 1px solid currentColor;
+        outline-offset: 2px;
+        box-shadow: none;
+      }
+      .t2c-share-btn--sheet {
+        padding-bottom: 2px;
+        border-bottom: 1px solid var(--t2c-back-more-line);
+        font-size: 13px;
+        color: var(--t2c-back-strong);
+      }
+      .t2c-share-btn--sheet:hover,
+      .t2c-share-btn--sheet:active,
+      .t2c-share-btn--sheet:focus {
+        border-bottom-color: var(--t2c-back-strong);
+      }
+      .t2c-share-btn--sheet:focus-visible {
+        outline-offset: 3px;
+      }
+
+      /* ── 링크 복사 토스트 (화면 하단 · 1.8초) ── */
+      .t2c-share-toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+        z-index: 2147483200;
+        transform: translate(-50%, 8px);
+        padding: 9px 15px;
+        border-radius: 999px;
+        background: var(--t2c-tooltip-bg);
+        color: var(--t2c-tooltip-fg);
+        border: 1px solid var(--t2c-tooltip-border);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        line-height: 1.2;
+        white-space: nowrap;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+      }
+      .t2c-share-toast.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+        transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0s;
       }
 
       /* ── 모바일 터치 상세 모달 (바텀시트) ── */
@@ -1503,7 +1616,14 @@
         word-break: keep-all;
         overflow-wrap: anywhere;
       }
-      .t2c-modal .t2c-more { margin-top: 16px; font-size: 13px; }
+      .t2c-modal-actions {
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+      }
+      .t2c-modal .t2c-more { margin-top: 0; font-size: 13px; }
 
       .t2c-error {
         padding: 48px 16px;
@@ -2115,6 +2235,114 @@
     return Number.isFinite(n) ? n.toFixed(1) : '';
   }
 
+  /* ── 고유 번호 · 공유 딥링크 ──
+     top100.json의 no는 실시간 순위(1~100)라 순위가 바뀌면 달라진다.
+     순위와 무관한 시트 상품 번호(sheet_no)는 이미지 파일명(images/{no}.webp)에 담겨 오므로,
+     id/sheet_no/slug가 없으면 이미지 파일명의 숫자를 고유 번호로 쓴다. */
+  const SHARE_BASE_URL = 'https://text2context.com/gift/';
+  const SHARE_ICON_SVG = '<svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3.6 10.4L10.4 3.6M5 3.6h5.4V9" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function giftId(item) {
+    if (!item) return '';
+    const direct = item.id !== undefined && item.id !== null && String(item.id).trim() !== ''
+      ? item.id
+      : (item.sheet_no !== undefined && item.sheet_no !== null && String(item.sheet_no).trim() !== ''
+        ? item.sheet_no
+        : (item.slug !== undefined && item.slug !== null && String(item.slug).trim() !== '' ? item.slug : ''));
+    if (String(direct).trim() !== '') return String(direct).trim();
+    const m = String(item.image || '').match(/\/(\d+)\.(?:webp|png|jpe?g)(?:\?.*)?$/i);
+    return m ? m[1] : '';
+  }
+  function normalizeGiftId(v) {
+    const s = String(v == null ? '' : v).trim();
+    if (/^\d+$/.test(s)) return String(parseInt(s, 10));
+    return s.toLowerCase();
+  }
+  function findGiftById(id) {
+    const want = normalizeGiftId(id);
+    if (!want) return null;
+    for (let i = 0; i < allItems.length; i++) {
+      if (normalizeGiftId(giftId(allItems[i])) === want) return allItems[i];
+    }
+    return null;
+  }
+  function giftShareUrl(item) {
+    const id = giftId(item);
+    return id ? `${SHARE_BASE_URL}?gift=${encodeURIComponent(id)}` : SHARE_BASE_URL;
+  }
+
+  /* ── 공유 동작 · 링크 복사 토스트 ── */
+  let shareToastEl = null;
+  let shareToastTimer = 0;
+  function ensureShareToast() {
+    if (shareToastEl) return shareToastEl;
+    shareToastEl = document.createElement('div');
+    shareToastEl.className = 't2c-share-toast';
+    shareToastEl.setAttribute('role', 'status');
+    shareToastEl.setAttribute('aria-live', 'polite');
+    shareToastEl.textContent = '링크 복사됨';
+    container.appendChild(shareToastEl);
+    return shareToastEl;
+  }
+  function showShareToast() {
+    const el = ensureShareToast();
+    el.classList.add('is-visible');
+    clearTimeout(shareToastTimer);
+    shareToastTimer = setTimeout(() => { el.classList.remove('is-visible'); }, 1800);
+  }
+  function legacyCopyText(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (err) {}
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return !!ok;
+    } catch (err) {
+      return false;
+    }
+  }
+  function copyGiftLink(url) {
+    if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext !== false) {
+      navigator.clipboard.writeText(url).then(showShareToast, () => {
+        if (legacyCopyText(url)) showShareToast();
+      });
+    } else if (legacyCopyText(url)) {
+      showShareToast();
+    }
+  }
+  function shareGift(item) {
+    if (!item) return;
+    const url = giftShareUrl(item);
+    const brand = item.brand || '';
+    const name = item.name || '';
+    const title = `${brand} ${name} — 백선 백화점`.replace(/\s+/g, ' ').trim();
+    const score = scoreText(item);
+    const text = `${brand} ${name}${score ? ` · 백선 지수 ${score}` : ''}`.replace(/\s+/g, ' ').trim();
+    if (isMobileMode() && typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        const p = navigator.share({ title, text, url });
+        if (p && typeof p.catch === 'function') {
+          p.catch((err) => {
+            if (err && err.name === 'AbortError') return;
+            copyGiftLink(url);
+          });
+        }
+      } catch (err) {
+        if (!(err && err.name === 'AbortError')) copyGiftLink(url);
+      }
+      return;
+    }
+    copyGiftLink(url);
+  }
+
   function priceHtml(item, cls) {
     if (!item || item.price === null || item.price === undefined) return '';
     const p = String(item.price).trim();
@@ -2233,6 +2461,7 @@
     const rank = String(rankNum).padStart(2, '0');
     const score = scoreText(item);
     const delta = rankDeltaHtml(item);
+    const gid = giftId(item);
     const loadingAttr = isPriority ? 'eager' : 'lazy';
     const media = item.image
       ? `<img src="${esc(imgUrl(item.image))}" alt="${esc(item.brand)} ${esc(item.name)}" loading="${loadingAttr}" decoding="async">`
@@ -2267,9 +2496,12 @@
             ${priceHtml(item, 't2c-price')}
             ${item.comment ? `<div class="t2c-comment">${esc(item.comment)}</div>` : ''}
             ${item.tip ? `<div class="t2c-tip"><span class="t2c-tip-label">Tip ·</span> ${esc(item.tip)}</div>` : ''}
-            ${(score || item.url) ? `<div class="t2c-back-foot">
+            ${(score || item.url || gid) ? `<div class="t2c-back-foot">
               ${score ? `<div class="t2c-ov-score"><span class="t2c-ov-label">백선 지수</span>${infoBtnHtml()}<span class="t2c-ov-num">${score}</span></div>` : ''}
-              ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">판매처 보기 →</a>` : ''}
+              ${(gid || item.url) ? `<div class="t2c-back-actions">
+                ${gid ? `<button type="button" class="t2c-share-btn" aria-label="공유" title="공유" data-share-id="${esc(gid)}">${SHARE_ICON_SVG}</button>` : ''}
+                ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">판매처 보기 →</a>` : ''}
+              </div>` : ''}
             </div>` : ''}
           </div>
         </div>
@@ -2368,6 +2600,7 @@
     const rank = String(rankNum).padStart(2, '0');
     const score = scoreText(item);
     const delta = rankDeltaHtml(item);
+    const gid = giftId(item);
     const thumb = item.image
       ? `<img src="${esc(imgUrl(item.image))}" alt="${esc(item.brand)} ${esc(item.name)}" loading="eager" decoding="async">`
       : `<div class="t2c-placeholder">${esc(item.brand)}</div>`;
@@ -2391,7 +2624,10 @@
       ${score ? `<div class="t2c-modal-score"><span class="t2c-ov-label">백선 지수</span>${infoBtnHtml()}<span class="t2c-ov-num">${score}</span></div>` : ''}
       ${item.comment ? `<div class="t2c-modal-comment">${esc(item.comment)}</div>` : ''}
       ${item.tip ? `<div class="t2c-modal-tip">Tip · ${esc(item.tip)}</div>` : ''}
-      ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">판매처 보기 →</a>` : ''}
+      <div class="t2c-modal-actions">
+        ${gid ? `<button type="button" class="t2c-share-btn t2c-share-btn--sheet" aria-label="공유" data-share-id="${esc(gid)}">${SHARE_ICON_SVG}<span>공유</span></button>` : ''}
+        ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">판매처 보기 →</a>` : ''}
+      </div>
     `;
     if (modalPrevOverflow === null) modalPrevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -2399,6 +2635,14 @@
     void m.offsetWidth;
     m.classList.add('is-open');
 
+    const shareBtn = sheet.querySelector('.t2c-share-btn');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        shareGift(item);
+      });
+    }
     const closeBtn = sheet.querySelector('.t2c-modal-close');
     if (closeBtn) closeBtn.focus();
   }
@@ -2908,7 +3152,7 @@
             const cardA11y = mobile
               ? `tabindex="0" aria-haspopup="dialog" aria-label="${esc(item.brand)} ${esc(item.name)} 상세 보기"`
               : `tabindex="0" aria-label="${esc(item.brand)} ${esc(item.name)}"`;
-            return `<div class="t2c-card${item.image ? ' t2c-has-photo' : ''}" data-idx="${idx}" data-rank="${o.rank}" ${cardA11y}><div class="t2c-card-reveal">${cardInner(item, o.rank, idx < 6, mobile)}</div></div>`;
+            return `<div class="t2c-card${item.image ? ' t2c-has-photo' : ''}" data-idx="${idx}" data-rank="${o.rank}" data-gift-id="${esc(giftId(item))}" ${cardA11y}><div class="t2c-card-reveal">${cardInner(item, o.rank, idx < 6, mobile)}</div></div>`;
           }).join('')}
         </div>
       </div>
@@ -2959,7 +3203,7 @@
           return;
         }
         const t = e.target;
-        if (t instanceof Element && (t.closest('.t2c-more') || t.closest('.t2c-info-btn'))) return;
+        if (t instanceof Element && (t.closest('.t2c-more') || t.closest('.t2c-info-btn') || t.closest('.t2c-share-btn'))) return;
         openFromCard();
       });
 
@@ -2967,16 +3211,112 @@
         if (!isMobileMode()) return;
         if (e.key === 'Enter' || e.key === ' ') {
           const t = e.target;
-          if (t instanceof Element && (t.closest('.t2c-more') || t.closest('.t2c-info-btn'))) return;
+          if (t instanceof Element && (t.closest('.t2c-more') || t.closest('.t2c-info-btn') || t.closest('.t2c-share-btn'))) return;
           e.preventDefault();
           openFromCard();
         }
       });
+
+      const shareBtn = card.querySelector('.t2c-share-btn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          const id = shareBtn.getAttribute('data-share-id');
+          const item = findGiftById(id);
+          if (item) shareGift(item);
+          if (e.detail > 0 && typeof shareBtn.blur === 'function') shareBtn.blur();
+        });
+      }
     });
 
     setupCardReveal(root, { fast: !intro, skipInitialCheck });
     bindRunnerHover(root);
   }
+
+  /* ── ?gift={고유번호} 딥링크: 자동 스크롤 + PC 뒷면 펼침/하이라이트 · 모바일 바텀시트 오픈 ── */
+  let giftFlippedCard = null;
+  let giftTargetTimer = 0;
+
+  function clearGiftTarget() {
+    clearTimeout(giftTargetTimer);
+    giftTargetTimer = 0;
+    if (giftFlippedCard) {
+      giftFlippedCard.classList.remove('is-flipped');
+      giftFlippedCard = null;
+    }
+    container.querySelectorAll('.t2c-card.is-gift-target').forEach(c => c.classList.remove('is-gift-target'));
+  }
+
+  function giftIdFromLocation() {
+    try {
+      const m = String(window.location.search || '').match(/[?&]gift=([^&#]*)/);
+      return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')).trim() : '';
+    } catch (err) {
+      return '';
+    }
+  }
+
+  function revealTargetCard(card, item, rankNum) {
+    clearGiftTarget();
+    const reduce = prefersReducedMotion();
+    try {
+      if (typeof card.scrollIntoView === 'function') {
+        card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
+    } catch (err) {}
+    if (isMobileMode()) {
+      /* 모바일: 위치 이동 후 바텀시트 자동 오픈 */
+      if (reduce) {
+        openModal(item, rankNum, card);
+      } else {
+        setTimeout(() => {
+          if (card.isConnected && !(modalEl && modalEl.classList.contains('is-open'))) openModal(item, rankNum, card);
+        }, 420);
+      }
+      return;
+    }
+    /* PC: 뒷면 펼침 + ~1.8초 은은한 1px 하이라이트 */
+    card.classList.add('is-flipped');
+    card.classList.add('is-gift-target');
+    giftFlippedCard = card;
+    giftTargetTimer = setTimeout(() => {
+      card.classList.remove('is-gift-target');
+      giftTargetTimer = 0;
+    }, 1850);
+  }
+
+  function applyGiftDeepLink() {
+    const want = giftIdFromLocation();
+    if (!want) return false;
+    const item = findGiftById(want);
+    if (!item) return false;
+    /* 현재 층 탭에 가려져 있으면 '전체' 탭으로 자동 전환 */
+    if (currentFloor !== 'ALL' && item.floor !== currentFloor) {
+      currentFloor = 'ALL';
+      clearGiftTarget();
+      render(currentUpdatedAt, { intro: false, skipInitialCheck: true });
+    }
+    const root = container.querySelector('.t2c-root');
+    if (!root) return false;
+    const ordered = sortByScore(allItems).map((it, i) => ({ item: it, rank: i + 1 }));
+    const filtered = currentFloor === 'ALL' ? ordered : ordered.filter(o => o.item.floor === currentFloor);
+    const idx = filtered.findIndex(o => o.item === item);
+    if (idx < 0) return false;
+    const card = root.querySelector(`.t2c-card[data-idx="${idx}"]`);
+    if (!card) return false;
+    revealTargetCard(card, item, Number(card.dataset.rank) || filtered[idx].rank);
+    return true;
+  }
+
+  /* PC 딥링크 펼침은 카드 바깥을 클릭하면 원래대로 닫힘 */
+  document.addEventListener('click', (e) => {
+    if (!giftFlippedCard) return;
+    const t = e.target;
+    if (t instanceof Element && giftFlippedCard.contains(t)) return;
+    giftFlippedCard.classList.remove('is-flipped');
+    giftFlippedCard = null;
+  });
 
   /* ── SEO: CollectionPage + ItemList JSON-LD — top100.json 로드 후 <head>에 1개만 삽입 ── */
   const JSONLD_ID = 't2c-gift-jsonld';
@@ -3027,6 +3367,7 @@
       allItems = Array.isArray(data.items) ? data.items : [];
       injectJsonLd(allItems);
       render(data.updated_at || data.updatedAt || '', { intro: true });
+      applyGiftDeepLink();
     })
     .catch(() => {
       container.innerHTML = '<p class="t2c-error">데이터를 불러오는 중 문제가 발생했습니다.</p>';
