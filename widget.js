@@ -6,9 +6,8 @@
 
   const STYLE_ID = 't2c-gift-dept-style';
   const CAPACITY = 100;
-  const RUNNER_SUB_TEXT = '선물 매력과 시장 반응을 합한 100가지 선물입니다.';
   const RUNNER_SUB_HTML = '선물 매력과 시장 반응을 합한 <strong>100</strong>가지 선물입니다.';
-  const FOOTER_NOTICE = '광고비와 입점비는 순위 기준에 포함되지 않습니다. 일부 링크를 통해 구매하면 제휴 수수료를 받습니다.';
+  const FOOTER_ABOUT = '백선 백화점은 선물로서의 매력과 시장 반응을 합한 백선 지수로 상위 100가지 선물만 보여주는 온라인 선물 목록입니다. 검색량, 제품 후기, 만족도, 쇼핑 등의 데이터를 기반으로 두 시간마다 다시 반영됩니다. 일상에서 자주 쓰이는 1F Daily부터 브랜드와 배경이 뚜렷한 2F Story, 기념일과 특별한 날의 3F Moment까지 세 층으로 나누어 정리했습니다. 광고비와 입점비는 순위 기준에 포함되지 않으며, 일부 링크를 통해 구매하면 수수료를 받습니다.';
   const STARBURST_SVG = '<svg class="t2c-starburst" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><path fill="var(--t2c-paper)" d="M28.0 1.0L33.3 8.2L41.5 4.6L42.5 13.5L51.4 14.5L47.8 22.7L55.0 28.0L47.8 33.3L51.4 41.5L42.5 42.5L41.5 51.4L33.3 47.8L28.0 55.0L22.7 47.8L14.5 51.4L13.5 42.5L4.6 41.5L8.2 33.3L1.0 28.0L8.2 22.7L4.6 14.5L13.5 13.5L14.5 4.6L22.7 8.2Z"/><text x="28" y="33.6" text-anchor="middle" font-family="Space Grotesk, Gothic A1, sans-serif" font-size="16" font-weight="800" letter-spacing="0" fill="var(--t2c-ink)">100</text></svg>';
   const EUROSLOT_SVG = '<svg class="t2c-euroslot" viewBox="0 0 72 24" aria-hidden="true" focusable="false"><g fill="var(--t2c-paper)"><rect x="13" y="2" width="46" height="13" rx="6.5"/><circle cx="36" cy="13.5" r="8.5"/></g></svg>';
   const BARCODE_SVG = '<svg class="t2c-barcode" viewBox="0 0 132 24" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="currentColor"><rect x="1" y="0" width="1" height="24"/><rect x="3" y="0" width="2" height="24"/><rect x="6" y="0" width="2" height="24"/><rect x="10" y="0" width="2" height="24"/><rect x="13" y="0" width="3" height="24"/><rect x="17" y="0" width="3" height="24"/><rect x="21" y="0" width="1" height="24"/><rect x="24" y="0" width="2" height="24"/><rect x="27" y="0" width="1" height="24"/><rect x="30" y="0" width="1" height="24"/><rect x="32" y="0" width="1" height="24"/><rect x="34" y="0" width="1" height="24"/><rect x="36" y="0" width="1" height="24"/><rect x="38" y="0" width="2" height="24"/><rect x="41" y="0" width="2" height="24"/><rect x="44" y="0" width="2" height="24"/><rect x="47" y="0" width="3" height="24"/><rect x="51" y="0" width="2" height="24"/><rect x="54" y="0" width="1" height="24"/><rect x="56" y="0" width="1" height="24"/><rect x="59" y="0" width="2" height="24"/><rect x="62" y="0" width="3" height="24"/><rect x="66" y="0" width="1" height="24"/><rect x="68" y="0" width="1" height="24"/><rect x="71" y="0" width="1" height="24"/><rect x="73" y="0" width="2" height="24"/><rect x="76" y="0" width="3" height="24"/><rect x="81" y="0" width="1" height="24"/><rect x="84" y="0" width="1" height="24"/><rect x="87" y="0" width="3" height="24"/><rect x="92" y="0" width="2" height="24"/><rect x="96" y="0" width="3" height="24"/><rect x="100" y="0" width="3" height="24"/><rect x="105" y="0" width="2" height="24"/><rect x="109" y="0" width="2" height="24"/><rect x="112" y="0" width="2" height="24"/><rect x="115" y="0" width="1" height="24"/><rect x="117" y="0" width="2" height="24"/><rect x="120" y="0" width="1" height="24"/><rect x="123" y="0" width="2" height="24"/><rect x="127" y="0" width="2" height="24"/></svg>';
@@ -1338,7 +1337,7 @@
         color: var(--t2c-text-faint);
       }
 
-      /* ── 사이트 푸터: 1px 헤어라인 4단 그리드 ── */
+      /* ── 사이트 푸터: 1px 헤어라인 3단 그리드 (소개 ∥ 층별 안내 ∥ 안내) ── */
       .t2c-site-foot {
         margin: 44px calc(2.87628% - 0.5px) 0 calc(2.79748% - 0.5px);
         border-top: 1px solid var(--t2c-text);
@@ -1347,7 +1346,7 @@
       }
       .t2c-site-foot-grid {
         display: grid;
-        grid-template-columns: 1.3fr 1fr 0.95fr 1.35fr;
+        grid-template-columns: 2fr 1fr 1fr;
       }
       .t2c-site-foot-col {
         padding: 24px 22px 30px;
@@ -1358,7 +1357,7 @@
         padding-left: 0;
         border-left: 0;
       }
-      .t2c-site-foot-col--notice { padding-right: 0; }
+      .t2c-site-foot-col--info { padding-right: 0; }
       .t2c-foot-label {
         margin: 0 0 12px;
         font-family: "Space Grotesk", "Gothic A1", sans-serif;
@@ -1388,11 +1387,11 @@
       }
       .t2c-foot-line {
         margin: 0;
-        font-size: 12px;
-        line-height: 1.5;
+        font-size: 12.5px;
+        line-height: 1.72;
         letter-spacing: -0.005em;
         color: var(--t2c-text);
-        opacity: 0.78;
+        opacity: 0.8;
         word-break: keep-all;
       }
       .t2c-foot-list {
@@ -1462,14 +1461,6 @@
         font-size: 12px;
         line-height: 1.35;
         color: var(--t2c-meta);
-      }
-      .t2c-foot-notice {
-        margin: 0;
-        font-size: 11.5px;
-        line-height: 1.6;
-        color: var(--t2c-text);
-        opacity: 0.72;
-        word-break: keep-all;
       }
       .t2c-site-foot-bottom {
         display: flex;
@@ -1609,7 +1600,6 @@
         .t2c-site-foot-col--brand { grid-column: 1 / -1; padding: 18px 0 16px; border-bottom: 1px solid var(--t2c-hair); }
         .t2c-site-foot-col--floors { border-bottom: 1px solid var(--t2c-hair); }
         .t2c-site-foot-col--info { padding-left: 14px; border-left: 1px solid var(--t2c-hair); border-bottom: 1px solid var(--t2c-hair); }
-        .t2c-site-foot-col--notice { grid-column: 1 / -1; padding: 16px 0 18px; }
         .t2c-site-foot-bottom { padding: 12px 0 14px; }
       }
       /* 모션 최소화 대응: 진입·러너 광택 모션 정지, 카드 항상 표시 */
@@ -1734,7 +1724,7 @@
     `;
   }
 
-  /* ── 사이트 푸터 (1px 헤어라인 4단 그리드) ── */
+  /* ── 사이트 푸터 (1px 헤어라인 3단 그리드) ── */
   function siteFootHtml() {
     const floorBtn = (f, label, desc) => `
       <li class="t2c-foot-floor-item">
@@ -1748,7 +1738,7 @@
           <div class="t2c-site-foot-col t2c-site-foot-col--brand">
             <p class="t2c-foot-brandname">백선 백화점</p>
             <p class="t2c-foot-en">GIFT DEPT. 100</p>
-            <p class="t2c-foot-line">${esc(RUNNER_SUB_TEXT)}</p>
+            <p class="t2c-foot-line">${esc(FOOTER_ABOUT)}</p>
           </div>
           <div class="t2c-site-foot-col t2c-site-foot-col--floors">
             <p class="t2c-foot-label">층별 안내</p>
@@ -1763,10 +1753,6 @@
               <li><button type="button" class="t2c-foot-info">백선 지수 기준</button></li>
               <li><span class="t2c-foot-static">갱신 주기: 두 시간마다</span></li>
             </ul>
-          </div>
-          <div class="t2c-site-foot-col t2c-site-foot-col--notice">
-            <p class="t2c-foot-label">고지</p>
-            <p class="t2c-foot-notice">${esc(FOOTER_NOTICE)}</p>
           </div>
         </div>
         <div class="t2c-site-foot-bottom">
