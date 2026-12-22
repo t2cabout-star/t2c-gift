@@ -640,13 +640,13 @@
         appearance: none;
         padding: 0;
         margin: 0;
-        /* 카테고리 탭만 에디토리얼 세리프 — 카드 안 텍스트는 Pretendard 유지 */
-        font-family: "Libre Bodoni", "Noto Serif KR", Georgia, "AppleMyungjo", serif !important;
+        /* 카테고리 탭 — 고딕 단일(Space Grotesk), 층 번호(1F/2F/3F)만 작고 옅게 위계 분리 */
+        font-family: "Space Grotesk", "Pretendard", sans-serif !important;
         font-size: 16.5px;
         font-weight: 500;
         letter-spacing: 0.01em;
         font-kerning: normal;
-        font-variant-numeric: lining-nums;
+        font-variant-numeric: tabular-nums;
         line-height: 1.2;
         cursor: pointer;
         color: var(--t2c-dim);
@@ -677,6 +677,14 @@
         color: var(--t2c-ink);
         border-bottom-color: transparent;
         background: transparent;
+      }
+      /* 층 번호(1F/2F/3F)만 살짝 작고 옅게 — All · Daily · Story · Moment가 같은 라인으로 읽히게 */
+      .t2c-floor-num {
+        font-size: 0.78em;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        opacity: 0.58;
+        margin-right: 4px;
       }
 
       /* ── 첫 진입 등장 애니메이션 (1회성, 총 1.1s 이내) ── */
@@ -2390,6 +2398,12 @@
   function floorLabel(floor) {
     return FLOOR_LABEL[floor] || floor || '';
   }
+  /* 층 번호만 <span class="t2c-floor-num">로 감싸 작고 옅게 (예: 1F Daily) */
+  function floorLabelHtml(floor) {
+    const m = String(floorLabel(floor)).match(/^(\d+F)\s+(.+)$/);
+    if (!m) return esc(floorLabel(floor));
+    return `<span class="t2c-floor-num">${esc(m[1])}</span> ${esc(m[2])}`;
+  }
 
   /* ── updated_at → 바코드 캡션 (YYYY.MM.DD HH:MM KST) ── */
   function updatedCaption(updatedAt) {
@@ -2435,8 +2449,8 @@
           <div class="t2c-site-foot-col t2c-site-foot-col--floors">
             <p class="t2c-foot-label">플로어 가이드</p>
             <ul class="t2c-foot-list">
-              ${floorBtn('ALL', '전체', '')}
-              ${FLOOR_KEYS.map(f => floorBtn(f, floorLabel(f), FLOOR_DESC[f])).join('')}
+              ${floorBtn('ALL', 'All', '')}
+              ${FLOOR_KEYS.map(f => floorBtn(f, floorLabelHtml(f), FLOOR_DESC[f])).join('')}
             </ul>
           </div>
           <div class="t2c-site-foot-col t2c-site-foot-col--info">
@@ -3139,10 +3153,10 @@
       <div class="t2c-building">
         <div class="t2c-header">
           <div class="t2c-tabs" role="group" aria-label="플로어 가이드">
-            <button type="button" aria-pressed="${currentFloor === 'ALL'}" class="t2c-tab ${currentFloor === 'ALL' ? 'active' : ''}" data-floor="ALL">전체</button>
-            <button type="button" aria-pressed="${currentFloor === '1F'}" class="t2c-tab ${currentFloor === '1F' ? 'active' : ''}" data-floor="1F">1F Daily</button>
-            <button type="button" aria-pressed="${currentFloor === '2F'}" class="t2c-tab ${currentFloor === '2F' ? 'active' : ''}" data-floor="2F">2F Story</button>
-            <button type="button" aria-pressed="${currentFloor === '3F'}" class="t2c-tab ${currentFloor === '3F' ? 'active' : ''}" data-floor="3F">3F Moment</button>
+            <button type="button" aria-pressed="${currentFloor === 'ALL'}" class="t2c-tab ${currentFloor === 'ALL' ? 'active' : ''}" data-floor="ALL">All</button>
+            <button type="button" aria-pressed="${currentFloor === '1F'}" class="t2c-tab ${currentFloor === '1F' ? 'active' : ''}" data-floor="1F">${floorLabelHtml('1F')}</button>
+            <button type="button" aria-pressed="${currentFloor === '2F'}" class="t2c-tab ${currentFloor === '2F' ? 'active' : ''}" data-floor="2F">${floorLabelHtml('2F')}</button>
+            <button type="button" aria-pressed="${currentFloor === '3F'}" class="t2c-tab ${currentFloor === '3F' ? 'active' : ''}" data-floor="3F">${floorLabelHtml('3F')}</button>
           </div>
           ${FLOOR_DESC[currentFloor] ? `<p class="t2c-floor-desc">${esc(FLOOR_DESC[currentFloor])}</p>` : ''}
         </div>
