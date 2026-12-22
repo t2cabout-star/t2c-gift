@@ -1,0 +1,9 @@
+# 백선 백화점 정적 자산 호스트 (t2c-gift.pages.dev)
+# HTML 페이지는 index.html의 meta robots noindex + _headers의 X-Robots-Tag: noindex, follow로 색인 제외하며,
+# Disallow: /는 text2context.com/gift/ 렌더링에 필요한 widget.js·이미지·데이터 크롤링까지 막히므로 사용하지 않습니다.
+User-agent: *
+Allow: /images/
+Allow: /og/
+Allow: /assets/
+Allow: /widget.js
+Allow: /top100.json

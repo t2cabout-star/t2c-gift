@@ -46,7 +46,7 @@
        + GA4 열(gift_view·gift_click·gift_share·gift_deeplink_view·GA4 관심도 지수·GA4 가점) + 기준 시각
        · 서비스 계정에 시트 편집 권한이 없으면 [warn]만 남기고 빌드는 계속(파이프라인 안 깨짐)
      - 영구 규칙: 점수 내림차순 상위 TOP_N(100)개만 노출 (그 아래는 제외)
-     - 최상위 debug 블록: 배점·p0·m·α·β·필터 정규식 + 101품목별 구성점수·광고·추천모음글 제외 수·클린 표본·만족도% (감사용)
+     - 최상위 debug 블록: 배점·p0·m·α·β·필터 정규식 + 101품목별 구성점수·광고·추천모음글 제외 수·클린 표본·만족도% (감사용 — top100-debug.json 으로 분리 저장, 공개 top100.json 에는 미포함)
      - --dry-run: 파일을 쓰지 않고 현재 top100.json과 필드별 일치 리포트만 출력
 """
 import argparse
@@ -105,7 +105,7 @@ EXT_SCORED_KEYS = tuple(k for k, w in EXT_WEIGHTS.items() if w > 0)  # 점수 �
 SEARCH_CACHE_TTL = 50 * 60        # 블로그·카페·블로그 선물 표본: 매시 정각 실행마다 새로 조회되도록 50분
 SHOPPING_CACHE_TTL = 24 * 3600    # 쇼핑인사이트: 일 1회
 
-# T2C 지수 v2 파라미터 (코드·README_SYNC.md·top100.json debug 블록에 동일 기록)
+# T2C 지수 v2 파라미터 (코드·README_SYNC.md·top100-debug.json debug 블록에 동일 기록)
 BLOG_GIFT_DISPLAY = 100           # "{브랜드 제품명} 선물" 블로그 표본 크기 (display=100, sort=sim · 1품목 1회 호출)
 AFFINITY_PRIOR_MIN_BLOG = 30      # 선물친화도 사전확률 p0 산정 대상: blog_total >= 30
 AFFINITY_PRIOR_CLIP = (0.05, 0.5) # p0 클리핑 범위
@@ -1492,8 +1492,8 @@ def image_no(it):
 
 
 def gift_deeplink_url(sheet_no):
-    """?gift={sheet_no} 개별 선물 딥링크 (widget.js applyGiftDeepLink 와 동일 규칙)."""
-    return f'{SITE_BASE}?gift={sheet_no}'
+    """?gift={sheet_no} 개별 선물 딥링크 (widget.js applyGiftDeepLink·WPCode 3272 와 동일 규칙 · 1~9는 0패딩)."""
+    return f'{SITE_BASE}?gift={str(sheet_no).zfill(2)}'
 
 
 def build_sitemap_xml(items, date_str):
@@ -1676,6 +1676,7 @@ def main():
     ap.add_argument('--out', default='top100.json', help='출력 top100.json 경로')
     ap.add_argument('--sitemap-out', default=None, help='출력 gift-sitemap.xml 경로 (기본: --out 과 같은 디렉터리)')
     ap.add_argument('--llms-out', default=None, help='출력 llms.txt 경로 (기본: --out 과 같은 디렉터리)')
+    ap.add_argument('--debug-out', default=None, help='출력 top100-debug.json 경로 (기본: --out 과 같은 디렉터리)')
     ap.add_argument('--prev', default='top100.json', help='이전 커밋 top100.json (rank_delta 계산 기준)')
     ap.add_argument('--compare', default=None, help='드라이런 비교 대상 (기본: --prev 파일)')
     ap.add_argument('--dry-run', action='store_true', help='파일을 쓰지 않고 현재 top100.json과 비교만')
@@ -1889,34 +1890,46 @@ def main():
             'raw_affinity_pct': af.get('raw_affinity_pct'),
             'smoothed_affinity_pct': af.get('smoothed_affinity_pct'),
         }
+    # 감사용 debug 블록은 공개 top100.json에서 분리해 top100-debug.json으로 저장 (widget.js·WPCode 미사용 → 공개 JSON 경량화)
+    debug_block = {
+        'formula': 'v2 = AI MD(60) + 외부 데이터(40: 5/5/15/15) = 층별 검색어트렌드(5) + 층별 선물 언급량(5) + 선물친화도(15) + 클린 만족도(15) · 층별 블로그 후기량은 0점(선물친화도 분모 전용) · GA4 가점 = round(min(5.0, GA4 관심도 지수(0~1) × 5.0), 2) (최대 +5.0) · 최종 종합 점수 = min(100.0, v2 점수 + GA4 가점)',
+        'weights': EXT_WEIGHTS,
+        'blog_gift_display': BLOG_GIFT_DISPLAY,
+        'affinity': aff['meta'] if aff else None,
+        'satisfaction': sat['meta'] if sat else None,
+        'filters': {'ad': AD_FILTER_RE.pattern, 'listicle': LISTICLE_FILTER_RE.pattern,
+                    'pos': POS_RE.pattern, 'neg': NEG_RE.pattern},
+        'ga4': ga4_meta,
+        'sources': {
+            'datalab_fetched_at': _cache_fetched_at('datalab_cache.json'),
+            'blog_fetched_at': _cache_fetched_at('blog_cache.json'),
+            'cafe_fetched_at': _cache_fetched_at('cafe_cache.json'),
+            'blog_gift_fetched_at': _cache_fetched_at('blog_gift_cache.json'),
+            'shopping_fetched_at': _cache_fetched_at('shopping_cache.json'),
+            'searchad_fetched_at': _cache_fetched_at('searchad_cache.json'),
+        },
+        'excluded': [
+            {'sheet_no': it['sheet_no'], 'brand': it['brand'], 'name': it['name'],
+             'v2_score': float(it['_score']), 'ga4_bonus': it['_ga4_bonus'],
+             'score': it['_final_disp']} for it in ranked[TOP_N:]
+        ],
+        'items': debug_items,
+    }
     out = {
         'updated_at': now,
         'index_version': 'v2',
         'items': out_items,
-        'debug': {
-            'formula': 'v2 = AI MD(60) + 외부 데이터(40: 5/5/15/15) = 층별 검색어트렌드(5) + 층별 선물 언급량(5) + 선물친화도(15) + 클린 만족도(15) · 층별 블로그 후기량은 0점(선물친화도 분모 전용) · GA4 가점 = round(min(5.0, GA4 관심도 지수(0~1) × 5.0), 2) (최대 +5.0) · 최종 종합 점수 = min(100.0, v2 점수 + GA4 가점)',
-            'weights': EXT_WEIGHTS,
-            'blog_gift_display': BLOG_GIFT_DISPLAY,
-            'affinity': aff['meta'] if aff else None,
-            'satisfaction': sat['meta'] if sat else None,
-            'filters': {'ad': AD_FILTER_RE.pattern, 'listicle': LISTICLE_FILTER_RE.pattern,
-                        'pos': POS_RE.pattern, 'neg': NEG_RE.pattern},
-            'ga4': ga4_meta,
-            'sources': {
-                'datalab_fetched_at': _cache_fetched_at('datalab_cache.json'),
-                'blog_fetched_at': _cache_fetched_at('blog_cache.json'),
-                'cafe_fetched_at': _cache_fetched_at('cafe_cache.json'),
-                'blog_gift_fetched_at': _cache_fetched_at('blog_gift_cache.json'),
-                'shopping_fetched_at': _cache_fetched_at('shopping_cache.json'),
-                'searchad_fetched_at': _cache_fetched_at('searchad_cache.json'),
-            },
-            'excluded': [
-                {'sheet_no': it['sheet_no'], 'brand': it['brand'], 'name': it['name'],
-                 'v2_score': float(it['_score']), 'ga4_bonus': it['_ga4_bonus'],
-                 'score': it['_final_disp']} for it in ranked[TOP_N:]
-            ],
-            'items': debug_items,
-        },
+        'debug': debug_block,
+    }
+    public_out = {
+        'updated_at': now,
+        'index_version': 'v2',
+        'items': out_items,
+    }
+    debug_out = {
+        'updated_at': now,
+        'index_version': 'v2',
+        'debug': debug_block,
     }
 
     log(f'[info] 빌드 완료: {len(out_items)}개 · updated_at={now} · '
@@ -1930,11 +1943,17 @@ def main():
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, 'w', encoding='utf-8') as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
-    log(f'[info] 저장: {args.out}')
+        json.dump(public_out, f, ensure_ascii=False, indent=1)
+    log(f'[info] 저장: {args.out} ({os.path.getsize(args.out)} B · debug 블록 제외)')
+
+    # 감사용 debug 블록은 별도 top100-debug.json으로 분리 (widget.js·WPCode·sync 모두 top100.json의 debug를 읽지 않음)
+    out_dir = os.path.dirname(os.path.abspath(args.out))
+    debug_out_path = args.debug_out or os.path.join(out_dir, 'top100-debug.json')
+    with open(debug_out_path, 'w', encoding='utf-8') as f:
+        json.dump(debug_out, f, ensure_ascii=False, indent=1)
+    log(f'[info] 저장: {debug_out_path} ({os.path.getsize(debug_out_path)} B)')
 
     # ── 같은 시점에 gift-sitemap.xml · llms.txt 자동 생성 (top100.json 과 동일 항목/순서) ──
-    out_dir = os.path.dirname(os.path.abspath(args.out))
     sitemap_out = args.sitemap_out or os.path.join(out_dir, 'gift-sitemap.xml')
     llms_out = args.llms_out or os.path.join(out_dir, 'llms.txt')
     date_str = now[:10] if re.match(r'^\d{4}-\d{2}-\d{2}', now or '') else dt.datetime.now(KST).strftime('%Y-%m-%d')
@@ -1950,7 +1969,7 @@ def main():
     # (워크플로 파일에 workflows 권한이 없어 'git add' 목록을 직접 고치지 못한 데 따른 처리 — 실패해도 빌드는 계속)
     if os.environ.get('GITHUB_ACTIONS') == 'true':
         try:
-            rels = [os.path.relpath(p, os.getcwd()) for p in (sitemap_out, llms_out)]
+            rels = [os.path.relpath(p, os.getcwd()) for p in (debug_out_path, sitemap_out, llms_out)]
             r = subprocess.run(['git', 'add', '--'] + rels, capture_output=True, text=True)
             if r.returncode == 0:
                 log(f'[info] git add 완료: {rels}')

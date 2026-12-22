@@ -1,2 +1,11 @@
 /*
   Access-Control-Allow-Origin: *
+
+/
+  X-Robots-Tag: noindex, follow
+
+/index.html
+  X-Robots-Tag: noindex, follow
+
+/404.html
+  X-Robots-Tag: noindex, follow
