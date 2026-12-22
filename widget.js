@@ -1221,14 +1221,6 @@
         align-items: flex-start;
         gap: 3px;
       }
-      .t2c-back-floor {
-        font-size: 11px;
-        font-weight: 400;
-        line-height: 1;
-        letter-spacing: 0;
-        color: var(--t2c-back-faint);
-        white-space: nowrap;
-      }
       .t2c-back-body {
         display: flex;
         flex-direction: column;
@@ -1349,15 +1341,7 @@
         inset: -4px;
         border-radius: 50%;
       }
-      .t2c-back-foot .t2c-back-actions {
-        margin-left: auto;
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        flex: 0 0 auto;
-        min-width: 0;
-      }
-      .t2c-back-foot .t2c-back-actions .t2c-more { margin-top: 0; margin-left: 0; }
+      .t2c-back-foot .t2c-more { margin-top: 0; margin-left: auto; flex: 0 0 auto; }
       .t2c-more {
         display: inline-block;
         margin-top: 8px;
@@ -1390,12 +1374,12 @@
         box-shadow: none;
       }
 
-      /* ── 공유 버튼 — 카드 뒷면은 아이콘만 · 바텀시트는 텍스트+아이콘 ── */
+      /* ── 공유 버튼 — 카드 뒷면 우측 상단은 iOS 공유 아이콘 단독 · 바텀시트는 텍스트+아이콘 ── */
       .t2c-share-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
+        gap: 5px;
         margin: 0;
         padding: 0;
         border: 0;
@@ -1413,9 +1397,9 @@
         -webkit-appearance: none;
         appearance: none;
         -webkit-tap-highlight-color: transparent;
-        transition: opacity 0.15s ease;
+        transition: color 0.15s ease, opacity 0.15s ease;
       }
-      .t2c-share-btn svg { display: block; width: 13px; height: 13px; pointer-events: none; }
+      .t2c-share-btn svg { display: block; width: 16px; height: 16px; pointer-events: none; }
       .t2c-share-btn:hover,
       .t2c-share-btn:active,
       .t2c-share-btn:focus {
@@ -1433,12 +1417,31 @@
         outline-offset: 2px;
         box-shadow: none;
       }
+      /* 카드 뒷면 우측 상단 — 기본은 옅은 톤, 호버·포커스 시 진해짐. 터치 영역만 26px로 확장 */
+      .t2c-share-btn--back {
+        position: relative;
+        width: 16px;
+        height: 16px;
+        color: var(--t2c-back-muted);
+      }
+      .t2c-share-btn--back::after {
+        content: "";
+        position: absolute;
+        inset: -5px;
+        border-radius: 50%;
+      }
+      .t2c-share-btn--back:hover,
+      .t2c-share-btn--back:active,
+      .t2c-share-btn--back:focus {
+        color: var(--t2c-back-strong);
+      }
       .t2c-share-btn--sheet {
         padding-bottom: 2px;
         border-bottom: 1px solid var(--t2c-back-more-line);
         font-size: 13px;
         color: var(--t2c-back-strong);
       }
+      .t2c-share-btn--sheet svg { width: 15px; height: 15px; }
       .t2c-share-btn--sheet:hover,
       .t2c-share-btn--sheet:active,
       .t2c-share-btn--sheet:focus {
@@ -2296,7 +2299,8 @@
      순위와 무관한 시트 상품 번호(sheet_no)는 이미지 파일명(images/{no}.webp)에 담겨 오므로,
      id/sheet_no/slug가 없으면 이미지 파일명의 숫자를 고유 번호로 쓴다. */
   const SHARE_BASE_URL = 'https://text2context.com/gift/';
-  const SHARE_ICON_SVG = '<svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3.6 10.4L10.4 3.6M5 3.6h5.4V9" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  /* iOS 표준 공유 아이콘(square.and.arrow.up) — 둥근 사각형 상자 + 중앙 위쪽 화살표. 16px에서 약 1.17px 라인 */
+  const SHARE_ICON_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.75 8.5H7a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8.5a2 2 0 0 0-2-2h-1.75"/><path d="M12 14.75V3"/><path d="M8.75 6.25 12 3l3.25 3.25"/></svg>';
   function giftId(item) {
     if (!item) return '';
     const direct = item.id !== undefined && item.id !== null && String(item.id).trim() !== ''
@@ -2551,7 +2555,7 @@
               ${delta}
             </span>
             <span class="t2c-back-side">
-              <span class="t2c-back-floor">${esc(floorLabel(item.floor))}</span>
+              ${gid ? `<button type="button" class="t2c-share-btn t2c-share-btn--back" aria-label="공유" title="공유" data-share-id="${esc(gid)}">${SHARE_ICON_SVG}</button>` : ''}
             </span>
           </div>
           <div class="t2c-back-body">
@@ -2560,12 +2564,9 @@
             ${priceHtml(item, 't2c-price')}
             ${item.comment ? `<div class="t2c-comment">${esc(item.comment)}</div>` : ''}
             ${item.tip ? `<div class="t2c-tip"><span class="t2c-tip-label">Tip ·</span> ${esc(item.tip)}</div>` : ''}
-            ${(score || item.url || gid) ? `<div class="t2c-back-foot">
+            ${(score || item.url) ? `<div class="t2c-back-foot">
               ${score ? `<div class="t2c-ov-score"><span class="t2c-ov-label">백선 지수</span>${infoBtnHtml()}<span class="t2c-ov-num">${score}</span></div>` : ''}
-              ${(gid || item.url) ? `<div class="t2c-back-actions">
-                ${gid ? `<button type="button" class="t2c-share-btn" aria-label="공유" title="공유" data-share-id="${esc(gid)}">${SHARE_ICON_SVG}</button>` : ''}
-                ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">판매처 보기 →</a>` : ''}
-              </div>` : ''}
+              ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">판매처 보기 →</a>` : ''}
             </div>` : ''}
           </div>
         </div>
@@ -2691,7 +2692,7 @@
       ${item.comment ? `<div class="t2c-modal-comment">${esc(item.comment)}</div>` : ''}
       ${item.tip ? `<div class="t2c-modal-tip">Tip · ${esc(item.tip)}</div>` : ''}
       <div class="t2c-modal-actions">
-        ${gid ? `<button type="button" class="t2c-share-btn t2c-share-btn--sheet" aria-label="공유" data-share-id="${esc(gid)}">${SHARE_ICON_SVG}<span>공유</span></button>` : ''}
+        ${gid ? `<button type="button" class="t2c-share-btn t2c-share-btn--sheet" aria-label="공유" title="공유" data-share-id="${esc(gid)}">${SHARE_ICON_SVG}<span>공유</span></button>` : ''}
         ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">판매처 보기 →</a>` : ''}
       </div>
     `;
