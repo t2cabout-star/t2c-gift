@@ -165,8 +165,8 @@
         --t2c-back-label: #666666;
         --t2c-back-strong: #222222;
         --t2c-back-price: #222222;
-        --t2c-back-delta-up: #222222;
-        --t2c-back-delta-down: #666666;
+        --t2c-back-delta-up: #555555;
+        --t2c-back-delta-down: #767676;
         --t2c-back-new-bg: #222222;
         --t2c-back-new-fg: #ffffff;
         --t2c-back-btn: #666666;
@@ -186,7 +186,7 @@
         --t2c-tooltip-fg: #f4f4f4;
         --t2c-tooltip-border: rgba(255, 255, 255, 0.14);
         --t2c-focus-ring: #222222;
-        --t2c-delta-up: #222222;
+        --t2c-delta-up: #555555;
         --t2c-delta-down: #767676;
         --t2c-delta-new-bg: #222222;
         --t2c-delta-new-fg: #ffffff;
@@ -225,7 +225,7 @@
           --t2c-tooltip-fg: #111111;
           --t2c-tooltip-border: rgba(0, 0, 0, 0.12);
           --t2c-focus-ring: #ececec;
-          --t2c-delta-up: #ececec;
+          --t2c-delta-up: #bdbdbd;
           --t2c-delta-down: #8e8e8e;
           --t2c-delta-new-bg: #ececec;
           --t2c-delta-new-fg: #111111;
@@ -244,7 +244,7 @@
           --t2c-back-label: #8e8e8e;
           --t2c-back-strong: #ececec;
           --t2c-back-price: #ececec;
-          --t2c-back-delta-up: #ececec;
+          --t2c-back-delta-up: #bdbdbd;
           --t2c-back-delta-down: #8e8e8e;
           --t2c-back-new-bg: #ececec;
           --t2c-back-new-fg: #111111;
@@ -285,7 +285,7 @@
         --t2c-tooltip-fg: #111111;
         --t2c-tooltip-border: rgba(0, 0, 0, 0.12);
         --t2c-focus-ring: #ececec;
-        --t2c-delta-up: #ececec;
+        --t2c-delta-up: #bdbdbd;
         --t2c-delta-down: #8e8e8e;
         --t2c-delta-new-bg: #ececec;
         --t2c-delta-new-fg: #111111;
@@ -304,7 +304,7 @@
         --t2c-back-label: #8e8e8e;
         --t2c-back-strong: #ececec;
         --t2c-back-price: #ececec;
-        --t2c-back-delta-up: #ececec;
+        --t2c-back-delta-up: #bdbdbd;
         --t2c-back-delta-down: #8e8e8e;
         --t2c-back-new-bg: #ececec;
         --t2c-back-new-fg: #111111;
@@ -937,27 +937,26 @@
         }
       }
 
-      /* ── 앞면 메타: 01 · 2F Story · 백선 지수 (타일 위 오버레이 + 하단 2줄) ── */
+      /* ── 앞면 메타 B안(좌우 분리): 좌 = 순위 숫자 단독 · 우 = 층 배지 + 바로 아래 등락 ── */
       .t2c-rank-wrap {
         position: absolute;
         top: 12px;
         left: 12px;
         display: inline-flex;
         align-items: center;
-        gap: 5px;
         z-index: 2;
       }
       .t2c-rank {
-        font-size: 11px;
-        font-weight: 500;
+        font-size: 14px;
+        font-weight: 600;
         font-variant-numeric: tabular-nums;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.02em;
         line-height: 1;
-        color: var(--t2c-meta);
+        color: var(--t2c-ink);
       }
       .t2c-delta {
-        font-size: 10px;
-        font-weight: 600;
+        font-size: 9px;
+        font-weight: 500;
         font-variant-numeric: tabular-nums;
         letter-spacing: 0.02em;
         line-height: 1;
@@ -987,8 +986,9 @@
         top: 12px;
         right: 12px;
         display: inline-flex;
-        align-items: center;
-        gap: 6px;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 3px;
         z-index: 2;
         white-space: nowrap;
       }
@@ -1096,19 +1096,24 @@
       .t2c-back-top {
         flex: 0 0 auto;
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: space-between;
-        font-size: 11px;
-        font-weight: 600;
-        font-variant-numeric: tabular-nums;
-        letter-spacing: 0.02em;
         line-height: 1;
-        color: var(--t2c-back-faint);
       }
-      .t2c-back-rank-wrap {
+      .t2c-back-side {
         display: inline-flex;
-        align-items: center;
-        gap: 5px;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 3px;
+        white-space: nowrap;
+      }
+      .t2c-back-floor {
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0;
+        color: var(--t2c-back-faint);
+        white-space: nowrap;
       }
       .t2c-back-body {
         display: flex;
@@ -1371,14 +1376,22 @@
       .t2c-modal-idx {
         margin-top: 14px;
         display: flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 12px;
-        font-weight: 600;
-        font-variant-numeric: tabular-nums;
-        letter-spacing: 0.02em;
-        color: var(--t2c-sheet-meta);
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
         line-height: 1;
+      }
+      .t2c-modal-side {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 3px;
+        white-space: nowrap;
+      }
+      .t2c-modal-idx .t2c-floor-badge {
+        font-size: 11px;
+        letter-spacing: 0;
+        color: var(--t2c-sheet-meta);
       }
       .t2c-modal-brand {
         margin-top: 10px;
@@ -1742,9 +1755,10 @@
         .t2c-tabs { justify-content: center; gap: 16px; }
         .t2c-tab { padding: 2px 0 4px; font-size: 14px; letter-spacing: 0.005em; }
         .t2c-floor-desc { font-size: 11.5px; text-align: center; }
-        .t2c-rank-wrap { top: 10px; left: 10px; gap: 4px; }
-        .t2c-rank { font-size: 10.5px; }
-        .t2c-top-right { top: 10px; right: 10px; gap: 4px; }
+        .t2c-rank-wrap { top: 10px; left: 10px; }
+        .t2c-rank { font-size: 12.5px; }
+        .t2c-top-right { top: 10px; right: 10px; gap: 3px; }
+        .t2c-delta { font-size: 8.5px; }
         .t2c-floor-badge { font-size: 10px; letter-spacing: 0; }
         .t2c-img-wrap { padding: 11%; }
         .t2c-front-info { padding: 8px 2px 2px; }
@@ -1947,10 +1961,11 @@
       <div class="t2c-card-inner">
         <div class="t2c-face t2c-face--front">
           <div class="t2c-rank-wrap">
-            <span class="t2c-rank">${rank}</span>${delta}
+            <span class="t2c-rank">${rank}</span>
           </div>
           <div class="t2c-top-right">
             <span class="t2c-floor-badge">${esc(floorLabel(item.floor))}</span>
+            ${delta}
           </div>
           <div class="t2c-img-wrap">${media}</div>
           <div class="t2c-front-info">
@@ -1960,8 +1975,11 @@
         </div>
         <div class="t2c-face t2c-face--back">
           <div class="t2c-back-top">
-            <span class="t2c-back-rank-wrap"><span class="t2c-back-rank">${rank}</span>${delta}</span>
-            <span class="t2c-back-floor">${esc(floorLabel(item.floor))}</span>
+            <span class="t2c-rank">${rank}</span>
+            <span class="t2c-back-side">
+              <span class="t2c-back-floor">${esc(floorLabel(item.floor))}</span>
+              ${delta}
+            </span>
           </div>
           <div class="t2c-back-body">
             <div class="t2c-brand">${esc(item.brand)}</div>
@@ -2080,7 +2098,13 @@
         <div class="t2c-modal-thumb">${thumb}</div>
         <button class="t2c-modal-close" type="button" aria-label="닫기">×</button>
       </div>
-      <div class="t2c-modal-idx"><span>${rank}</span>${delta}<span>·</span><span>${esc(floorLabel(item.floor))}</span></div>
+      <div class="t2c-modal-idx">
+        <span class="t2c-rank">${rank}</span>
+        <span class="t2c-modal-side">
+          <span class="t2c-floor-badge">${esc(floorLabel(item.floor))}</span>
+          ${delta}
+        </span>
+      </div>
       <div class="t2c-modal-brand">${esc(item.brand)}</div>
       <div class="t2c-modal-name" id="t2c-modal-title">${esc(item.name)}</div>
       ${priceHtml(item, 't2c-modal-price')}
