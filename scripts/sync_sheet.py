@@ -61,6 +61,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -1945,6 +1946,18 @@ def main():
         f.write(llms_txt)
     n_locs = sitemap_xml.count('<loc>')
     log(f'[info] 저장: {sitemap_out} ({n_locs} URL · lastmod={date_str}) · {llms_out} ({len(out_items)}개 목록)')
+    # GitHub Actions 에서는 생성 파일을 git index 에도 올려, 이어지는 워크플로의 'Commit & push' 스텝이 함께 커밋하게 한다
+    # (워크플로 파일에 workflows 권한이 없어 'git add' 목록을 직접 고치지 못한 데 따른 처리 — 실패해도 빌드는 계속)
+    if os.environ.get('GITHUB_ACTIONS') == 'true':
+        try:
+            rels = [os.path.relpath(p, os.getcwd()) for p in (sitemap_out, llms_out)]
+            r = subprocess.run(['git', 'add', '--'] + rels, capture_output=True, text=True)
+            if r.returncode == 0:
+                log(f'[info] git add 완료: {rels}')
+            else:
+                log(f'[warn] git add 실패(무시하고 계속): {r.stderr.strip()}')
+        except Exception as e:  # noqa: BLE001
+            log(f'[warn] git add 실패(무시하고 계속): {type(e).__name__}: {e}')
 
     # ── 실시간 지수 탭 자동 기록 (실패해도 [warn]만 남기고 빌드는 성공) ──────────
     if args.sheet_json and args.score_json:
