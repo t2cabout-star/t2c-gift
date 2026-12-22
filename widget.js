@@ -1116,17 +1116,6 @@
       }
       .t2c-back-foot .t2c-ov-score { margin-top: 0; min-width: 0; }
       .t2c-back-foot .t2c-more { margin-top: 0; margin-left: auto; flex: 0 0 auto; }
-      .t2c-breakdown {
-        margin-top: 3px;
-        font-size: 10px;
-        font-weight: 400;
-        letter-spacing: 0.01em;
-        line-height: 1.35;
-        color: var(--t2c-back-muted);
-        font-variant-numeric: tabular-nums;
-        white-space: nowrap;
-        opacity: 0.86;
-      }
       .t2c-more {
         display: inline-block;
         margin-top: 8px;
@@ -1654,26 +1643,6 @@
   let currentFloor = 'ALL';
   let currentUpdatedAt = '';
   let lastFocusedEl = null;
-  let scoreBreakdown = {};
-
-  function buildBreakdown(data) {
-    scoreBreakdown = {};
-    const dbg = data && data.debug && data.debug.items;
-    if (!dbg) return;
-    Object.keys(dbg).forEach((k) => {
-      const v = dbg[k];
-      if (!v) return;
-      if (v.ai_md !== null && v.ai_md !== undefined && v.ext_total !== null && v.ext_total !== undefined) {
-        scoreBreakdown[`${v.brand}||${v.name}`] = { ai: Number(v.ai_md), ext: Number(v.ext_total) };
-      }
-    });
-  }
-
-  function breakdownHtml(item) {
-    const b = scoreBreakdown[`${item.brand}||${item.name}`];
-    if (!b || !Number.isFinite(b.ai) || !Number.isFinite(b.ext)) return '';
-    return `<div class="t2c-breakdown">매력 ${b.ai.toFixed(1)}/60 · 반응 ${b.ext.toFixed(1)}/40</div>`;
-  }
 
   function isMobileMode() {
     return !!(window.matchMedia && window.matchMedia('(hover: none), (max-width: 768px)').matches);
@@ -1844,12 +1813,11 @@
             <div class="t2c-name">${esc(item.name)}</div>
             ${priceHtml(item, 't2c-price')}
             ${item.comment ? `<div class="t2c-comment">${esc(item.comment)}</div>` : ''}
-            ${item.tip ? `<div class="t2c-tip">메모 · ${esc(item.tip)}</div>` : ''}
+            ${item.tip ? `<div class="t2c-tip">Tip · ${esc(item.tip)}</div>` : ''}
             ${(score || item.url) ? `<div class="t2c-back-foot">
               ${score ? `<div class="t2c-ov-score"><span class="t2c-ov-label">백선 지수</span>${infoBtnHtml()}<span class="t2c-ov-num">${score}</span></div>` : ''}
               ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">판매처 보기 →</a>` : ''}
             </div>` : ''}
-            ${breakdownHtml(item)}
           </div>
         </div>
       </div>
@@ -1962,9 +1930,8 @@
       <div class="t2c-modal-name" id="t2c-modal-title">${esc(item.name)}</div>
       ${priceHtml(item, 't2c-modal-price')}
       ${score ? `<div class="t2c-modal-score"><span class="t2c-ov-label">백선 지수</span>${infoBtnHtml()}<span class="t2c-ov-num">${score}</span></div>` : ''}
-      ${breakdownHtml(item)}
       ${item.comment ? `<div class="t2c-modal-comment">${esc(item.comment)}</div>` : ''}
-      ${item.tip ? `<div class="t2c-modal-tip">메모 · ${esc(item.tip)}</div>` : ''}
+      ${item.tip ? `<div class="t2c-modal-tip">Tip · ${esc(item.tip)}</div>` : ''}
       ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">판매처 보기 →</a>` : ''}
     `;
     if (modalPrevOverflow === null) modalPrevOverflow = document.body.style.overflow;
@@ -2421,7 +2388,6 @@
     })
     .then(data => {
       allItems = Array.isArray(data.items) ? data.items : [];
-      buildBreakdown(data);
       render(data.updated_at || data.updatedAt || '', { intro: true });
     })
     .catch(() => {
