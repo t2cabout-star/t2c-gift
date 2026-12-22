@@ -148,7 +148,7 @@
     document.head.appendChild(fl);
   }
 
-  /* 에디토리얼 세리프 — Libre Bodoni(탭 영문·숫자 + 카드 뒷면 브랜드명, 전체 문자) + Noto Serif KR 서브셋(탭 '전체' + 상단 콘셉트 문장 + 안내 모달 제목·기준 소제목) */
+  /* 에디토리얼 세리프 — Libre Bodoni(탭 영문·숫자 + 카드 뒷면 브랜드명, 전체 문자) + Noto Serif KR 서브셋(상단 콘셉트 문장 전용 — 안내 모달 제목·기준 소제목은 Pretendard Variable 600으로 통일) */
   if (!document.getElementById('t2c-gift-font-libre')) {
     const fb = document.createElement('link');
     fb.id = 't2c-gift-font-libre';
@@ -160,7 +160,7 @@
     const ft = document.createElement('link');
     ft.id = 't2c-gift-font-serif-tabs';
     ft.rel = 'stylesheet';
-    ft.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&text=%EC%A0%84%EC%B2%B41230FDSailytorMmen%EB%B0%B1%EC%84%A0%ED%99%94%EC%A0%90%EC%9D%80%EC%A7%80%EA%B8%88%EA%B1%B4%EB%84%A4%EA%B8%B0%EC%A2%8B%EB%AC%BC%EA%B0%80%EC%9D%84%EC%A0%9C%EC%95%88%ED%95%A9%EB%8B%88%EB%8B%A4.%ED%81%90%EB%A0%88%EC%9D%B4%ED%8C%85%EC%A4%80%EC%86%8C%EA%B0%9C%EC%88%98%EB%82%B4%EC%9A%B4%EC%98%81%EB%A1%9C%EC%83%88%EC%B7%A8%ED%96%A5%EA%BE%B8%ED%95%9C%EC%93%B0%EC%9E%84%EB%B6%84%EB%AA%85%EB%B0%B0%EA%B2%BD%EC%95%8C%EB%A7%9E%EA%B5%AC%EC%84%B1%EB%A5%BC%20%EC%84%9C%EC%9D%98%EB%A7%A4%EB%A0%A5%EC%8B%A4%EC%8B%9C%EA%B0%84%EC%9E%A5%EB%B0%98%EC%9D%91&display=swap';
+    ft.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&text=%EB%B0%B1%EC%84%A0%ED%99%94%EC%A0%90%EC%9D%80%EC%A7%80%EA%B8%88%EA%B1%B4%EB%84%A4%EA%B8%B0%EC%A2%8B%EC%9D%80%EC%84%A0%EB%AC%BC100%EA%B0%80%EC%A7%80%EB%A5%BC%EC%A0%9C%EC%95%88%ED%95%A9%EB%8B%88%EB%8B%A4.&display=swap';
     document.head.appendChild(ft);
   }
 
@@ -1956,11 +1956,11 @@
       }
       #t2c-gift-dept .t2c-info-title {
         margin: 0;
-        font-family: "Noto Serif KR", Georgia, "AppleMyungjo", serif !important;
-        font-size: 22px;
-        font-weight: 500;
+        font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif !important;
+        font-size: 18px;
+        font-weight: 600;
         letter-spacing: -0.02em;
-        line-height: 1.3;
+        line-height: 1.4;
         color: var(--t2c-info-title);
         white-space: nowrap;
       }
@@ -2059,10 +2059,10 @@
         transform: translateY(-1px);
       }
       #t2c-gift-dept .t2c-info-kw {
-        font-family: "Noto Serif KR", Georgia, "AppleMyungjo", serif !important;
-        font-size: 14.5px;
-        font-weight: 500;
-        letter-spacing: -0.015em;
+        font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif !important;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
         line-height: 1.4;
         color: var(--t2c-info-kw);
         white-space: nowrap;
@@ -2092,7 +2092,7 @@
         #t2c-gift-dept .t2c-info-modal { padding: 20px; }
         #t2c-gift-dept .t2c-info-dialog { padding: 28px 22px 30px; }
         #t2c-gift-dept .t2c-info-head { padding-bottom: 13px; gap: 10px; }
-        #t2c-gift-dept .t2c-info-title { font-size: 20px; }
+        #t2c-gift-dept .t2c-info-title { font-size: 16px; }
         #t2c-gift-dept .t2c-info-close { font-size: 12px; }
         #t2c-gift-dept .t2c-info-close-x { font-size: 14px; }
         #t2c-gift-dept .t2c-info-body { padding-top: 18px; }
@@ -2102,7 +2102,7 @@
         #t2c-gift-dept .t2c-info-list li:last-child { padding-bottom: 0; }
         #t2c-gift-dept .t2c-info-k { flex-direction: column; align-items: flex-start; gap: 5px; }
         #t2c-gift-dept .t2c-info-num { font-size: 10px; transform: none; }
-        #t2c-gift-dept .t2c-info-kw { font-size: 15px; line-height: 1.3; white-space: normal; }
+        #t2c-gift-dept .t2c-info-kw { font-size: 13.5px; line-height: 1.4; white-space: normal; }
         #t2c-gift-dept .t2c-info-list p { font-size: 13px; line-height: 1.66; padding-top: 0; }
       }
       @media (prefers-reduced-motion: reduce) {
