@@ -6,9 +6,9 @@
 
   const STYLE_ID = 't2c-gift-dept-style';
   const CAPACITY = 100;
-  const RUNNER_SUB_TEXT = '선물로서의 매력과 시장 반응을 바탕으로 고른 100가지 선물.';
-  const RUNNER_SUB_HTML = '선물로서의 매력과 시장 반응을 바탕으로 고른 <strong>100</strong>가지 선물.';
-  const FOOTER_NOTICE = '광고비와 입점비는 순위에 반영되지 않습니다. 일부 링크의 제휴 수수료 역시 지수와 무관합니다.';
+  const RUNNER_SUB_TEXT = '선물 매력과 시장 반응을 합한 100가지 선물입니다.';
+  const RUNNER_SUB_HTML = '선물 매력과 시장 반응을 합한 <strong>100</strong>가지 선물입니다.';
+  const FOOTER_NOTICE = '광고비와 입점비는 순위 기준에 포함되지 않습니다. 일부 링크를 통해 구매하면 제휴 수수료를 받습니다.';
   const STARBURST_SVG = '<svg class="t2c-starburst" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><path fill="var(--t2c-paper)" d="M28.0 1.0L33.3 8.2L41.5 4.6L42.5 13.5L51.4 14.5L47.8 22.7L55.0 28.0L47.8 33.3L51.4 41.5L42.5 42.5L41.5 51.4L33.3 47.8L28.0 55.0L22.7 47.8L14.5 51.4L13.5 42.5L4.6 41.5L8.2 33.3L1.0 28.0L8.2 22.7L4.6 14.5L13.5 13.5L14.5 4.6L22.7 8.2Z"/><text x="28" y="33.6" text-anchor="middle" font-family="Space Grotesk, Gothic A1, sans-serif" font-size="16" font-weight="800" letter-spacing="0" fill="var(--t2c-ink)">100</text></svg>';
   const EUROSLOT_SVG = '<svg class="t2c-euroslot" viewBox="0 0 72 24" aria-hidden="true" focusable="false"><g fill="var(--t2c-paper)"><rect x="13" y="2" width="46" height="13" rx="6.5"/><circle cx="36" cy="13.5" r="8.5"/></g></svg>';
   const BARCODE_SVG = '<svg class="t2c-barcode" viewBox="0 0 132 24" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="currentColor"><rect x="1" y="0" width="1" height="24"/><rect x="3" y="0" width="2" height="24"/><rect x="6" y="0" width="2" height="24"/><rect x="10" y="0" width="2" height="24"/><rect x="13" y="0" width="3" height="24"/><rect x="17" y="0" width="3" height="24"/><rect x="21" y="0" width="1" height="24"/><rect x="24" y="0" width="2" height="24"/><rect x="27" y="0" width="1" height="24"/><rect x="30" y="0" width="1" height="24"/><rect x="32" y="0" width="1" height="24"/><rect x="34" y="0" width="1" height="24"/><rect x="36" y="0" width="1" height="24"/><rect x="38" y="0" width="2" height="24"/><rect x="41" y="0" width="2" height="24"/><rect x="44" y="0" width="2" height="24"/><rect x="47" y="0" width="3" height="24"/><rect x="51" y="0" width="2" height="24"/><rect x="54" y="0" width="1" height="24"/><rect x="56" y="0" width="1" height="24"/><rect x="59" y="0" width="2" height="24"/><rect x="62" y="0" width="3" height="24"/><rect x="66" y="0" width="1" height="24"/><rect x="68" y="0" width="1" height="24"/><rect x="71" y="0" width="1" height="24"/><rect x="73" y="0" width="2" height="24"/><rect x="76" y="0" width="3" height="24"/><rect x="81" y="0" width="1" height="24"/><rect x="84" y="0" width="1" height="24"/><rect x="87" y="0" width="3" height="24"/><rect x="92" y="0" width="2" height="24"/><rect x="96" y="0" width="3" height="24"/><rect x="100" y="0" width="3" height="24"/><rect x="105" y="0" width="2" height="24"/><rect x="109" y="0" width="2" height="24"/><rect x="112" y="0" width="2" height="24"/><rect x="115" y="0" width="1" height="24"/><rect x="117" y="0" width="2" height="24"/><rect x="120" y="0" width="1" height="24"/><rect x="123" y="0" width="2" height="24"/><rect x="127" y="0" width="2" height="24"/></svg>';
@@ -412,8 +412,12 @@
         z-index: 2;
         will-change: transform;
       }
+      /* 첫 진입 1회 한정 입장 광택 — 안착(.60s) 직후 .62s에 좌→우 스윕 (터치 모바일에서도 재생) */
+      .t2c-runner.is-sheen-intro::after {
+        animation: t2cRunnerSheen 0.82s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.62s 1 both;
+      }
       @media (hover: hover) and (pointer: fine) {
-        .t2c-runner:hover::after {
+        .t2c-runner:not(.is-sheen-intro):hover::after {
           animation: t2cRunnerSheen 0.82s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1 both;
         }
       }
@@ -537,7 +541,7 @@
         animation-delay: 0.08s;
       }
       .t2c-root.t2c-intro .t2c-runner {
-        animation: t2cRoofReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: t2cRunnerSettle 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
         animation-delay: 0.12s;
       }
       .t2c-root.t2c-intro .t2c-runner-meta {
@@ -548,9 +552,10 @@
         animation: t2cFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
         animation-delay: 0.42s;
       }
-      @keyframes t2cRoofReveal {
-        0% { opacity: 0; transform: scale(1.035); clip-path: inset(0 0 100% 0); }
-        100% { opacity: 1; transform: scale(1); clip-path: inset(0 0 0 0); }
+      /* 히어로 안착: 블리스터 패키지가 10px만 내려앉아 자리 잡음 (SVG 내부 파츠는 별도 transform 없음) */
+      @keyframes t2cRunnerSettle {
+        0% { opacity: 0; transform: translateY(10px); }
+        100% { opacity: 1; transform: translateY(0); }
       }
       @keyframes t2cFadeUp {
         0% { opacity: 0; transform: translateY(10px); }
@@ -679,6 +684,7 @@
 
       .t2c-card {
         position: relative;
+        z-index: 0;
         aspect-ratio: 1 / 1.18;
         perspective: 1100px;
         -webkit-perspective: 1100px;
@@ -688,16 +694,33 @@
         color: inherit;
         contain: layout style;
         -webkit-tap-highlight-color: transparent;
+        transition: background-color 0.2s ease;
+      }
+      /* 70° 회전 중 돌출 모서리가 이웃 셀에 잘리지 않도록 등장 중인 카드만 위로 */
+      .t2c-card.is-revealing { z-index: 2; }
+      /* 카드 등장 전용 래퍼(70°→0°) — 180° 앞뒤 플립(.t2c-card-inner)과 transform 축 분리.
+         opacity(.26s)를 transform(.56s)보다 먼저 끝내 preserve-3d가 평면화되는 구간을 줄인다. */
+      .t2c-card-reveal {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        -webkit-transform-style: preserve-3d;
+        transform-origin: center center;
         opacity: 0;
-        transform: translateY(6px);
-        transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+        transform: rotateY(-70deg);
+        transition: opacity 0.26s ease var(--t2c-delay, 0ms), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1) var(--t2c-delay, 0ms);
       }
-      .t2c-card.is-in {
+      .t2c-card.is-revealing .t2c-card-reveal {
+        will-change: transform, opacity;
+      }
+      .t2c-card.is-in .t2c-card-reveal {
         opacity: 1;
-        transform: translateY(0);
+        transform: none;
       }
-      .t2c-grid--fast .t2c-card {
-        transition-duration: 0.2s;
+      /* 탭 전환 가속: 70° 리듬은 유지하되 템포를 줄임 */
+      .t2c-grid--fast .t2c-card-reveal {
+        transition-duration: 0.22s, 0.44s;
       }
       .t2c-card:focus:not(:focus-visible),
       .t2c-card:active:not(:focus-visible) {
@@ -1614,9 +1637,13 @@
           opacity: 0 !important;
         }
         .t2c-card {
+          transition: none !important;
+        }
+        .t2c-card-reveal {
           opacity: 1 !important;
           transform: none !important;
           transition: none !important;
+          will-change: auto !important;
         }
       }
     `;
@@ -1666,7 +1693,7 @@
     if (!item || item.price === null || item.price === undefined) return '';
     const p = String(item.price).trim();
     if (!p || p === '-') return '';
-    return `<div class="${cls}"><span class="t2c-price-label">정가</span><span class="t2c-price-val">${esc(p)}</span></div>`;
+    return `<div class="${cls}"><span class="t2c-price-label">가격</span><span class="t2c-price-val">${esc(p)}</span></div>`;
   }
 
   function sortByScore(list) {
@@ -1681,7 +1708,7 @@
     if (!item || !Object.prototype.hasOwnProperty.call(item, 'rank_delta')) return '';
     const d = item.rank_delta;
     if (d === null) {
-      return '<span class="t2c-delta t2c-delta--new" aria-label="신규 입점">NEW</span>';
+      return '<span class="t2c-delta t2c-delta--new" aria-label="신규">신규</span>';
     }
     const n = Number(d);
     if (!Number.isFinite(n) || n === 0) return '';
@@ -1701,9 +1728,9 @@
 
   const FLOOR_LABEL = { '1F': '1F Daily', '2F': '2F Story', '3F': '3F Moment' };
   const FLOOR_DESC = {
-    '1F': '일상적으로 주고받기 좋은 선물',
-    '2F': '브랜드와 쓰임에 이야기가 담긴 선물',
-    '3F': '기념일과 특별한 순간을 위한 선물',
+    '1F': '일상에서 자주 쓰이는 선물',
+    '2F': '브랜드와 배경이 뚜렷한 선물',
+    '3F': '기념일과 특별한 날의 선물',
   };
   const FLOOR_KEYS = ['1F', '2F', '3F'];
   function floorLabel(floor) {
@@ -1731,7 +1758,7 @@
           <span class="t2c-packhead-tag">GIFT DEPT. 100</span>
         </div>
         <div class="t2c-packhead-right" aria-hidden="true">
-          <span class="t2c-packhead-copy">매일 아침, 100가지 선물</span>
+          <span class="t2c-packhead-copy">두 시간마다, 100가지 선물</span>
           <span class="t2c-barcode-col">${BARCODE_SVG}<span class="t2c-packhead-code">${esc(updatedCaption(updatedAt))}</span></span>
         </div>
       </div>
@@ -1817,7 +1844,7 @@
             <div class="t2c-name">${esc(item.name)}</div>
             ${priceHtml(item, 't2c-price')}
             ${item.comment ? `<div class="t2c-comment">${esc(item.comment)}</div>` : ''}
-            ${item.tip ? `<div class="t2c-tip">Tip · ${esc(item.tip)}</div>` : ''}
+            ${item.tip ? `<div class="t2c-tip">메모 · ${esc(item.tip)}</div>` : ''}
             ${(score || item.url) ? `<div class="t2c-back-foot">
               ${score ? `<div class="t2c-ov-score"><span class="t2c-ov-label">백선 지수</span>${infoBtnHtml()}<span class="t2c-ov-num">${score}</span></div>` : ''}
               ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">판매처 보기 →</a>` : ''}
@@ -1937,7 +1964,7 @@
       ${score ? `<div class="t2c-modal-score"><span class="t2c-ov-label">백선 지수</span>${infoBtnHtml()}<span class="t2c-ov-num">${score}</span></div>` : ''}
       ${breakdownHtml(item)}
       ${item.comment ? `<div class="t2c-modal-comment">${esc(item.comment)}</div>` : ''}
-      ${item.tip ? `<div class="t2c-modal-tip">Tip · ${esc(item.tip)}</div>` : ''}
+      ${item.tip ? `<div class="t2c-modal-tip">메모 · ${esc(item.tip)}</div>` : ''}
       ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">판매처 보기 →</a>` : ''}
     `;
     if (modalPrevOverflow === null) modalPrevOverflow = document.body.style.overflow;
@@ -2121,45 +2148,159 @@
     if (activeTooltipBtn) positionTooltip(activeTooltipBtn);
   }, { passive: true });
 
-  /* ── 렌더링 ── */
-  let revealObserver = null;
+  /* ── 렌더링 · 모션 제어 ── */
   let hasIntroduced = false;
+  let cardObserver = null;
+  let revealFallbackTimer = null;
+  let sheenFallbackTimer = null;
+  let revealRaf1 = 0;
+  let revealRaf2 = 0;
 
-  function setupCardReveal(root, intro) {
-    const cards = Array.from(root.querySelectorAll('.t2c-card'));
-    if (!cards.length) return;
-    const maxStagger = intro ? 12 : 10;
-    const step = intro ? 35 : 6;
-    const cap = intro ? 420 : 60;
-    cards.forEach((card, idx) => {
-      if (idx < maxStagger) {
-        const d = Math.min(idx * step, cap);
-        if (d > 0) card.style.transitionDelay = `${d}ms`;
-      }
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  /* 히어로 입장 광택: 첫 진입 1회만 .is-sheen-intro로 스윕 → 끝나면 제거해 :hover 광택만 남김 */
+  function setupHeroSheen(root, isIntro) {
+    clearTimeout(sheenFallbackTimer);
+    if (!isIntro || prefersReducedMotion()) return;
+    const runner = root.querySelector('.t2c-runner');
+    if (!runner) return;
+    runner.classList.add('is-sheen-intro');
+    let done = false;
+    const cleanup = () => {
+      if (done) return;
+      done = true;
+      runner.classList.remove('is-sheen-intro');
+      clearTimeout(sheenFallbackTimer);
+    };
+    /* ::after 의 animationend 는 부모(.t2c-runner)로 버블링된다 */
+    runner.addEventListener('animationend', (e) => {
+      if (e.animationName === 't2cRunnerSheen') cleanup();
     });
-    if (typeof IntersectionObserver === 'undefined') {
+    /* 0.62s(delay) + 0.82s(duration) = 1.44s + 여유분 */
+    sheenFallbackTimer = setTimeout(cleanup, 1800);
+  }
+
+  /* CSS 브레이크포인트(4/3/2열)와 100% 동기화된 실제 열 수 */
+  function getGridCols(grid) {
+    const cols = getComputedStyle(grid).gridTemplateColumns.trim();
+    return cols ? cols.split(/\s+/).filter(Boolean).length : 4;
+  }
+
+  /* 한 줄을 왼→오 stagger로 등장: colIdx*stagger + 동시 배치 줄 순서 오프셋 */
+  function revealRow(cards, rowIndex, cols, staggerMs, rowOffsetMs) {
+    const start = rowIndex * cols;
+    const end = Math.min(start + cols, cards.length);
+    for (let i = start; i < end; i++) {
+      const card = cards[i];
+      if (!card || card.classList.contains('is-in')) continue;
+      const revealEl = card.querySelector('.t2c-card-reveal');
+      const totalDelay = (rowOffsetMs || 0) + (i - start) * staggerMs;
+      if (revealEl) {
+        revealEl.style.setProperty('--t2c-delay', `${totalDelay}ms`);
+        card.classList.add('is-revealing');
+        const cleanup = () => card.classList.remove('is-revealing');
+        revealEl.addEventListener('transitionend', (e) => {
+          if (e.propertyName === 'transform') cleanup();
+        }, { once: true });
+        /* transitionend 누락 대비 z-index/will-change 정리 */
+        setTimeout(cleanup, totalDelay + 900);
+      }
+      card.classList.add('is-in');
+      if (cardObserver) cardObserver.unobserve(card);
+    }
+  }
+
+  function setupCardReveal(root, opts) {
+    const fast = !!(opts && opts.fast);
+    const skipInitialCheck = !!(opts && opts.skipInitialCheck);
+
+    /* 이전 렌더의 옵저버·타이머·rAF 완전 정리 (탭 연타 시 opacity:0 고착 방지) */
+    if (cardObserver) { cardObserver.disconnect(); cardObserver = null; }
+    clearTimeout(revealFallbackTimer);
+    cancelAnimationFrame(revealRaf1);
+    cancelAnimationFrame(revealRaf2);
+
+    const grid = root.querySelector('.t2c-grid');
+    const cards = Array.from(root.querySelectorAll('.t2c-card'));
+    if (!grid || !cards.length) return;
+
+    if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
       cards.forEach(c => c.classList.add('is-in'));
       return;
     }
-    if (revealObserver) revealObserver.disconnect();
-    revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) {
-          en.target.classList.add('is-in');
-          revealObserver.unobserve(en.target);
+
+    const cols = getGridCols(grid);
+    const staggerMs = fast ? 35 : 45;
+    const rowGapMs = fast ? 85 : 110;
+    const revealedRows = new Set();
+
+    /* 동시에 감지된 여러 줄은 위→아래 순으로 정렬해 대각선 파도(rowOffset)를 부여 */
+    const triggerRows = (rowIndices) => {
+      const uniqueSorted = [...new Set(rowIndices)]
+        .filter(r => !revealedRows.has(r))
+        .sort((a, b) => a - b);
+      uniqueSorted.forEach((rowIdx, batchOrder) => {
+        revealedRows.add(rowIdx);
+        revealRow(cards, rowIdx, cols, staggerMs, batchOrder * rowGapMs);
+      });
+    };
+
+    /* 카드 개별 관찰 → 교차된 카드가 속한 줄 전체를 배치로 트리거 */
+    cardObserver = new IntersectionObserver((entries) => {
+      const rowsToTrigger = [];
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const idx = Number(entry.target.dataset.idx);
+        if (!Number.isNaN(idx)) rowsToTrigger.push(Math.floor(idx / cols));
+      });
+      if (rowsToTrigger.length) triggerRows(rowsToTrigger);
+    }, { rootMargin: '0px 0px -4% 0px', threshold: 0.01 });
+
+    cards.forEach((card, idx) => {
+      card.dataset.idx = String(idx);
+      cardObserver.observe(card);
+    });
+
+    /* 첫 진입/탭 전환 직후 이미 보이는 줄은 IO를 기다리지 않고 더블 rAF로 트리거
+       (푸터의 smooth scrollIntoView와 함께 렌더된 경우엔 생략하고 IO에 맡김) */
+    if (!skipInitialCheck) {
+      revealRaf1 = requestAnimationFrame(() => {
+        revealRaf2 = requestAnimationFrame(() => {
+          if (!root.isConnected) return;
+          const vh = window.innerHeight;
+          const rowsInView = [];
+          cards.forEach((card, idx) => {
+            const rowIdx = Math.floor(idx / cols);
+            if (revealedRows.has(rowIdx)) return;
+            const rect = card.getBoundingClientRect();
+            if (rect.top < vh * 0.96 && rect.bottom > 0) rowsInView.push(rowIdx);
+          });
+          if (rowsInView.length) triggerRows(rowsInView);
+        });
+      });
+    }
+
+    /* 안전장치: IO 누락으로 opacity:0 고착 방지 */
+    revealFallbackTimer = setTimeout(() => {
+      if (!root.isConnected) return;
+      const vh = window.innerHeight;
+      const forceRows = [];
+      cards.forEach((card, idx) => {
+        if (card.classList.contains('is-in')) return;
+        const rect = card.getBoundingClientRect();
+        if (rect.top < vh * 0.96 && rect.bottom > 0) {
+          forceRows.push(Math.floor(idx / cols));
         }
       });
-    }, { rootMargin: '0px 0px -4% 0px', threshold: 0.01 });
-    cards.forEach(c => revealObserver.observe(c));
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        cards.slice(0, maxStagger).forEach(c => c.classList.add('is-in'));
-      });
-    });
+      if (forceRows.length) triggerRows(forceRows);
+    }, fast ? 1400 : 1600);
   }
 
   function render(updatedAt, opts) {
     const intro = !!(opts && opts.intro) && !hasIntroduced;
+    const skipInitialCheck = !!(opts && opts.skipInitialCheck);
     if (intro) hasIntroduced = true;
     currentUpdatedAt = updatedAt;
     const ordered = sortByScore(allItems).map((item, i) => ({ item, rank: i + 1 }));
@@ -2203,7 +2344,7 @@
             const cardA11y = mobile
               ? `tabindex="0" aria-haspopup="dialog" aria-label="${esc(item.brand)} ${esc(item.name)} 상세 보기"`
               : `tabindex="0" aria-label="${esc(item.brand)} ${esc(item.name)}"`;
-            return `<div class="t2c-card${item.image ? ' t2c-has-photo' : ''}" data-idx="${idx}" data-rank="${o.rank}" ${cardA11y}>${cardInner(item, o.rank, idx < 6, mobile)}</div>`;
+            return `<div class="t2c-card${item.image ? ' t2c-has-photo' : ''}" data-idx="${idx}" data-rank="${o.rank}" ${cardA11y}><div class="t2c-card-reveal">${cardInner(item, o.rank, idx < 6, mobile)}</div></div>`;
           }).join('')}
         </div>
       </div>
@@ -2224,7 +2365,7 @@
         currentFloor = btn.dataset.floor || 'ALL';
         closeTooltip();
         closeModal();
-        render(currentUpdatedAt, { intro: false });
+        render(currentUpdatedAt, { intro: false, skipInitialCheck: true });
         const anchor = root.querySelector('.t2c-building');
         if (anchor && typeof anchor.scrollIntoView === 'function') {
           const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2269,7 +2410,8 @@
       });
     });
 
-    setupCardReveal(root, intro);
+    setupHeroSheen(root, intro);
+    setupCardReveal(root, { fast: !intro, skipInitialCheck });
   }
 
   fetch(`${baseUrl}/top100.json?t=${Date.now()}`)
