@@ -7,15 +7,12 @@
   const STYLE_ID = 't2c-gift-dept-style';
   const CAPACITY = 100;
   const RUNNER_SUB_HTML = '백선 백화점은 지금 건네기 좋은 선물 <strong>100가지</strong>를 제안합니다.';
-  const FOOTER_ABOUT = '백선 백화점은 지금 건네기 좋은 선물 100가지를 제안하는 큐레이팅 기프트 가이드입니다. 선물로서의 매력과 시장 반응에 기반한 백선 지수로 늘 새로운 100가지의 선물 리스트를 실시간으로 선보입니다. 일부 링크를 통해 구매하면 수수료를 받습니다.';
+  const FOOTER_ABOUT = '백선 백화점은 지금 건네기 좋은 선물 100가지를 제안하는 큐레이팅 기프트 가이드입니다. 모든 선물은 받는 이의 일상과 주는 이의 마음을 먼저 살피는 엄격한 기준으로 큐레이팅합니다. 제품의 실제 검색량, 제품 후기, 만족도, 쇼핑 등의 데이터를 실시간으로 읽어, 지금 가장 적합한 선물을 제안합니다. 선물로서의 매력과 시장 반응에 기반한 백선 지수를 통해 늘 새로운 100가지의 선물 리스트를 만나보세요.';
+  const FOOTER_FEE = '일부 링크를 통해 구매하면 제휴 포인트를 받습니다.';
   /* 백선 지수 정의 — 툴팁과 '백선 지수 안내' 모달이 공유 */
   const INDEX_TOOLTIP_TEXT = '백선 지수는 선물로서의 매력과 시장 반응에 기반한 수치입니다. 제품의 실제 검색량, 제품 후기, 만족도, 쇼핑 등의 데이터를 실시간으로 읽어 반영합니다.';
-  /* 푸터 '안내' 4개 + 클릭 모달 (v6.1 문구 고도화) */
+  /* 푸터 '안내' 3개 + 클릭 모달 (v6.1 문구 고도화) */
   const FOOTER_INFO = {
-    about: {
-      title: '백선 백화점 소개',
-      body: '백선 백화점은 지금 건네기 좋은 선물 100가지를 제안하는 큐레이팅 기프트 가이드입니다. 모든 선물은 받는 이의 일상과 주는 이의 마음을 먼저 살피는 엄격한 기준으로 큐레이팅합니다. 제품의 실제 검색량, 제품 후기, 만족도, 쇼핑 등의 데이터를 실시간으로 읽어, 지금 가장 적합한 선물을 제안합니다. 선물로서의 매력과 시장 반응에 기반한 백선 지수를 통해 늘 새로운 100가지의 선물 리스트를 만나보세요.',
-    },
     criteria: {
       title: '큐레이팅 기준',
       list: [
@@ -34,7 +31,7 @@
       body: '백선 백화점의 선물 카드는 오늘의집, 29CM 등 외부 판매처로 연결됩니다. 가격·재고·판매 상태는 각 판매처 사정에 따라 달라질 수 있습니다.',
     },
   };
-  const FOOTER_INFO_KEYS = ['about', 'criteria', 'index', 'affiliate'];
+  const FOOTER_INFO_KEYS = ['criteria', 'index', 'affiliate'];
   /* GIFT DEPT. 100 풀폭 푸터 워드마크 — Space Grotesk Bold 아웃라인(path) */
   const WORDMARK_SVG = '<svg class="t2c-foot-wordmark-svg" viewBox="0 0 7746.0 783.0" preserveAspectRatio="xMidYMid meet" role="img" aria-label="GIFT DEPT. 100" focusable="false"><path fill="currentColor" d="M344 780Q269 780 206.5 749.5Q144 719 98.5 665.5Q53 612 28 543.5Q3 475 3 399Q3 319 30.5 247Q58 175 107 120.5Q156 66 222.5 34.5Q289 3 366 3Q414 3 452.5 17.5Q491 32 531 64L572 14H600V245H572Q563 191 539 143Q515 95 472.5 65.5Q430 36 362 36Q322 36 288.5 51Q255 66 230 105.5Q205 145 191.5 218Q178 291 178 406Q178 508 189 574.5Q200 641 221 678.5Q242 716 272.5 731Q303 746 342 746Q405 746 439 714Q473 682 473 625V485H638V553Q630 621 587 672Q544 723 480 751.5Q416 780 344 780ZM363 499V471H706V499ZM838 753V14H984V753ZM736 768V740H1088V768ZM736 41V14H1088V41ZM1699 244Q1698 189 1678.5 143.5Q1659 98 1624 69.5Q1589 41 1538 41H1118V14H1736V244ZM1118 768V740H1489V768ZM1224 753V14H1370V753ZM1537 552Q1536 500 1520 468.5Q1504 437 1467.5 423Q1431 409 1367 409V381Q1431 381 1468 368Q1505 355 1521 325.5Q1537 296 1537 247H1575V552ZM1949 768V740H2077V41H2014Q1963 42 1926.5 73Q1890 104 1870.5 153Q1851 202 1850 259H1812V14H2483V259H2446Q2445 201 2424.5 151.5Q2404 102 2367.5 71.5Q2331 41 2278 41H2223V740H2347V768ZM2704 768V740H3052Q3110 740 3150 725.5Q3190 711 3215.5 672.5Q3241 634 3252.5 565.5Q3264 497 3264 390Q3264 284 3252.5 216Q3241 148 3216 109.5Q3191 71 3151.5 56Q3112 41 3056 41H2704V14H3087Q3161 14 3224.5 44.5Q3288 75 3336.5 127.5Q3385 180 3412 248Q3439 316 3439 389Q3439 464 3411.5 532Q3384 600 3335.5 653Q3287 706 3222 737Q3157 768 3082 768ZM2806 753V14H2952V753ZM3490 768V740H3921Q3974 740 4010.5 710.5Q4047 681 4067.5 633Q4088 585 4089 528H4126V768ZM3597 753V19H3743V753ZM3910 552Q3909 500 3893 468.5Q3877 437 3840 422.5Q3803 408 3739 408V381Q3803 381 3840.5 368Q3878 355 3893.5 325.5Q3909 296 3910 247H3947V552ZM4066 216Q4065 169 4045.5 129.5Q4026 90 3991 65.5Q3956 41 3906 41H3490V14H4104V216ZM4416 426V396H4499Q4560 396 4598 381.5Q4636 367 4653.5 327Q4671 287 4671 211Q4671 140 4657 103.5Q4643 67 4614.5 54Q4586 41 4544 41H4186V14H4589Q4661 14 4718.5 40Q4776 66 4810 111.5Q4844 157 4844 216Q4844 278 4802.5 325.5Q4761 373 4684 399.5Q4607 426 4499 426ZM4186 768V740H4558V768ZM4288 753V14H4434V753ZM5045 768V740H5173V41H5110Q5059 42 5022.5 73Q4986 104 4966.5 153Q4947 202 4946 259H4908V14H5579V259H5542Q5541 201 5520.5 151.5Q5500 102 5463.5 71.5Q5427 41 5374 41H5319V740H5443V768ZM5666 780Q5633 780 5609.5 756.5Q5586 733 5586 700Q5586 667 5609.5 643.5Q5633 620 5666 620Q5699 620 5722.5 644Q5746 668 5746 701Q5746 733 5722.5 756.5Q5699 780 5666 780ZM5984 768V740H6138V79H5984V52H6276V740H6420V768ZM6745 780Q6681 780 6626 752Q6571 724 6530 673.5Q6489 623 6466.5 555.5Q6444 488 6444 408Q6444 328 6466.5 260Q6489 192 6530 141.5Q6571 91 6626 63Q6681 35 6745 35Q6810 35 6865 63Q6920 91 6961 141.5Q7002 192 7025 260Q7048 328 7048 408Q7048 488 7025 555.5Q7002 623 6961 673.5Q6920 724 6865 752Q6810 780 6745 780ZM6745 747Q6783 747 6809.5 732.5Q6836 718 6852 681Q6868 644 6875.5 578Q6883 512 6883 408Q6883 304 6875.5 237.5Q6868 171 6852 134Q6836 97 6809.5 82.5Q6783 68 6745 68Q6706 68 6679.5 82.5Q6653 97 6637.5 134Q6622 171 6615.5 237.5Q6609 304 6609 408Q6609 512 6615.5 578Q6622 644 6637.5 681Q6653 718 6679.5 732.5Q6706 747 6745 747ZM7440 780Q7376 780 7321 752Q7266 724 7225 673.5Q7184 623 7161.5 555.5Q7139 488 7139 408Q7139 328 7161.5 260Q7184 192 7225 141.5Q7266 91 7321 63Q7376 35 7440 35Q7505 35 7560 63Q7615 91 7656 141.5Q7697 192 7720 260Q7743 328 7743 408Q7743 488 7720 555.5Q7697 623 7656 673.5Q7615 724 7560 752Q7505 780 7440 780ZM7440 747Q7478 747 7504.5 732.5Q7531 718 7547 681Q7563 644 7570.5 578Q7578 512 7578 408Q7578 304 7570.5 237.5Q7563 171 7547 134Q7531 97 7504.5 82.5Q7478 68 7440 68Q7401 68 7374.5 82.5Q7348 97 7332.5 134Q7317 171 7310.5 237.5Q7304 304 7304 408Q7304 512 7310.5 578Q7317 644 7332.5 681Q7348 718 7374.5 732.5Q7401 747 7440 747Z"/></svg>';
   /* 상단 블리스터 손잡이 바 좌측 서브 워드마크 — WORDMARK_SVG와 동일 글리프 경로, 클래스만 다름 */
@@ -1634,8 +1631,19 @@
         line-height: 1.3;
         color: var(--t2c-mut);
       }
+      .t2c-site-foot-fee {
+        margin: 0 0 0 auto;
+        font-family: "Space Grotesk", "Gothic A1", sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        line-height: 1.3;
+        color: var(--t2c-mut);
+        word-break: keep-all;
+        text-align: right;
+      }
 
-      /* ── 안내 모달 4종 — 시안 ① 중앙 560px 에디토리얼 모달 ── */
+      /* ── 안내 모달 3종 — 시안 ① 중앙 560px 에디토리얼 모달 ── */
       #t2c-gift-dept .t2c-info-modal {
         position: fixed;
         inset: 0;
@@ -1757,7 +1765,6 @@
       }
       #t2c-gift-dept .t2c-info-body--list { padding-top: 0; }
       #t2c-gift-dept .t2c-info-body p { margin: 0; }
-      #t2c-gift-dept .t2c-info-body--about p + p { margin-top: 15px; }
       #t2c-gift-dept .t2c-info-list {
         list-style: none;
         margin: 0;
@@ -1827,7 +1834,6 @@
         #t2c-gift-dept .t2c-info-close-x { font-size: 14px; }
         #t2c-gift-dept .t2c-info-body { padding-top: 18px; }
         #t2c-gift-dept .t2c-info-body--list { padding-top: 0; }
-        #t2c-gift-dept .t2c-info-body--about p + p { margin-top: 14px; }
         #t2c-gift-dept .t2c-info-list li { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 14px 0; }
         #t2c-gift-dept .t2c-info-list li:last-child { padding-bottom: 0; }
         #t2c-gift-dept .t2c-info-k { flex-direction: column; align-items: flex-start; gap: 5px; }
@@ -1898,6 +1904,7 @@
         .t2c-foot-wordmark-svg { width: 84%; max-width: 300px; }
         .t2c-site-foot-bottom { margin-top: 20px; padding-top: 16px; gap: 4px 16px; }
         .t2c-site-foot-copy { font-size: 10px; }
+        .t2c-site-foot-fee { margin-left: 0; font-size: 10px; text-align: left; }
       }
       /* 모션 최소화 대응: 진입 모션 정지, 카드 항상 표시 */
       @media (prefers-reduced-motion: reduce) {
@@ -2165,6 +2172,7 @@
         </div>
         <div class="t2c-site-foot-bottom">
           <p class="t2c-site-foot-copy">Copyright © 2026 백선 백화점. All rights reserved.</p>
+          <p class="t2c-site-foot-fee">${esc(FOOTER_FEE)}</p>
         </div>
       </footer>
     `;
@@ -2359,26 +2367,10 @@
     }
   }
 
-  /* ── 안내 모달 4종 (시안 ① 중앙 560px 에디토리얼 모달) ── */
+  /* ── 안내 모달 3종 (시안 ① 중앙 560px 에디토리얼 모달) ── */
   let infoModalEl = null;
   let infoPrevOverflow = null;
   let infoLastFocused = null;
-
-  /* '백선 백화점 소개' 원문은 그대로 두고 3문단 호흡으로만 나눈다 */
-  function aboutParagraphs(text) {
-    const s = String(text || '');
-    const marks = ['가이드입니다. ', '제안합니다. '];
-    const out = [];
-    let rest = s;
-    for (const mk of marks) {
-      const i = rest.indexOf(mk);
-      if (i === -1) return [s];
-      out.push(rest.slice(0, i + mk.length - 1));
-      rest = rest.slice(i + mk.length);
-    }
-    out.push(rest);
-    return out;
-  }
 
   function ensureInfoModal() {
     if (infoModalEl) return infoModalEl;
@@ -2417,9 +2409,6 @@
       if (info.list) {
         bodyEl.classList.add('t2c-info-body--list');
         bodyEl.innerHTML = `<ol class="t2c-info-list">${info.list.map(([k, v], i) => `<li><span class="t2c-info-k"><span class="t2c-info-num">${String(i + 1).padStart(2, '0')}</span><span class="t2c-info-kw">${esc(k)}</span></span><p>${esc(v)}</p></li>`).join('')}</ol>`;
-      } else if (key === 'about' || info === FOOTER_INFO.about) {
-        bodyEl.classList.add('t2c-info-body--about');
-        bodyEl.innerHTML = aboutParagraphs(info.body).map(p => `<p>${esc(p)}</p>`).join('');
       } else {
         bodyEl.textContent = info.body || '';
       }
