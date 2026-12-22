@@ -264,6 +264,7 @@
           --t2c-sheet-close-active-bg: rgba(255, 255, 255, 0.08);
           --t2c-sheet-meta: #888888;
         }
+        #t2c-gift-dept .t2c-brand { color: #b3b3b3; }
       }
       html.t2c-dark #t2c-gift-dept {
         --t2c-bg: #111111;
@@ -323,6 +324,8 @@
         --t2c-sheet-close-active-bg: rgba(255, 255, 255, 0.08);
         --t2c-sheet-meta: #888888;
       }
+      html.t2c-dark #t2c-gift-dept .t2c-brand,
+      .t2c-dark .t2c-brand { color: #b3b3b3; }
 
       #t2c-gift-dept *,
       #t2c-gift-dept *::before,
@@ -1118,13 +1121,13 @@
         min-width: 0;
       }
       .t2c-brand {
-        font-family: "Libre Bodoni", Georgia, "AppleMyungjo", serif !important;
-        font-size: 12.5px;
-        font-weight: 500;
-        letter-spacing: 0.06em;
+        font-family: "Space Grotesk", "Pretendard", sans-serif !important;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
         text-transform: uppercase;
         line-height: 1.2;
-        color: var(--t2c-ink-soft);
+        color: #555;
         margin: 0 0 3px;
         overflow-wrap: anywhere;
       }
@@ -1754,7 +1757,7 @@
         /* 카드 뒷면 B안 모바일 */
         .t2c-face--back { padding: 10px 12px 10px; }
         .t2c-back-body { margin-top: 8px; }
-        .t2c-brand { font-size: 10.5px; letter-spacing: 0.05em; margin-bottom: 2px; }
+        .t2c-brand { font-size: 10px; letter-spacing: 0.03em; margin-bottom: 2px; }
         .t2c-name { font-size: 12px; line-height: 1.25; margin-bottom: 3px; }
         .t2c-price { font-size: 10.5px; margin-bottom: 6px; }
         .t2c-price .t2c-price-label { font-size: 10px; }
