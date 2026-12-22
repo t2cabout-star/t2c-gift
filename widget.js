@@ -1960,9 +1960,123 @@
         .t2c-card:hover .t2c-img-wrap { clip-path: none; }
         .t2c-card:hover .t2c-img-wrap img { transform: none; }
       }
+
+      /* ── 우측 하단 맨 위로 가기 버튼 — WP 전역 플로팅 ◐(right 24px · bottom 24px · 40×40 원형) 바로 위 8px ── */
+      button.t2c-scroll-top {
+        position: fixed !important;
+        right: 24px !important;
+        bottom: 72px !important;
+        left: auto !important;
+        top: auto !important;
+        z-index: 9999 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-radius: 50% !important;
+        border: 1px solid #e0e0e0 !important;
+        background: rgba(255, 255, 255, 0.88) !important;
+        background-color: rgba(255, 255, 255, 0.88) !important;
+        color: #111111 !important;
+        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06) !important;
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        cursor: pointer !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        transform: translateY(8px);
+        transition: opacity 0.2s cubic-bezier(.33, 0, .67, 1), transform 0.2s cubic-bezier(.33, 0, .67, 1), visibility 0s linear 0.2s !important;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-appearance: none !important;
+        appearance: none !important;
+        line-height: 0;
+        font: inherit;
+      }
+      button.t2c-scroll-top svg {
+        display: block !important;
+        width: 20px !important;
+        height: 20px !important;
+        pointer-events: none;
+      }
+      button.t2c-scroll-top.is-visible {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        transform: translateY(0);
+        transition: opacity 0.2s cubic-bezier(.33, 0, .67, 1), transform 0.2s cubic-bezier(.33, 0, .67, 1), visibility 0s linear 0s !important;
+      }
+      button.t2c-scroll-top.is-visible:hover,
+      button.t2c-scroll-top.is-visible:active {
+        background: rgba(255, 255, 255, 0.96) !important;
+        background-color: rgba(255, 255, 255, 0.96) !important;
+        border-color: #c9c9c9 !important;
+        color: #111111 !important;
+        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06) !important;
+      }
+      button.t2c-scroll-top:focus { outline: none !important; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06) !important; }
+      button.t2c-scroll-top:focus-visible { outline: 1px solid currentColor !important; outline-offset: 2px !important; }
+      html.t2c-dark button.t2c-scroll-top {
+        background: rgba(24, 24, 24, 0.88) !important;
+        background-color: rgba(24, 24, 24, 0.88) !important;
+        border-color: #333333 !important;
+        color: #ececec !important;
+      }
+      html.t2c-dark button.t2c-scroll-top.is-visible:hover,
+      html.t2c-dark button.t2c-scroll-top.is-visible:active {
+        background: rgba(32, 32, 32, 0.96) !important;
+        background-color: rgba(32, 32, 32, 0.96) !important;
+        border-color: #464646 !important;
+        color: #ececec !important;
+      }
+      @media (max-width: 767px) {
+        html.t2c-nudge-open button.t2c-scroll-top {
+          bottom: calc(var(--t2c-nudge-lift, 112px) + 48px) !important;
+        }
+      }
     `;
     document.head.appendChild(style);
   }
+
+  /* ── 우측 하단 맨 위로 가기 버튼 — 플로팅 ◐ 바로 위에 스택, scrollY > 400에서만 등장 ── */
+  function setupScrollTop() {
+    if (document.querySelector('button.t2c-scroll-top')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 't2c-scroll-top';
+    btn.setAttribute('aria-label', '맨 위로 이동');
+    btn.title = '맨 위로';
+    btn.innerHTML = '<svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M10 15.25V4.75M4.75 10L10 4.75L15.25 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    document.body.appendChild(btn);
+
+    let ticking = false;
+    function sync() {
+      ticking = false;
+      const y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+      btn.classList.toggle('is-visible', y > 400);
+    }
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(sync);
+      else setTimeout(sync, 16);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    btn.addEventListener('click', (e) => {
+      const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      try { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }
+      catch (err) { window.scrollTo(0, 0); }
+      if (e.detail > 0) btn.blur();
+    });
+    sync();
+  }
+  if (document.body) setupScrollTop();
+  else document.addEventListener('DOMContentLoaded', setupScrollTop);
 
   let allItems = [];
   let currentFloor = 'ALL';
