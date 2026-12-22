@@ -6,33 +6,35 @@
 
   const STYLE_ID = 't2c-gift-dept-style';
   const CAPACITY = 100;
-  const RUNNER_SUB_HTML = '백선 백화점은 지금 건네기 좋은 선물 <strong>100</strong>가지를 제안합니다.';
+  const RUNNER_SUB_HTML = '백선 백화점은 지금 건네기 좋은 선물 <strong>100가지</strong>를 제안합니다.';
   const FOOTER_ABOUT = '백선 백화점은 선물로서의 매력과 시장 반응을 합한 백선 지수로 상위 100가지 선물만 보여주는 온라인 선물 목록입니다. 검색량, 제품 후기, 만족도, 쇼핑 등의 데이터를 기반으로 실시간 반영됩니다. 일부 링크를 통해 구매하면 수수료를 받습니다.';
-  /* 푸터 '안내' 4개 + 클릭 모달 (Gemini Pro v6 상담 확정 문구) */
+  /* 백선 지수 정의 — 툴팁과 '백선 지수 안내' 모달이 공유 */
+  const INDEX_TOOLTIP_TEXT = '백선 지수는 선물로서의 매력과 시장 반응을 합한 수치입니다. 검색량, 제품 후기, 만족도, 쇼핑 등의 데이터를 기반으로 실시간 반영됩니다.';
+  /* 푸터 '안내' 4개 + 클릭 모달 (v6.1 문구 고도화) */
   const FOOTER_INFO = {
     about: {
       title: '백선 백화점 소개',
-      body: '백선 백화점은 선물로서의 매력과 시장 반응을 합한 백선 지수로 상위 100가지만 보여주는 온라인 선물 목록입니다. 100석은 실시간으로 다시 매겨지고, 카드 뒷면에는 그 선물을 고른 시선을 한 줄로 남깁니다.',
+      body: '백선 백화점은 선택지가 넘치는 시장에서 지금 건네기 좋은 선물 100가지만 남긴 목록입니다. 모든 선물은 성격에 따라 1F Daily(일상), 2F Story(브랜드와 배경), 3F Moment(기념일과 특별한 날) 세 층으로 나뉩니다.',
       note: 'GIFT DEPT. 100 · 실시간 반영',
     },
     criteria: {
-      title: '선물 고르는 기준',
+      title: '큐레이팅 기준',
       list: [
-        ['취향', '받는 사람이 좋아하면서도 새로운 취향을 경험할 수 있는 선물'],
-        ['실용', '서랍에 묵히지 않고 매일 오래 쓰는 선물'],
-        ['이야기', '브랜드의 태도와 만든 배경이 뚜렷한 선물'],
-        ['건네는 순간', '포장과 가격대가 주는 사람의 마음에 부담을 덜어 주는 선물'],
+        ['새로운 취향', '익숙한 취향 안에서 한 번 더 궁금해지는 선택'],
+        ['실사용', '받은 뒤 서랍에 두지 않고 자주 손이 가는 물건'],
+        ['브랜드의 맥락', '누가 왜 만들었는지 배경이 분명한 제품'],
+        ['포장과 가격대', '건네기 좋은 구성과 부담 없는 가격 균형'],
       ],
-      note: '100 SEATS · 4 CRITERIA',
+      note: '100 GIFTS · 4 CRITERIA',
     },
     index: {
       title: '백선 지수 안내',
-      body: '백선 지수는 선물로서의 매력과 시장 반응을 합한 수치입니다. 검색량, 제품 후기, 만족도, 쇼핑 등의 데이터를 기반으로 실시간 반영됩니다. 이 지수를 기준으로 상위 100석만 목록에 오르며, 카드 뒷면에는 선물이 어울리는 장면을 한 줄 시선으로 함께 적었습니다.',
+      body: INDEX_TOOLTIP_TEXT + ' 이 지수를 기준으로 상위 100가지 선물만 목록에 오르며, 카드 뒷면에서 각 선물의 설명과 팁을 확인할 수 있습니다.',
       note: 'BAEKSEON INDEX · 실시간 반영',
     },
     affiliate: {
-      title: '제휴·운영 안내',
-      body: '백선 백화점의 선물 카드는 오늘의집, 29CM 등 외부 판매처의 제휴 링크로 연결됩니다. 상품의 가격과 재고, 판매 상태는 각 판매처 사정에 따라 달라질 수 있으며, 목록과 백선 지수는 실시간 반영됩니다.',
+      title: '운영 안내',
+      body: '백선 백화점의 선물 카드는 오늘의집, 29CM 등 외부 판매처로 연결됩니다. 가격·재고·판매 상태는 각 판매처 사정에 따라 달라질 수 있으며, 목록과 백선 지수는 실시간으로 반영됩니다.',
       note: 'OHOUSE · 29CM · 실시간 반영',
     },
   };
@@ -43,7 +45,6 @@
   const PACKHEAD_TAG_SVG = '<svg class="t2c-packhead-tag" viewBox="0 0 7746.0 783.0" preserveAspectRatio="xMidYMid meet" role="img" aria-label="GIFT DEPT. 100" focusable="false"><path fill="currentColor" d="M344 780Q269 780 206.5 749.5Q144 719 98.5 665.5Q53 612 28 543.5Q3 475 3 399Q3 319 30.5 247Q58 175 107 120.5Q156 66 222.5 34.5Q289 3 366 3Q414 3 452.5 17.5Q491 32 531 64L572 14H600V245H572Q563 191 539 143Q515 95 472.5 65.5Q430 36 362 36Q322 36 288.5 51Q255 66 230 105.5Q205 145 191.5 218Q178 291 178 406Q178 508 189 574.5Q200 641 221 678.5Q242 716 272.5 731Q303 746 342 746Q405 746 439 714Q473 682 473 625V485H638V553Q630 621 587 672Q544 723 480 751.5Q416 780 344 780ZM363 499V471H706V499ZM838 753V14H984V753ZM736 768V740H1088V768ZM736 41V14H1088V41ZM1699 244Q1698 189 1678.5 143.5Q1659 98 1624 69.5Q1589 41 1538 41H1118V14H1736V244ZM1118 768V740H1489V768ZM1224 753V14H1370V753ZM1537 552Q1536 500 1520 468.5Q1504 437 1467.5 423Q1431 409 1367 409V381Q1431 381 1468 368Q1505 355 1521 325.5Q1537 296 1537 247H1575V552ZM1949 768V740H2077V41H2014Q1963 42 1926.5 73Q1890 104 1870.5 153Q1851 202 1850 259H1812V14H2483V259H2446Q2445 201 2424.5 151.5Q2404 102 2367.5 71.5Q2331 41 2278 41H2223V740H2347V768ZM2704 768V740H3052Q3110 740 3150 725.5Q3190 711 3215.5 672.5Q3241 634 3252.5 565.5Q3264 497 3264 390Q3264 284 3252.5 216Q3241 148 3216 109.5Q3191 71 3151.5 56Q3112 41 3056 41H2704V14H3087Q3161 14 3224.5 44.5Q3288 75 3336.5 127.5Q3385 180 3412 248Q3439 316 3439 389Q3439 464 3411.5 532Q3384 600 3335.5 653Q3287 706 3222 737Q3157 768 3082 768ZM2806 753V14H2952V753ZM3490 768V740H3921Q3974 740 4010.5 710.5Q4047 681 4067.5 633Q4088 585 4089 528H4126V768ZM3597 753V19H3743V753ZM3910 552Q3909 500 3893 468.5Q3877 437 3840 422.5Q3803 408 3739 408V381Q3803 381 3840.5 368Q3878 355 3893.5 325.5Q3909 296 3910 247H3947V552ZM4066 216Q4065 169 4045.5 129.5Q4026 90 3991 65.5Q3956 41 3906 41H3490V14H4104V216ZM4416 426V396H4499Q4560 396 4598 381.5Q4636 367 4653.5 327Q4671 287 4671 211Q4671 140 4657 103.5Q4643 67 4614.5 54Q4586 41 4544 41H4186V14H4589Q4661 14 4718.5 40Q4776 66 4810 111.5Q4844 157 4844 216Q4844 278 4802.5 325.5Q4761 373 4684 399.5Q4607 426 4499 426ZM4186 768V740H4558V768ZM4288 753V14H4434V753ZM5045 768V740H5173V41H5110Q5059 42 5022.5 73Q4986 104 4966.5 153Q4947 202 4946 259H4908V14H5579V259H5542Q5541 201 5520.5 151.5Q5500 102 5463.5 71.5Q5427 41 5374 41H5319V740H5443V768ZM5666 780Q5633 780 5609.5 756.5Q5586 733 5586 700Q5586 667 5609.5 643.5Q5633 620 5666 620Q5699 620 5722.5 644Q5746 668 5746 701Q5746 733 5722.5 756.5Q5699 780 5666 780ZM5984 768V740H6138V79H5984V52H6276V740H6420V768ZM6745 780Q6681 780 6626 752Q6571 724 6530 673.5Q6489 623 6466.5 555.5Q6444 488 6444 408Q6444 328 6466.5 260Q6489 192 6530 141.5Q6571 91 6626 63Q6681 35 6745 35Q6810 35 6865 63Q6920 91 6961 141.5Q7002 192 7025 260Q7048 328 7048 408Q7048 488 7025 555.5Q7002 623 6961 673.5Q6920 724 6865 752Q6810 780 6745 780ZM6745 747Q6783 747 6809.5 732.5Q6836 718 6852 681Q6868 644 6875.5 578Q6883 512 6883 408Q6883 304 6875.5 237.5Q6868 171 6852 134Q6836 97 6809.5 82.5Q6783 68 6745 68Q6706 68 6679.5 82.5Q6653 97 6637.5 134Q6622 171 6615.5 237.5Q6609 304 6609 408Q6609 512 6615.5 578Q6622 644 6637.5 681Q6653 718 6679.5 732.5Q6706 747 6745 747ZM7440 780Q7376 780 7321 752Q7266 724 7225 673.5Q7184 623 7161.5 555.5Q7139 488 7139 408Q7139 328 7161.5 260Q7184 192 7225 141.5Q7266 91 7321 63Q7376 35 7440 35Q7505 35 7560 63Q7615 91 7656 141.5Q7697 192 7720 260Q7743 328 7743 408Q7743 488 7720 555.5Q7697 623 7656 673.5Q7615 724 7560 752Q7505 780 7440 780ZM7440 747Q7478 747 7504.5 732.5Q7531 718 7547 681Q7563 644 7570.5 578Q7578 512 7578 408Q7578 304 7570.5 237.5Q7563 171 7547 134Q7531 97 7504.5 82.5Q7478 68 7440 68Q7401 68 7374.5 82.5Q7348 97 7332.5 134Q7317 171 7310.5 237.5Q7304 304 7304 408Q7304 512 7310.5 578Q7317 644 7332.5 681Q7348 718 7374.5 732.5Q7401 747 7440 747Z"/></svg>';
   const EUROSLOT_SVG = '<svg class="t2c-euroslot" viewBox="0 0 72 24" aria-hidden="true" focusable="false"><g fill="var(--t2c-paper)"><rect x="13" y="2" width="46" height="13" rx="6.5"/><circle cx="36" cy="13.5" r="8.5"/></g></svg>';
   const BARCODE_SVG = '<svg class="t2c-barcode" viewBox="0 0 132 24" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="currentColor"><rect x="1" y="0" width="1" height="24"/><rect x="3" y="0" width="2" height="24"/><rect x="6" y="0" width="2" height="24"/><rect x="10" y="0" width="2" height="24"/><rect x="13" y="0" width="3" height="24"/><rect x="17" y="0" width="3" height="24"/><rect x="21" y="0" width="1" height="24"/><rect x="24" y="0" width="2" height="24"/><rect x="27" y="0" width="1" height="24"/><rect x="30" y="0" width="1" height="24"/><rect x="32" y="0" width="1" height="24"/><rect x="34" y="0" width="1" height="24"/><rect x="36" y="0" width="1" height="24"/><rect x="38" y="0" width="2" height="24"/><rect x="41" y="0" width="2" height="24"/><rect x="44" y="0" width="2" height="24"/><rect x="47" y="0" width="3" height="24"/><rect x="51" y="0" width="2" height="24"/><rect x="54" y="0" width="1" height="24"/><rect x="56" y="0" width="1" height="24"/><rect x="59" y="0" width="2" height="24"/><rect x="62" y="0" width="3" height="24"/><rect x="66" y="0" width="1" height="24"/><rect x="68" y="0" width="1" height="24"/><rect x="71" y="0" width="1" height="24"/><rect x="73" y="0" width="2" height="24"/><rect x="76" y="0" width="3" height="24"/><rect x="81" y="0" width="1" height="24"/><rect x="84" y="0" width="1" height="24"/><rect x="87" y="0" width="3" height="24"/><rect x="92" y="0" width="2" height="24"/><rect x="96" y="0" width="3" height="24"/><rect x="100" y="0" width="3" height="24"/><rect x="105" y="0" width="2" height="24"/><rect x="109" y="0" width="2" height="24"/><rect x="112" y="0" width="2" height="24"/><rect x="115" y="0" width="1" height="24"/><rect x="117" y="0" width="2" height="24"/><rect x="120" y="0" width="1" height="24"/><rect x="123" y="0" width="2" height="24"/><rect x="127" y="0" width="2" height="24"/></svg>';
-  const INDEX_TOOLTIP_TEXT = '백선 지수는 선물로서의 매력과 시장 반응을 합한 수치입니다. 검색량, 제품 후기, 만족도, 쇼핑 등의 데이터를 기반으로 실시간 반영됩니다.';
 
   /* GIFT DEPT. 100 러너 키트 SVG — 프레임·파츠 potrace 벡터 + GIFT / DEPT. / 100 Libre Bodoni Medium 세리프(정밀 SVG 합성) · 파츠 14개 고정 */
   const RUNNER_SVG = `<svg class="t2c-runner-svg t2c-runner-kit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1493 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="백선 백화점 — GIFT DEPT. 100 프라모델 러너 키트 일러스트">
@@ -113,12 +114,19 @@
     document.head.appendChild(fl);
   }
 
-  /* 카테고리 탭 전용 에디토리얼 세리프 — Libre Bodoni + 한글 '전체'용 Noto Serif KR 서브셋 */
+  /* 에디토리얼 세리프 — Libre Bodoni(탭 영문·숫자 + 카드 뒷면 브랜드명, 전체 문자) + Noto Serif KR 서브셋(탭 '전체' + 상단 콘셉트 문장) */
+  if (!document.getElementById('t2c-gift-font-libre')) {
+    const fb = document.createElement('link');
+    fb.id = 't2c-gift-font-libre';
+    fb.rel = 'stylesheet';
+    fb.href = 'https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500&display=swap';
+    document.head.appendChild(fb);
+  }
   if (!document.getElementById('t2c-gift-font-serif-tabs')) {
     const ft = document.createElement('link');
     ft.id = 't2c-gift-font-serif-tabs';
     ft.rel = 'stylesheet';
-    ft.href = 'https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500&family=Noto+Serif+KR:wght@500&text=%EC%A0%84%EC%B2%B4123FDSDailyStoryMoment&display=swap';
+    ft.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&text=%EC%A0%84%EC%B2%B41230FDSailytorMmen%EB%B0%B1%EC%84%A0%ED%99%94%EC%A0%90%EC%9D%80%EC%A7%80%EA%B8%88%EA%B1%B4%EB%84%A4%EA%B8%B0%EC%A2%8B%EB%AC%BC%EA%B0%80%EC%9D%84%EC%A0%9C%EC%95%88%ED%95%A9%EB%8B%88%EB%8B%A4.&display=swap';
     document.head.appendChild(ft);
   }
 
@@ -514,16 +522,17 @@
         100% { transform: translateX(125%); opacity: 1; }
       }
 
-      /* 러너 아래 메타·부제 라인 */
+      /* 러너 아래 메타·부제 라인 — 상단 콘셉트 문장 B안(에디토리얼 세리프 · 확대) */
       .t2c-runner-meta {
-        padding: 17px 12px 0;
+        padding: 0 12px;
         text-align: center;
       }
       .t2c-runner-sub {
-        margin: 10px 0 0;
-        font-size: 15px;
-        font-weight: 400;
-        letter-spacing: -0.01em;
+        margin: 34px 0 32px;
+        font-family: "Noto Serif KR", Georgia, "AppleMyungjo", serif !important;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: -0.015em;
         line-height: 1.5;
         color: var(--t2c-ink-soft);
         word-break: keep-all;
@@ -531,7 +540,7 @@
       }
       .t2c-runner-sub strong {
         color: var(--t2c-ink);
-        font-weight: 800;
+        font-weight: 700;
       }
 
       /* 건물 몸체: 섹션 상단 1px 잉크 수평선만 (좌우·하단 박스 테두리 제거) */
@@ -1109,12 +1118,13 @@
         min-width: 0;
       }
       .t2c-brand {
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.07em;
+        font-family: "Libre Bodoni", Georgia, "AppleMyungjo", serif !important;
+        font-size: 12.5px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
         line-height: 1.2;
-        color: var(--t2c-back-muted);
+        color: var(--t2c-ink-soft);
         margin: 0 0 3px;
         overflow-wrap: anywhere;
       }
@@ -1724,8 +1734,8 @@
         .t2c-packhead-code { font-size: 8px; letter-spacing: 0.01em; opacity: 0.78; }
         .t2c-tear { padding: 9px 4px 8px; gap: 8px; }
         .t2c-tear-label { font-size: 8px; letter-spacing: 0.12em; }
-        .t2c-runner-meta { padding: 13px 8px 0; }
-        .t2c-runner-sub { font-size: 12.5px; margin-top: 8px; }
+        .t2c-runner-meta { padding: 0 8px; }
+        .t2c-runner-sub { font-size: 15.5px; line-height: 1.55; margin: 24px 0 22px; }
         .t2c-building { margin-top: 22px; }
         .t2c-header { flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px 18px; }
         .t2c-tabs { justify-content: center; gap: 16px; }
@@ -1744,7 +1754,7 @@
         /* 카드 뒷면 B안 모바일 */
         .t2c-face--back { padding: 10px 12px 10px; }
         .t2c-back-body { margin-top: 8px; }
-        .t2c-brand { font-size: 9.5px; letter-spacing: 0.06em; margin-bottom: 2px; }
+        .t2c-brand { font-size: 10.5px; letter-spacing: 0.05em; margin-bottom: 2px; }
         .t2c-name { font-size: 12px; line-height: 1.25; margin-bottom: 3px; }
         .t2c-price { font-size: 10.5px; margin-bottom: 6px; }
         .t2c-price .t2c-price-label { font-size: 10px; }
@@ -1901,7 +1911,7 @@
             <p class="t2c-foot-line">${esc(FOOTER_ABOUT)}</p>
           </div>
           <div class="t2c-site-foot-col t2c-site-foot-col--floors">
-            <p class="t2c-foot-label">층별 안내</p>
+            <p class="t2c-foot-label">플로어 가이드</p>
             <ul class="t2c-foot-list">
               ${floorBtn('ALL', '전체', '')}
               ${FLOOR_KEYS.map(f => floorBtn(f, floorLabel(f), FLOOR_DESC[f])).join('')}
@@ -2454,7 +2464,7 @@
       </div>
       <div class="t2c-building">
         <div class="t2c-header">
-          <div class="t2c-tabs" role="group" aria-label="층별 안내">
+          <div class="t2c-tabs" role="group" aria-label="플로어 가이드">
             <button type="button" aria-pressed="${currentFloor === 'ALL'}" class="t2c-tab ${currentFloor === 'ALL' ? 'active' : ''}" data-floor="ALL">전체</button>
             <button type="button" aria-pressed="${currentFloor === '1F'}" class="t2c-tab ${currentFloor === '1F' ? 'active' : ''}" data-floor="1F">1F Daily</button>
             <button type="button" aria-pressed="${currentFloor === '2F'}" class="t2c-tab ${currentFloor === '2F' ? 'active' : ''}" data-floor="2F">2F Story</button>
