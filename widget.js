@@ -166,6 +166,15 @@
     document.head.appendChild(ft);
   }
 
+  /* Pretendard Variable Dynamic Subset — 카드·모달·푸터 본문 (직접 로드) */
+  if (!document.getElementById('t2c-gift-font-pretendard')) {
+    const fp = document.createElement('link');
+    fp.id = 't2c-gift-font-pretendard';
+    fp.rel = 'stylesheet';
+    fp.href = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
+    document.head.appendChild(fp);
+  }
+
   const esc = (s) => String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -245,7 +254,7 @@
         --t2c-info-num: #a3a39e;
         --t2c-info-row: #e5e5e1;
 
-        font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+        font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
         color: var(--t2c-text);
         background: var(--t2c-bg);
         max-width: 1160px;
@@ -514,7 +523,7 @@
         height: 21px;
       }
       .t2c-packhead-code {
-        font-family: "Space Grotesk", "Gothic A1", sans-serif;
+        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif;
         font-size: 10px;
         font-weight: 500;
         letter-spacing: 0.06em;
@@ -542,7 +551,7 @@
       }
       .t2c-tear-label {
         flex: 0 0 auto;
-        font-family: "Space Grotesk", "Gothic A1", sans-serif;
+        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif;
         font-size: 9.5px;
         font-weight: 600;
         letter-spacing: 0.18em;
@@ -1012,7 +1021,9 @@
         top: 12px;
         left: 12px;
         display: inline-flex;
-        align-items: center;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
         z-index: 2;
       }
       .t2c-rank {
@@ -1037,7 +1048,7 @@
         border-radius: 2px;
         background: var(--t2c-delta-new-bg);
         color: var(--t2c-delta-new-fg);
-        font-family: "Space Grotesk", "Gothic A1", sans-serif;
+        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif;
         font-size: 9px;
         letter-spacing: 0.06em;
       }
@@ -1176,6 +1187,18 @@
         align-items: flex-end;
         gap: 3px;
         white-space: nowrap;
+      }
+      .t2c-back-rankcol {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+      }
+      .t2c-modal-rankcol {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
       }
       .t2c-back-floor {
         font-size: 11px;
@@ -1605,7 +1628,7 @@
         line-height: 1;
       }
       .t2c-modal-score .t2c-ov-label { font-size: 12px; font-weight: 500; color: var(--t2c-back-muted); letter-spacing: 0.02em; }
-      .t2c-modal-score .t2c-ov-num { font-family: "Space Grotesk", "Gothic A1", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--t2c-back-strong); letter-spacing: -0.02em; }
+      .t2c-modal-score .t2c-ov-num { font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--t2c-back-strong); letter-spacing: -0.02em; }
       .t2c-modal-comment {
         margin-top: 12px;
         padding-top: 12px;
@@ -1686,13 +1709,13 @@
         color: var(--t2c-ink);
       }
       .t2c-foot-brandname {
-        font-family: "Noto Sans KR", "Gothic A1", "Apple SD Gothic Neo", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: "Pretendard Variable", "Pretendard", sans-serif;
         font-size: 13px;
         font-weight: 800;
         letter-spacing: -0.01em;
       }
       .t2c-foot-label {
-        font-family: "Space Grotesk", "Gothic A1", sans-serif;
+        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif;
         font-size: 10.5px;
         font-weight: 600;
         letter-spacing: 0.08em;
@@ -1758,9 +1781,10 @@
         outline-offset: 3px;
         box-shadow: none;
       }
+      /* 푸터 플로어 가이드 4줄은 현재 층과 무관하게 완전히 균일한 굵기·색 (볼드 강조 없음) */
       .t2c-foot-floor[aria-pressed="true"] {
-        color: var(--t2c-ink);
-        font-weight: 700;
+        color: var(--t2c-mut);
+        font-weight: 500;
       }
       .t2c-foot-floor-name { display: block; }
       .t2c-foot-floor-desc {
@@ -1798,7 +1822,7 @@
       }
       .t2c-site-foot-copy {
         margin: 0;
-        font-family: "Space Grotesk", "Gothic A1", sans-serif;
+        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif;
         font-size: 11px;
         font-weight: 500;
         letter-spacing: 0.02em;
@@ -1807,7 +1831,7 @@
       }
       .t2c-site-foot-fee {
         margin: 0 0 0 auto;
-        font-family: "Space Grotesk", "Gothic A1", sans-serif;
+        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif;
         font-size: 11px;
         font-weight: 500;
         letter-spacing: 0.02em;
@@ -1964,7 +1988,7 @@
         min-width: 0;
       }
       #t2c-gift-dept .t2c-info-num {
-        font-family: "Space Grotesk", "Gothic A1", sans-serif !important;
+        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif !important;
         font-size: 11px;
         font-weight: 500;
         letter-spacing: 0.07em;
@@ -1998,7 +2022,7 @@
         margin: 12px 0 0;
         padding-top: 10px;
         border-top: 1px solid var(--t2c-info-row);
-        font-family: "Space Grotesk", "Gothic A1", sans-serif !important;
+        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif !important;
         font-size: 10px;
         letter-spacing: 0.04em;
         color: var(--t2c-meta);
@@ -2485,10 +2509,10 @@
         <div class="t2c-face t2c-face--front">
           <div class="t2c-rank-wrap">
             <span class="t2c-rank">${rank}</span>
+            ${delta}
           </div>
           <div class="t2c-top-right">
             <span class="t2c-floor-badge">${esc(floorLabel(item.floor))}</span>
-            ${delta}
           </div>
           <div class="t2c-img-wrap">${media}</div>
           <div class="t2c-front-info">
@@ -2498,10 +2522,12 @@
         </div>
         <div class="t2c-face t2c-face--back">
           <div class="t2c-back-top">
-            <span class="t2c-rank">${rank}</span>
+            <span class="t2c-back-rankcol">
+              <span class="t2c-rank">${rank}</span>
+              ${delta}
+            </span>
             <span class="t2c-back-side">
               <span class="t2c-back-floor">${esc(floorLabel(item.floor))}</span>
-              ${delta}
             </span>
           </div>
           <div class="t2c-back-body">
@@ -2626,10 +2652,12 @@
         <button class="t2c-modal-close" type="button" aria-label="닫기">×</button>
       </div>
       <div class="t2c-modal-idx">
-        <span class="t2c-rank">${rank}</span>
+        <span class="t2c-modal-rankcol">
+          <span class="t2c-rank">${rank}</span>
+          ${delta}
+        </span>
         <span class="t2c-modal-side">
           <span class="t2c-floor-badge">${esc(floorLabel(item.floor))}</span>
-          ${delta}
         </span>
       </div>
       <div class="t2c-modal-brand">${esc(item.brand)}</div>
