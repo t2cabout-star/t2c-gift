@@ -9,7 +9,7 @@
   const RUNNER_SUB_HTML = '백선 백화점은 지금 건네기 좋은 선물 <strong>100</strong>가지를 제안합니다.';
   const FOOTER_ABOUT = '백선 백화점은 선물로서의 매력과 시장 반응을 합한 백선 지수로 상위 100가지 선물만 보여주는 온라인 선물 목록입니다. 검색량, 제품 후기, 만족도, 쇼핑 등의 데이터를 기반으로 실시간 반영됩니다. 일부 링크를 통해 구매하면 수수료를 받습니다.';
   /* GIFT DEPT. 100 풀폭 푸터 워드마크 — Space Grotesk Bold 아웃라인(path) */
-  const WORDMARK_SVG = '<svg class="t2c-foot-wordmark-svg" viewBox="0 0 6730.0 732.0" preserveAspectRatio="xMidYMid meet" role="img" aria-label="GIFT DEPT. 100" focusable="false"><path fill="currentColor" d="M260 730Q188 730 129.5 697.5Q71 665 36.5 602.5Q2 540 2 450V282Q2 147 78 74.5Q154 2 284 2Q413 2 483.5 70.5Q554 139 554 256V260H424V252Q424 215 408.5 185Q393 155 362 137.5Q331 120 284 120Q214 120 174 163Q134 206 134 280V452Q134 525 174 569.5Q214 614 286 614Q358 614 391 576Q424 538 424 480V470H258V358H554V716H432V649H414Q407 666 391.5 685Q376 704 345 717Q314 730 260 730ZM660 716V16H792V716ZM904 716V16H1344V136H1036V305H1320V425H1036V716ZM1580 716V136H1376V16H1916V136H1712V716ZM2236 716V600H2328V132H2236V16H2524Q2665 16 2738.5 87.5Q2812 159 2812 300V432Q2812 573 2738.5 644.5Q2665 716 2524 716ZM2460 596H2526Q2606 596 2643 554Q2680 512 2680 436V296Q2680 219 2643 177.5Q2606 136 2526 136H2460ZM2902 716V16H3352V136H3034V303H3324V423H3034V596H3358V716ZM3436 716V16H3724Q3790 16 3840.5 42.5Q3891 69 3919.5 117Q3948 165 3948 231V245Q3948 310 3918.5 358.5Q3889 407 3838.5 433.5Q3788 460 3724 460H3568V716ZM3568 340H3711Q3758 340 3787 314Q3816 288 3816 243V233Q3816 188 3787 162Q3758 136 3711 136H3568ZM4182 716V136H3978V16H4518V136H4314V716ZM4672 730Q4631 730 4603.5 703.5Q4576 677 4576 635Q4576 593 4603.5 566.5Q4631 540 4672 540Q4712 540 4739 566.5Q4766 593 4766 635Q4766 677 4739 703.5Q4712 730 4672 730ZM5328 716V110H5310L5216 332H5082L5225 16H5456V716ZM5826 730Q5702 730 5627 661.5Q5552 593 5552 454V278Q5552 143 5627 72.5Q5702 2 5826 2Q5951 2 6025.5 72.5Q6100 143 6100 278V454Q6100 593 6025.5 661.5Q5951 730 5826 730ZM5826 616Q5901 616 5936.5 575Q5972 534 5972 458V272Q5972 195 5932.5 155.5Q5893 116 5826 116Q5757 116 5718.5 157Q5680 198 5680 272V458Q5680 537 5716.5 576.5Q5753 616 5826 616ZM6454 730Q6330 730 6255 661.5Q6180 593 6180 454V278Q6180 143 6255 72.5Q6330 2 6454 2Q6579 2 6653.5 72.5Q6728 143 6728 278V454Q6728 593 6653.5 661.5Q6579 730 6454 730ZM6454 616Q6529 616 6564.5 575Q6600 534 6600 458V272Q6600 195 6560.5 155.5Q6521 116 6454 116Q6385 116 6346.5 157Q6308 198 6308 272V458Q6308 537 6344.5 576.5Q6381 616 6454 616Z"/></svg>';
+  const WORDMARK_SVG = '<svg class="t2c-foot-wordmark-svg" viewBox="0 0 7746.0 783.0" preserveAspectRatio="xMidYMid meet" role="img" aria-label="GIFT DEPT. 100" focusable="false"><path fill="currentColor" d="M344 780Q269 780 206.5 749.5Q144 719 98.5 665.5Q53 612 28 543.5Q3 475 3 399Q3 319 30.5 247Q58 175 107 120.5Q156 66 222.5 34.5Q289 3 366 3Q414 3 452.5 17.5Q491 32 531 64L572 14H600V245H572Q563 191 539 143Q515 95 472.5 65.5Q430 36 362 36Q322 36 288.5 51Q255 66 230 105.5Q205 145 191.5 218Q178 291 178 406Q178 508 189 574.5Q200 641 221 678.5Q242 716 272.5 731Q303 746 342 746Q405 746 439 714Q473 682 473 625V485H638V553Q630 621 587 672Q544 723 480 751.5Q416 780 344 780ZM363 499V471H706V499ZM838 753V14H984V753ZM736 768V740H1088V768ZM736 41V14H1088V41ZM1699 244Q1698 189 1678.5 143.5Q1659 98 1624 69.5Q1589 41 1538 41H1118V14H1736V244ZM1118 768V740H1489V768ZM1224 753V14H1370V753ZM1537 552Q1536 500 1520 468.5Q1504 437 1467.5 423Q1431 409 1367 409V381Q1431 381 1468 368Q1505 355 1521 325.5Q1537 296 1537 247H1575V552ZM1949 768V740H2077V41H2014Q1963 42 1926.5 73Q1890 104 1870.5 153Q1851 202 1850 259H1812V14H2483V259H2446Q2445 201 2424.5 151.5Q2404 102 2367.5 71.5Q2331 41 2278 41H2223V740H2347V768ZM2704 768V740H3052Q3110 740 3150 725.5Q3190 711 3215.5 672.5Q3241 634 3252.5 565.5Q3264 497 3264 390Q3264 284 3252.5 216Q3241 148 3216 109.5Q3191 71 3151.5 56Q3112 41 3056 41H2704V14H3087Q3161 14 3224.5 44.5Q3288 75 3336.5 127.5Q3385 180 3412 248Q3439 316 3439 389Q3439 464 3411.5 532Q3384 600 3335.5 653Q3287 706 3222 737Q3157 768 3082 768ZM2806 753V14H2952V753ZM3490 768V740H3921Q3974 740 4010.5 710.5Q4047 681 4067.5 633Q4088 585 4089 528H4126V768ZM3597 753V19H3743V753ZM3910 552Q3909 500 3893 468.5Q3877 437 3840 422.5Q3803 408 3739 408V381Q3803 381 3840.5 368Q3878 355 3893.5 325.5Q3909 296 3910 247H3947V552ZM4066 216Q4065 169 4045.5 129.5Q4026 90 3991 65.5Q3956 41 3906 41H3490V14H4104V216ZM4416 426V396H4499Q4560 396 4598 381.5Q4636 367 4653.5 327Q4671 287 4671 211Q4671 140 4657 103.5Q4643 67 4614.5 54Q4586 41 4544 41H4186V14H4589Q4661 14 4718.5 40Q4776 66 4810 111.5Q4844 157 4844 216Q4844 278 4802.5 325.5Q4761 373 4684 399.5Q4607 426 4499 426ZM4186 768V740H4558V768ZM4288 753V14H4434V753ZM5045 768V740H5173V41H5110Q5059 42 5022.5 73Q4986 104 4966.5 153Q4947 202 4946 259H4908V14H5579V259H5542Q5541 201 5520.5 151.5Q5500 102 5463.5 71.5Q5427 41 5374 41H5319V740H5443V768ZM5666 780Q5633 780 5609.5 756.5Q5586 733 5586 700Q5586 667 5609.5 643.5Q5633 620 5666 620Q5699 620 5722.5 644Q5746 668 5746 701Q5746 733 5722.5 756.5Q5699 780 5666 780ZM5984 768V740H6138V79H5984V52H6276V740H6420V768ZM6745 780Q6681 780 6626 752Q6571 724 6530 673.5Q6489 623 6466.5 555.5Q6444 488 6444 408Q6444 328 6466.5 260Q6489 192 6530 141.5Q6571 91 6626 63Q6681 35 6745 35Q6810 35 6865 63Q6920 91 6961 141.5Q7002 192 7025 260Q7048 328 7048 408Q7048 488 7025 555.5Q7002 623 6961 673.5Q6920 724 6865 752Q6810 780 6745 780ZM6745 747Q6783 747 6809.5 732.5Q6836 718 6852 681Q6868 644 6875.5 578Q6883 512 6883 408Q6883 304 6875.5 237.5Q6868 171 6852 134Q6836 97 6809.5 82.5Q6783 68 6745 68Q6706 68 6679.5 82.5Q6653 97 6637.5 134Q6622 171 6615.5 237.5Q6609 304 6609 408Q6609 512 6615.5 578Q6622 644 6637.5 681Q6653 718 6679.5 732.5Q6706 747 6745 747ZM7440 780Q7376 780 7321 752Q7266 724 7225 673.5Q7184 623 7161.5 555.5Q7139 488 7139 408Q7139 328 7161.5 260Q7184 192 7225 141.5Q7266 91 7321 63Q7376 35 7440 35Q7505 35 7560 63Q7615 91 7656 141.5Q7697 192 7720 260Q7743 328 7743 408Q7743 488 7720 555.5Q7697 623 7656 673.5Q7615 724 7560 752Q7505 780 7440 780ZM7440 747Q7478 747 7504.5 732.5Q7531 718 7547 681Q7563 644 7570.5 578Q7578 512 7578 408Q7578 304 7570.5 237.5Q7563 171 7547 134Q7531 97 7504.5 82.5Q7478 68 7440 68Q7401 68 7374.5 82.5Q7348 97 7332.5 134Q7317 171 7310.5 237.5Q7304 304 7304 408Q7304 512 7310.5 578Q7317 644 7332.5 681Q7348 718 7374.5 732.5Q7401 747 7440 747Z"/></svg>';
   const EUROSLOT_SVG = '<svg class="t2c-euroslot" viewBox="0 0 72 24" aria-hidden="true" focusable="false"><g fill="var(--t2c-paper)"><rect x="13" y="2" width="46" height="13" rx="6.5"/><circle cx="36" cy="13.5" r="8.5"/></g></svg>';
   const BARCODE_SVG = '<svg class="t2c-barcode" viewBox="0 0 132 24" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="currentColor"><rect x="1" y="0" width="1" height="24"/><rect x="3" y="0" width="2" height="24"/><rect x="6" y="0" width="2" height="24"/><rect x="10" y="0" width="2" height="24"/><rect x="13" y="0" width="3" height="24"/><rect x="17" y="0" width="3" height="24"/><rect x="21" y="0" width="1" height="24"/><rect x="24" y="0" width="2" height="24"/><rect x="27" y="0" width="1" height="24"/><rect x="30" y="0" width="1" height="24"/><rect x="32" y="0" width="1" height="24"/><rect x="34" y="0" width="1" height="24"/><rect x="36" y="0" width="1" height="24"/><rect x="38" y="0" width="2" height="24"/><rect x="41" y="0" width="2" height="24"/><rect x="44" y="0" width="2" height="24"/><rect x="47" y="0" width="3" height="24"/><rect x="51" y="0" width="2" height="24"/><rect x="54" y="0" width="1" height="24"/><rect x="56" y="0" width="1" height="24"/><rect x="59" y="0" width="2" height="24"/><rect x="62" y="0" width="3" height="24"/><rect x="66" y="0" width="1" height="24"/><rect x="68" y="0" width="1" height="24"/><rect x="71" y="0" width="1" height="24"/><rect x="73" y="0" width="2" height="24"/><rect x="76" y="0" width="3" height="24"/><rect x="81" y="0" width="1" height="24"/><rect x="84" y="0" width="1" height="24"/><rect x="87" y="0" width="3" height="24"/><rect x="92" y="0" width="2" height="24"/><rect x="96" y="0" width="3" height="24"/><rect x="100" y="0" width="3" height="24"/><rect x="105" y="0" width="2" height="24"/><rect x="109" y="0" width="2" height="24"/><rect x="112" y="0" width="2" height="24"/><rect x="115" y="0" width="1" height="24"/><rect x="117" y="0" width="2" height="24"/><rect x="120" y="0" width="1" height="24"/><rect x="123" y="0" width="2" height="24"/><rect x="127" y="0" width="2" height="24"/></svg>';
   const INDEX_TOOLTIP_TEXT = '백선 지수는 선물로서의 매력과 시장 반응을 합한 수치입니다. 검색량, 제품 후기, 만족도, 쇼핑 등의 데이터를 기반으로 실시간 반영됩니다.';
@@ -66,6 +66,7 @@
         --t2c-tab-fg: #b8b8b8;
         --t2c-tile: #efefef;
         --t2c-bar: #fafafa;
+        --t2c-foot-bg: #f3f3f2;
         --t2c-mut: #777777;
         --t2c-dim: #b8b8b8;
         --t2c-ink-soft: #3a3a3a;
@@ -133,6 +134,7 @@
           --t2c-tab-fg: #555555;
           --t2c-tile: #1d1d1d;
           --t2c-bar: #141414;
+          --t2c-foot-bg: #141414;
           --t2c-mut: #8e8e8e;
           --t2c-dim: #555555;
           --t2c-ink-soft: #cfcfcf;
@@ -191,6 +193,7 @@
         --t2c-tab-fg: #555555;
         --t2c-tile: #1d1d1d;
         --t2c-bar: #141414;
+        --t2c-foot-bg: #141414;
         --t2c-mut: #8e8e8e;
         --t2c-dim: #555555;
         --t2c-ink-soft: #cfcfcf;
@@ -261,6 +264,11 @@
       /* ── ① 블리스터 헤더 스트립 + GIFT DEPT. 100 러너 키트 (1도 단색 · 라이트↔다크 자동 반전) ── */
       .t2c-root {
         width: 100%;
+      }
+      /* 푸터 100vw 풀폭 블리드로 인한 가로 스크롤 방지 (위젯이 있는 페이지에만 적용) */
+      html:has(#t2c-gift-dept),
+      body:has(#t2c-gift-dept) {
+        overflow-x: clip;
       }
       .t2c-facade {
         position: relative;
@@ -931,8 +939,8 @@
         display: inline-flex;
         align-items: baseline;
         gap: 4px;
-        margin-top: auto;
-        padding-top: 4px;
+        margin-top: 5px;
+        padding-top: 0;
         line-height: 1;
         white-space: nowrap;
       }
@@ -1344,14 +1352,30 @@
         color: var(--t2c-text-faint);
       }
 
-      /* ── 사이트 푸터: 톤 배경(#fafafa/#141414) · 세로선 없는 3단 그리드 · 풀폭 워드마크 ── */
+      /* ── 사이트 푸터: 풀폭(100vw) 톤 배경 · 세로선 없는 3단 그리드 · 초대형 세리프 워드마크 · 하단 구분선·카피라이트 ── */
       .t2c-site-foot {
+        position: relative;
+        z-index: 0;
+        isolation: isolate;
         margin: 72px 0 0;
-        padding: 56px clamp(16px, 2.8%, 32px) 36px;
-        background: var(--t2c-bar);
+        padding: 56px clamp(16px, 2.8%, 32px) 40px;
+        background: transparent;
         border-top: 0;
         color: var(--t2c-text);
-        transition: background-color 0.45s ease, color 0.45s ease;
+      }
+      /* 풀폭(100vw) 배경 — 내부 콘텐츠(그리드·워드마크·구분선·카피라이트)는 기존 컨테이너 폭 정렬 유지 */
+      .t2c-site-foot::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 100vw;
+        transform: translateX(-50%);
+        background: var(--t2c-foot-bg);
+        transition: background-color 0.45s ease;
+        z-index: -1;
+        pointer-events: none;
       }
       .t2c-site-foot-grid {
         display: grid;
@@ -1461,10 +1485,8 @@
         line-height: 1.35;
         word-break: keep-all;
       }
-      .t2c-site-foot-bottom {
-        margin-top: 48px;
-        padding-top: 28px;
-        border-top: 1px solid var(--t2c-hair);
+      .t2c-site-foot-wordmark {
+        margin-top: 112px;
         color: var(--t2c-ink);
       }
       .t2c-foot-wordmark-svg {
@@ -1474,14 +1496,33 @@
         overflow: visible;
         fill: currentColor;
       }
+      .t2c-site-foot-bottom {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px 28px;
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--t2c-hair);
+        color: var(--t2c-mut);
+      }
       .t2c-site-foot-copy {
-        margin: 14px 0 0;
+        margin: 0;
         font-family: "Space Grotesk", "Gothic A1", sans-serif;
         font-size: 11px;
         font-weight: 500;
         letter-spacing: 0.02em;
         line-height: 1.3;
         color: var(--t2c-mut);
+      }
+      .t2c-site-foot-since {
+        font-family: "Space Grotesk", "Gothic A1", sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        line-height: 1.3;
+        color: var(--t2c-mut);
+        opacity: 0.6;
       }
 
       /* ── 백선 지수 기준 안내 모달 ── */
@@ -1597,14 +1638,16 @@
         .t2c-img-wrap { padding: 11%; }
         .t2c-front-info { padding: 8px 2px 2px; }
         .t2c-front-name { font-size: 12.5px; line-height: 1.3; }
-        .t2c-score { gap: 3px; padding-top: 3px; }
+        .t2c-score { gap: 3px; margin-top: 4px; padding-top: 0; }
         .t2c-score .t2c-score-label { font-size: 10px; }
         .t2c-score .t2c-score-num { font-size: 11.5px; }
-        .t2c-site-foot { margin-top: 52px; padding: 40px 16px 28px; }
+        .t2c-site-foot { margin-top: 52px; padding: 40px 16px 88px; }
         .t2c-site-foot-grid { grid-template-columns: 1.55fr 1fr; gap: 28px 16px; }
         .t2c-site-foot-col--brand { grid-column: 1 / -1; }
-        .t2c-site-foot-bottom { margin-top: 36px; padding-top: 20px; }
-        .t2c-site-foot-copy { margin-top: 10px; font-size: 10px; }
+        .t2c-site-foot-wordmark { margin-top: 56px; }
+        .t2c-site-foot-bottom { margin-top: 20px; padding-top: 16px; gap: 4px 16px; }
+        .t2c-site-foot-copy,
+        .t2c-site-foot-since { font-size: 10px; }
       }
       /* 모션 최소화 대응: 진입·러너 광택 모션 정지, 카드 항상 표시 */
       @media (prefers-reduced-motion: reduce) {
@@ -1757,9 +1800,12 @@
             </ul>
           </div>
         </div>
-        <div class="t2c-site-foot-bottom">
+        <div class="t2c-site-foot-wordmark">
           ${WORDMARK_SVG}
-          <p class="t2c-site-foot-copy">© 2026 백선 백화점 · GIFT DEPT. 100</p>
+        </div>
+        <div class="t2c-site-foot-bottom">
+          <p class="t2c-site-foot-copy">Copyright © 2026 백선 백화점. All rights reserved.</p>
+          <span class="t2c-site-foot-since">Since 2026.12</span>
         </div>
       </footer>
     `;
