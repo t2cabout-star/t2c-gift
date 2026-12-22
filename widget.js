@@ -25,6 +25,10 @@
     index: {
       title: '백선 지수',
       body: INDEX_TOOLTIP_TEXT,
+      list: [
+        ['선물로서의 매력', '큐레이팅 기준을 바탕으로, 받는 순간의 인상과 꾸준한 쓰임새까지 살펴 선물의 완성도를 가늠합니다.'],
+        ['실시간 시장 반응', '실제 검색량과 쇼핑 흐름, 구매 후기와 만족도 등 지금의 반응을 실시간으로 읽어 반영합니다.'],
+      ],
     },
     affiliate: {
       title: '운영 안내',
@@ -1766,6 +1770,10 @@
       }
       #t2c-gift-dept .t2c-info-body--list { padding-top: 0; }
       #t2c-gift-dept .t2c-info-body p { margin: 0; }
+      #t2c-gift-dept .t2c-info-intro + .t2c-info-list {
+        margin-top: 18px;
+        border-top: 1px solid var(--t2c-info-row);
+      }
       #t2c-gift-dept .t2c-info-list {
         list-style: none;
         margin: 0;
@@ -1835,6 +1843,7 @@
         #t2c-gift-dept .t2c-info-close-x { font-size: 14px; }
         #t2c-gift-dept .t2c-info-body { padding-top: 18px; }
         #t2c-gift-dept .t2c-info-body--list { padding-top: 0; }
+        #t2c-gift-dept .t2c-info-intro + .t2c-info-list { margin-top: 14px; }
         #t2c-gift-dept .t2c-info-list li { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 14px 0; }
         #t2c-gift-dept .t2c-info-list li:last-child { padding-bottom: 0; }
         #t2c-gift-dept .t2c-info-k { flex-direction: column; align-items: flex-start; gap: 5px; }
@@ -2408,8 +2417,13 @@
     if (bodyEl) {
       bodyEl.className = 't2c-info-body';
       if (info.list) {
-        bodyEl.classList.add('t2c-info-body--list');
-        bodyEl.innerHTML = `<ol class="t2c-info-list">${info.list.map(([k, v], i) => `<li><span class="t2c-info-k"><span class="t2c-info-num">${String(i + 1).padStart(2, '0')}</span><span class="t2c-info-kw">${esc(k)}</span></span><p>${esc(v)}</p></li>`).join('')}</ol>`;
+        const listHtml = `<ol class="t2c-info-list">${info.list.map(([k, v], i) => `<li><span class="t2c-info-k"><span class="t2c-info-num">${String(i + 1).padStart(2, '0')}</span><span class="t2c-info-kw">${esc(k)}</span></span><p>${esc(v)}</p></li>`).join('')}</ol>`;
+        if (info.body) {
+          bodyEl.innerHTML = `<p class="t2c-info-intro">${esc(info.body)}</p>${listHtml}`;
+        } else {
+          bodyEl.classList.add('t2c-info-body--list');
+          bodyEl.innerHTML = listHtml;
+        }
       } else {
         bodyEl.textContent = info.body || '';
       }
