@@ -23,7 +23,7 @@
       ],
     },
     index: {
-      title: '백선 지수 안내',
+      title: '백선 지수',
       body: INDEX_TOOLTIP_TEXT + ' 이 지수를 통해 늘 새로운 100가지의 선물을 선보이며, 카드 뒷면에서 각 선물의 설명과 팁을 확인할 수 있습니다.',
     },
     affiliate: {
@@ -2069,7 +2069,7 @@
     if (!item || item.price === null || item.price === undefined) return '';
     const p = String(item.price).trim();
     if (!p || p === '-') return '';
-    return `<div class="${cls}"><span class="t2c-price-label">가격</span><span class="t2c-price-val">${esc(p)}</span></div>`;
+    return `<div class="${cls}"><span class="t2c-price-label">정가</span><span class="t2c-price-val">${esc(p)}</span></div>`;
   }
 
   function sortByScore(list) {
@@ -2382,7 +2382,7 @@
       <div class="t2c-info-backdrop" data-info-close></div>
       <div class="t2c-info-dialog" role="dialog" aria-modal="true" aria-labelledby="t2c-info-title">
         <div class="t2c-info-head">
-          <h3 class="t2c-info-title" id="t2c-info-title">백선 지수 안내</h3>
+          <h3 class="t2c-info-title" id="t2c-info-title">백선 지수</h3>
           <button type="button" class="t2c-info-close" data-info-close aria-label="닫기"><span class="t2c-info-close-label">Close</span><span class="t2c-info-close-x" aria-hidden="true">×</span></button>
         </div>
         <div class="t2c-info-body">${esc(INDEX_TOOLTIP_TEXT)}</div>
