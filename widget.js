@@ -485,28 +485,31 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 10px;
+        gap: 4.6px;
         min-width: 0;
       }
-      .t2c-packtitle {
+      /* 1줄 워드마크 — v4 OG 와 동일한 Pretendard Variable 600 · 자간 -0.015em (WP 전역 wp-custom-css !important 방어) */
+      .t2c-packtitle,
+      .t2c-packhead-name {
         margin: 0;
-        font-family: "Noto Serif KR", Georgia, "AppleMyungjo", serif !important;
+        font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif !important;
         font-size: 16.5px;
-        font-weight: 500;
-        letter-spacing: 0.04em;
-        line-height: 1.2;
+        font-weight: 600 !important;
+        letter-spacing: -0.015em !important;
+        line-height: 1;
         white-space: nowrap;
         color: var(--t2c-paper);
       }
-      /* 블리스터 손잡이 바 좌측 서브 워드마크 — Libre Bodoni 500 에디토리얼 세리프 텍스트 */
+      /* 블리스터 손잡이 바 좌측 서브 워드마크 — Libre Bodoni 500, 1줄과 좌·우 잉크 폭을 픽셀 단위로 맞춘 플러시 블록 */
       .t2c-packhead-tag {
         display: block;
         flex: 0 0 auto;
         font-family: "Libre Bodoni", Georgia, serif !important;
         font-weight: 500;
-        font-size: 11.5px;
+        font-size: 8.75px;
         line-height: 1;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.027em;
+        margin-left: 0.5px;
         opacity: 0.85;
         color: var(--t2c-paper);
         white-space: nowrap;
@@ -2084,9 +2087,10 @@
           column-gap: 10px;
           border-radius: 0;
         }
-        .t2c-packhead-left { gap: 8px; }
-        .t2c-packtitle { font-size: 15px; letter-spacing: 0.04em; line-height: 1.2; }
-        .t2c-packhead-tag { font-size: 10.5px; letter-spacing: 0.06em; }
+        .t2c-packhead-left { gap: 4px; }
+        .t2c-packtitle,
+        .t2c-packhead-name { font-size: 15px; letter-spacing: -0.015em !important; line-height: 1; }
+        .t2c-packhead-tag { font-size: 8px; letter-spacing: 0.03em; }
         .t2c-packhead-center { padding: 0; }
         .t2c-euroslot { width: 45px; height: 15px; }
         .t2c-packhead-right { gap: 0; }
@@ -2470,7 +2474,7 @@
     return `
       <div class="t2c-packhead">
         <div class="t2c-packhead-left">
-          <h2 class="t2c-packtitle">백선 백화점</h2>
+          <h2 class="t2c-packtitle t2c-packhead-name">백선 백화점</h2>
           <span class="t2c-packhead-tag">GIFT DEPT. 100</span>
         </div>
         <div class="t2c-packhead-center" aria-hidden="true">
