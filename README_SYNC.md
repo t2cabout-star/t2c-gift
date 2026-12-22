@@ -23,7 +23,7 @@ GitHub 저장소 `t2cabout-star/t2c-gift` → **Settings ▸ Secrets and variabl
 |---|---|---|
 | `NAVER_DATALAB_CLIENT_ID`, `NAVER_DATALAB_CLIENT_SECRET` | NAVER API HUB 실측 (**같은 키 1쌍, 0원**)<br>· 층별 검색어트렌드 5점 (`data/datalab_cache.json` · 24h)<br>· 층별 블로그 후기량 0점 — 선물친화도 분모(블로그 전체 글 수) 전용 (`data/blog_cache.json` · 50분)<br>· 카페 선물 글 수 — 층별 선물 언급량 5점·선물친화도 15점 (`data/cafe_cache.json` · 50분)<br>· 블로그 선물 표본 100건 — 선물 언급량·클린 만족도 15점 (`data/blog_gift_cache.json` · 50분)<br>· 쇼핑인사이트 (`data/shopping_cache.json` · 24h) — **참고 지표, 점수 미반영** | ncloud.com ▸ NAVER API HUB에서 Application 등록(검색어트렌드·쇼핑인사이트·블로그·카페 사용 체크) 후 Client ID/Secret을 이 두 시크릿에 저장 |
 | `NAVER_SEARCHAD_API_KEY`, `NAVER_SEARCHAD_SECRET`, `NAVER_SEARCHAD_CUSTOMER_ID` | 네이버 검색광고 키워드도구 월간 검색수 — **참고 지표(점수 미반영)** | searchad.naver.com ▸ 도구 ▸ API 사용관리. 결과는 `data/searchad_cache.json`에 **주 1회** 캐시 |
-| `GA4_PROPERTY_ID` | 현재 공식에서 미사용(함수만 보존) | — |
+| `GA4_PROPERTY_ID` | GA4 Data API **실호출**(기록 전용 · 백선 지수 미반영): 최근 7일 `gift_view`·`gift_click`·`gift_share`·`gift_deeplink_view`(`runReport`) + 실시간 30분(`runRealtimeReport`) 카운트를 로그와 `top100.json` `debug.ga4`에 기록. 실패해도 `[warn]`만 찍고 빌드는 계속 | GA4 속성 ID(`545845727`) + `GOOGLE_SHEETS_CREDENTIALS_JSON` 서비스 계정에 해당 속성 뷰어 권한 |
 
 > ⚠️ GitHub 저장소가 조직/계정 정책상 Actions에서 푸시가 막혀 있으면
 > **Settings ▸ Actions ▸ General ▸ Workflow permissions** 에서 *Read and write permissions* 를 허용해야 합니다.

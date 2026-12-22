@@ -343,6 +343,93 @@ def ga4_interest(items, token, property_id):
         return None
 
 
+GA4_EVENTS = ('gift_view', 'gift_click', 'gift_share', 'gift_deeplink_view')
+
+
+def ga4_http_post(url, token, body):
+    """GA4 Data API POST → (HTTP status, JSON). HTTPError도 코드·본문으로 돌려준다(예외 안 올림)."""
+    req = urllib.request.Request(
+        url, data=json.dumps(body).encode('utf-8'), method='POST',
+        headers={'Authorization': f'Bearer {token}', 'Content-Type': 'application/json', 'User-Agent': UA})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            status = resp.status
+            raw = resp.read().decode('utf-8', errors='replace')
+    except urllib.error.HTTPError as e:
+        status = e.code
+        raw = e.read().decode('utf-8', errors='replace')
+    try:
+        return status, json.loads(raw)
+    except Exception:  # noqa: BLE001
+        return status, {'raw': raw[:500]}
+
+
+def _ga4_rows(res):
+    """rows[[dim=eventName, metric=eventCount], ...] → (rows 수, 총 이벤트, 이벤트별 dict)."""
+    rows = res.get('rows', []) if isinstance(res, dict) else []
+    per = {}
+    total = 0
+    for row in rows:
+        try:
+            name = row['dimensionValues'][0]['value']
+            val = int(float(row['metricValues'][0]['value']))
+        except Exception:  # noqa: BLE001
+            continue
+        per[name] = per.get(name, 0) + val
+        total += val
+    return len(rows), total, per
+
+
+def ga4_report(property_id, token, days=7):
+    """GA4 실호출 검증 — runReport(최근 7일 gift_* 이벤트) + runRealtimeReport(최근 30분).
+    로그에 `[info] GA4 runReport HTTP 200: rows=… total_events=…` 형태로 성공/실패를 남기고
+    결과 dict를 반환한다. 어떤 실패도 예외를 올리지 않는다(점수 미반영 · 기록 전용)."""
+    out = {'property_id': property_id, 'events': list(GA4_EVENTS), 'days': days,
+           'run_report': None, 'realtime': None}
+    if not (property_id and token):
+        return out
+    base = f'https://analyticsdata.googleapis.com/v1beta/properties/{property_id}'
+    # 1) 최근 7일 gift_view / gift_click / gift_share / gift_deeplink_view
+    try:
+        body = {
+            'dateRanges': [{'startDate': f'{days}daysAgo', 'endDate': 'today'}],
+            'dimensions': [{'name': 'eventName'}],
+            'metrics': [{'name': 'eventCount'}],
+            'dimensionFilter': {'filter': {
+                'fieldName': 'eventName',
+                'inListFilter': {'values': list(GA4_EVENTS)}}},
+        }
+        code, res = ga4_http_post(f'{base}:runReport', token, body)
+        if code == 200:
+            nrows, total, per = _ga4_rows(res)
+            joined = ', '.join(f'{k}={v}' for k, v in sorted(per.items())) or 'no rows'
+            log(f'[info] GA4 runReport HTTP 200: rows={nrows} total_events={total} ({joined})')
+            out['run_report'] = {'http': code, 'rows': nrows, 'total_events': total, 'by_event': per}
+        else:
+            msg = (res.get('error', {}) or {}).get('message', '') if isinstance(res, dict) else ''
+            log(f'[warn] GA4 runReport HTTP {code}: {msg or str(res)[:300]}')
+            out['run_report'] = {'http': code, 'error': msg or str(res)[:300]}
+    except Exception as e:  # noqa: BLE001
+        log(f'[warn] GA4 runReport 호출 실패: {e}')
+        out['run_report'] = {'error': str(e)}
+    # 2) 실시간(최근 30분) 이벤트
+    try:
+        rbody = {'metrics': [{'name': 'eventCount'}], 'dimensions': [{'name': 'eventName'}]}
+        code, res = ga4_http_post(f'{base}:runRealtimeReport', token, rbody)
+        if code == 200:
+            nrows, total, per = _ga4_rows(res)
+            log(f'[info] GA4 runRealtimeReport HTTP 200: rows={nrows} total_events={total}')
+            out['realtime'] = {'http': code, 'rows': nrows, 'total_events': total, 'by_event': per}
+        else:
+            msg = (res.get('error', {}) or {}).get('message', '') if isinstance(res, dict) else ''
+            log(f'[warn] GA4 runRealtimeReport HTTP {code}: {msg or str(res)[:300]}')
+            out['realtime'] = {'http': code, 'error': msg or str(res)[:300]}
+    except Exception as e:  # noqa: BLE001
+        log(f'[warn] GA4 runRealtimeReport 호출 실패: {e}')
+        out['realtime'] = {'error': str(e)}
+    return out
+
+
 # 네이버 검색어 트렌드: 신규 NAVER API HUB(NCP) 우선, 401/403/404면 기존 개발자센터 1회 fallback
 NAVER_HUB_URL = 'https://naverapihub.apigw.ntruss.com/search-trend/v1/search'
 NAVER_LEGACY_URL = 'https://openapi.naver.com/v1/datalab/search'
@@ -1404,6 +1491,27 @@ def main():
     log(f'[info] 참고 SearchAd(점수 미반영): 키={"있음" if sa_present else "없음"} / '
         f'실측={"ON " + str(sum(1 for v in sa_check.values() if v > 0)) + "/" + str(len(sa_check)) + " 최대 " + format(max(sa_check.values()), ".4f") if sa_check else "OFF"}')
 
+    # ── GA4 실호출(점수 미반영 · 로그·debug 기록 전용) ───────────────────
+    # GA4_PROPERTY_ID 없으면 스킵, 어떤 오류도 빌드 실패로 이어지지 않는다.
+    ga4_property_id = os.environ.get('GA4_PROPERTY_ID', '').strip()
+    ga4_meta = None
+    if ga4_property_id:
+        if token:
+            ga4_meta = ga4_report(ga4_property_id, token)
+            ga4_idx = ga4_interest(sheet_items, token, ga4_property_id)
+            if ga4_idx is not None:
+                nz = sum(1 for v in ga4_idx.values() if v > 0)
+                log(f'[info] GA4 관심도 지수(점수 미반영): 품목 {len(ga4_idx)} · 비영 {nz} · '
+                    f'최대 {max(ga4_idx.values()):.4f}')
+                ga4_meta['interest_index'] = {'items': len(ga4_idx), 'nonzero': nz,
+                                              'max': round(float(max(ga4_idx.values())), 4)}
+            else:
+                log('[warn] GA4 관심도 지수 없음 → 점수 미반영 유지')
+        else:
+            log('[warn] GA4_PROPERTY_ID 있으나 서비스 계정 토큰 없음 → GA4 스킵')
+    else:
+        log('[info] GA4_PROPERTY_ID 미설정 → GA4 호출 스킵(점수 미반영)')
+
     items, ranked = build_items(sheet_items, score_map, weights, ext_idx)
     if not items:
         log('[error] 시트1에서 상품을 읽지 못했습니다.')
@@ -1496,6 +1604,7 @@ def main():
             'satisfaction': sat['meta'] if sat else None,
             'filters': {'ad': AD_FILTER_RE.pattern, 'listicle': LISTICLE_FILTER_RE.pattern,
                         'pos': POS_RE.pattern, 'neg': NEG_RE.pattern},
+            'ga4': ga4_meta,
             'sources': {
                 'datalab_fetched_at': _cache_fetched_at('datalab_cache.json'),
                 'blog_fetched_at': _cache_fetched_at('blog_cache.json'),

@@ -2347,6 +2347,65 @@
     return id ? `${SHARE_BASE_URL}?gift=${encodeURIComponent(id)}` : SHARE_BASE_URL;
   }
 
+  /* ── GA4 이벤트 (gift_view · gift_click · gift_share · gift_deeplink_view) ──
+     text2context.com/gift/ 페이지에 로드된 gtag(G-7S29ZFLX2Q)로만 전송한다.
+     Pages 단독(widget.js만 있는 환경)처럼 window.gtag가 없으면 조용히 무시하고,
+     어떤 오류도 카드 UI에 영향을 주지 않도록 전체를 try/catch로 감싼다. */
+  function trackGiftEvent(eventName, params) {
+    try {
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', eventName, params || {});
+    } catch (err) {}
+  }
+  function giftEventParams(item, extra) {
+    const p = {
+      gift_id: String(giftId(item) || ''),
+      gift_brand: String((item && item.brand) || ''),
+      gift_name: String((item && item.name) || '')
+    };
+    if (extra) {
+      for (const k in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, k) && extra[k] !== undefined) p[k] = extra[k];
+      }
+    }
+    return p;
+  }
+  function giftStoreHost(url) {
+    try {
+      const h = new URL(String(url || '')).hostname.replace(/^www\./i, '').toLowerCase();
+      return h || '';
+    } catch (err) {
+      return '';
+    }
+  }
+  function trackGiftView(item) {
+    if (!item) return;
+    trackGiftEvent('gift_view', giftEventParams(item, { gift_floor: String(item.floor || '') }));
+  }
+  function trackGiftDeepLinkView(item) {
+    if (!item) return;
+    trackGiftEvent('gift_deeplink_view', giftEventParams(item));
+  }
+  /* '판매처 보기 →' 클릭 — 카드 뒷면·바텀시트 공통 위임 처리 */
+  container.addEventListener('click', (e) => {
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+    const more = t.closest('.t2c-more');
+    if (!more) return;
+    let item = findGiftById(more.getAttribute('data-gift-id'));
+    if (!item) {
+      const href = String(more.href || '');
+      for (let i = 0; i < allItems.length; i++) {
+        if (allItems[i] && allItems[i].url && allItems[i].url === href) { item = allItems[i]; break; }
+      }
+    }
+    if (!item) return;
+    trackGiftEvent('gift_click', giftEventParams(item, {
+      gift_store: giftStoreHost(item.url || more.href),
+      link_url: String(item.url || more.href || '')
+    }));
+  }, true);
+
   /* ── 공유 동작 · 링크 복사 토스트 ── */
   let shareToastEl = null;
   let shareToastTimer = 0;
@@ -2397,6 +2456,7 @@
   }
   function shareGift(item) {
     if (!item) return;
+    trackGiftEvent('gift_share', giftEventParams(item));
     const url = giftShareUrl(item);
     const brand = item.brand || '';
     const name = item.name || '';
@@ -2583,7 +2643,7 @@
             ${item.tip ? `<div class="t2c-tip"><span class="t2c-tip-label">Tip ·</span> ${esc(item.tip)}</div>` : ''}
             ${(score || item.url) ? `<div class="t2c-back-foot">
               ${score ? `<div class="t2c-ov-score"><span class="t2c-ov-label">백선 지수</span>${infoBtnHtml()}<span class="t2c-ov-num">${score}</span></div>` : ''}
-              ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">판매처 보기 →</a>` : ''}
+              ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" data-gift-id="${esc(gid)}">판매처 보기 →</a>` : ''}
             </div>` : ''}
           </div>
         </div>
@@ -2675,7 +2735,7 @@
     return modalEl;
   }
 
-  function openModal(item, rankNum, triggerEl) {
+  function openModal(item, rankNum, triggerEl, opts) {
     closeTooltip();
     const m = ensureModal();
     const sheet = m.querySelector('.t2c-modal-sheet');
@@ -2710,7 +2770,7 @@
       ${item.tip ? `<div class="t2c-modal-tip">Tip · ${esc(item.tip)}</div>` : ''}
       <div class="t2c-modal-actions">
         ${gid ? `<button type="button" class="t2c-share-btn t2c-share-btn--sheet" aria-label="공유" title="공유" data-share-id="${esc(gid)}">${SHARE_ICON_SVG}<span>공유</span></button>` : ''}
-        ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">판매처 보기 →</a>` : ''}
+        ${item.url ? `<a class="t2c-more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" data-gift-id="${esc(gid)}">판매처 보기 →</a>` : ''}
       </div>
     `;
     if (modalPrevOverflow === null) modalPrevOverflow = document.body.style.overflow;
@@ -2718,6 +2778,8 @@
     m.setAttribute('aria-hidden', 'false');
     void m.offsetWidth;
     m.classList.add('is-open');
+    if (opts && opts.deepLink) trackGiftDeepLinkView(item);
+    else trackGiftView(item);
 
     const shareBtn = sheet.querySelector('.t2c-share-btn');
     if (shareBtn) {
@@ -2872,6 +2934,50 @@
     const t = e.target;
     if (!(t instanceof Element)) return;
     if (t.closest('.t2c-info-btn')) closeTooltip();
+  });
+
+  /* PC 카드 뒷면 열람(gift_view): 호버 플립·키보드 포커스 플립이 열릴 때마다 1회.
+     한 번 열린 동안에는 is-view-tracked로 중복 전송을 막고, 카드 밖으로 나가면 해제한다. */
+  function trackCardReveal(card) {
+    if (!card || card.classList.contains('is-view-tracked') || card.classList.contains('is-flipped')) return;
+    card.classList.add('is-view-tracked');
+    trackGiftView(findGiftById(card.getAttribute('data-gift-id')));
+  }
+  container.addEventListener('mouseover', (e) => {
+    if (isMobileMode()) return;
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+    trackCardReveal(t.closest('.t2c-card'));
+  });
+  container.addEventListener('mouseout', (e) => {
+    if (isMobileMode()) return;
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+    const card = t.closest('.t2c-card');
+    if (!card) return;
+    const to = e.relatedTarget;
+    if (to instanceof Node && card.contains(to)) return;
+    card.classList.remove('is-view-tracked');
+  });
+  container.addEventListener('focusin', (e) => {
+    if (isMobileMode()) return;
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+    const card = t.closest('.t2c-card');
+    if (!card) return;
+    let visible = false;
+    try { visible = card.matches(':focus-visible'); } catch (err) { visible = false; }
+    if (visible) trackCardReveal(card);
+  });
+  container.addEventListener('focusout', (e) => {
+    if (isMobileMode()) return;
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+    const card = t.closest('.t2c-card');
+    if (!card) return;
+    const to = e.relatedTarget;
+    if (to instanceof Node && card.contains(to)) return;
+    card.classList.remove('is-view-tracked');
   });
 
   container.addEventListener('focusin', (e) => {
@@ -3342,7 +3448,7 @@
     }
   }
 
-  function revealTargetCard(card, item, rankNum) {
+  function revealTargetCard(card, item, rankNum, deepLink) {
     clearGiftTarget();
     const reduce = prefersReducedMotion();
     try {
@@ -3353,10 +3459,10 @@
     if (isMobileMode()) {
       /* 모바일: 위치 이동 후 바텀시트 자동 오픈 */
       if (reduce) {
-        openModal(item, rankNum, card);
+        openModal(item, rankNum, card, { deepLink: !!deepLink });
       } else {
         setTimeout(() => {
-          if (card.isConnected && !(modalEl && modalEl.classList.contains('is-open'))) openModal(item, rankNum, card);
+          if (card.isConnected && !(modalEl && modalEl.classList.contains('is-open'))) openModal(item, rankNum, card, { deepLink: !!deepLink });
         }, 420);
       }
       return;
@@ -3364,6 +3470,7 @@
     /* PC: 뒷면 펼침 + ~1.8초 은은한 1px 하이라이트 */
     card.classList.add('is-flipped');
     card.classList.add('is-gift-target');
+    if (deepLink) trackGiftDeepLinkView(item);
     giftFlippedCard = card;
     giftTargetTimer = setTimeout(() => {
       card.classList.remove('is-gift-target');
@@ -3390,7 +3497,7 @@
     if (idx < 0) return false;
     const card = root.querySelector(`.t2c-card[data-idx="${idx}"]`);
     if (!card) return false;
-    revealTargetCard(card, item, Number(card.dataset.rank) || filtered[idx].rank);
+    revealTargetCard(card, item, Number(card.dataset.rank) || filtered[idx].rank, true);
     return true;
   }
 
