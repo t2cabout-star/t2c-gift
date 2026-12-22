@@ -1719,7 +1719,7 @@
       }
       #t2c-gift-dept .t2c-info-title {
         margin: 0;
-        font-family: "Noto Serif KR", Georgia, "AppleMyungjo", serif;
+        font-family: "Noto Serif KR", Georgia, "AppleMyungjo", serif !important;
         font-size: 22px;
         font-weight: 500;
         letter-spacing: -0.02em;
@@ -1739,7 +1739,7 @@
         box-shadow: none;
         -webkit-appearance: none;
         appearance: none;
-        font-family: "Space Grotesk", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: "Space Grotesk", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif !important;
         font-size: 13px;
         font-weight: 500;
         letter-spacing: 0;
@@ -1753,7 +1753,7 @@
       }
       #t2c-gift-dept .t2c-info-close-x {
         display: inline-block;
-        font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif !important;
         font-size: 15px;
         line-height: 1;
         transform: translateY(1px);
@@ -1775,7 +1775,7 @@
       #t2c-gift-dept .t2c-info-body {
         margin: 0;
         padding-top: 22px;
-        font-family: "Pretendard", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: "Pretendard", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif !important;
         font-size: 15px;
         font-weight: 400;
         line-height: 1.78;
@@ -1809,7 +1809,7 @@
         min-width: 0;
       }
       #t2c-gift-dept .t2c-info-num {
-        font-family: "Space Grotesk", "Gothic A1", sans-serif;
+        font-family: "Space Grotesk", "Gothic A1", sans-serif !important;
         font-size: 11px;
         font-weight: 500;
         letter-spacing: 0.07em;
@@ -1819,7 +1819,7 @@
         transform: translateY(-1px);
       }
       #t2c-gift-dept .t2c-info-kw {
-        font-family: "Noto Serif KR", Georgia, "AppleMyungjo", serif;
+        font-family: "Noto Serif KR", Georgia, "AppleMyungjo", serif !important;
         font-size: 14.5px;
         font-weight: 500;
         letter-spacing: -0.015em;
@@ -1830,7 +1830,7 @@
       #t2c-gift-dept .t2c-info-list p {
         margin: 0;
         padding-top: 1px;
-        font-family: "Pretendard", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: "Pretendard", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif !important;
         font-size: 14px;
         font-weight: 400;
         line-height: 1.68;
@@ -1843,7 +1843,7 @@
         margin: 12px 0 0;
         padding-top: 10px;
         border-top: 1px solid var(--t2c-info-row);
-        font-family: "Space Grotesk", "Gothic A1", sans-serif;
+        font-family: "Space Grotesk", "Gothic A1", sans-serif !important;
         font-size: 10px;
         letter-spacing: 0.04em;
         color: var(--t2c-meta);
