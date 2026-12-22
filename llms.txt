@@ -12,7 +12,7 @@
 
 백선 지수는 선물로서의 매력과 시장 반응에 기반한 수치입니다. AI MD 60점(물건 완성도·선물의 매력·수령 안전성·가격 납득도) + 외부 데이터 40점(검색어 트렌드·선물 언급량·선물친화도·클린 만족도) + GA4 실시간 가점(최대 5점)으로 계산하며, 점수 상위 100개만 노출합니다.
 
-업데이트: 2026-12-23 03:45 (KST)
+업데이트: 2026-12-23 05:42 (KST)
 
 ## Top 100 선물 목록
 
@@ -83,8 +83,8 @@
 65. **PETPLANT** 도담항아리 액막이단지 — 15,000원 · 2F Story · https://text2context.com/gift/?gift=115
 66. **GBH** GBH 스테인리스 텀블러 — 43,000원 · 1F Daily · https://text2context.com/gift/?gift=18
 67. **JAJU** 셰이커 박스 수납함 — 23,900원 · 1F Daily · https://text2context.com/gift/?gift=91
-68. **VITRA** 비트라 툴박스 RE — 88,000원 · 2F Story · https://text2context.com/gift/?gift=53
-69. **MOOAS** 무아스 자동 디스펜서 — 54,900원 · 1F Daily · https://text2context.com/gift/?gift=84
+68. **MOOAS** 무아스 자동 디스펜서 — 54,900원 · 1F Daily · https://text2context.com/gift/?gift=84
+69. **VITRA** 비트라 툴박스 RE — 88,000원 · 2F Story · https://text2context.com/gift/?gift=53
 70. **FLAT28** 메쉬 샤워백 — 26,800원 · 1F Daily · https://text2context.com/gift/?gift=105
 71. **BALMUDA** 발뮤다 더 클락 — 679,000원 · 3F Moment · https://text2context.com/gift/?gift=49
 72. **SWEETCH** 시티 보이즈 랩탑 케이스 — 62,000원 · 1F Daily · https://text2context.com/gift/?gift=81
