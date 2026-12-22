@@ -67,6 +67,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from decimal import Decimal, ROUND_HALF_UP, InvalidOperation
+from xml.sax.saxutils import escape as xml_escape
 
 SPREADSHEET_ID = os.environ.get('T2C_GIFT_SHEET_ID', '1kWo2dsiHDkydj7aZOcT1-mLjqElkh9y2X1opdtaEHtA')
 SHEET_TAB = os.environ.get('T2C_GIFT_SHEET_TAB', '시트1')
@@ -76,6 +77,19 @@ CACHE_DIR = os.environ.get('T2C_GIFT_CACHE_DIR', 'data')
 KST = dt.timezone(dt.timedelta(hours=9))
 UA = 'Mozilla/5.0 (compatible; t2c-gift-sync/1.0)'
 TOP_N = 100  # '상위 100개만 노출' 영구 규칙 — 정렬 후 이 개수만큼만 발행
+# 공개 사이트 기준 URL — gift-sitemap.xml · llms.txt 의 ?gift={sheet_no} 딥링크에 사용
+SITE_BASE = os.environ.get('T2C_GIFT_SITE_BASE', 'https://text2context.com/gift/')
+FLOOR_LABEL = {'1F': '1F Daily', '2F': '2F Story', '3F': '3F Moment'}
+FLOOR_DESC = {
+    '1F': '일상에서 자주 손이 가는 선물',
+    '2F': '이야기와 맥락이 담긴 선물',
+    '3F': '기념일과 의미 있는 날의 선물',
+}
+LLMS_INTRO = '데이터를 기반으로 지금 건네기 좋은 선물 100가지를 실시간으로 제안하는 선물 인덱스. (https://text2context.com/gift/)'
+LLMS_INDEX_DESC = ('백선 지수는 선물로서의 매력과 시장 반응에 기반한 수치입니다. '
+                   'AI MD 60점(물건 완성도·선물의 매력·수령 안전성·가격 납득도) + '
+                   '외부 데이터 40점(검색어 트렌드·선물 언급량·선물친화도·클린 만족도) + '
+                   'GA4 실시간 가점(최대 5점)으로 계산하며, 점수 상위 100개만 노출합니다.')
 
 # NAVER API HUB 4종 실측 (외부 데이터 40점 승인 공식)
 NAVER_HUB_BASE = 'https://naverapihub.apigw.ntruss.com'
@@ -1476,6 +1490,74 @@ def image_no(it):
     return int(m.group(1)) if m else None
 
 
+def gift_deeplink_url(sheet_no):
+    """?gift={sheet_no} 개별 선물 딥링크 (widget.js applyGiftDeepLink 와 동일 규칙)."""
+    return f'{SITE_BASE}?gift={sheet_no}'
+
+
+def build_sitemap_xml(items, date_str):
+    """gift-sitemap.xml — 메인(priority 1.0) + 노출 Top 100 전원의 ?gift={sheet_no} URL.
+
+    · 형식: XML 1.0 + sitemaps.org 표준 xmlns
+    · Top 100: lastmod=실행일(YYYY-MM-DD) · changefreq=daily · priority=0.8
+    · sheet_no 는 각 항목 image(/images/{no}.webp)에서 추출 · 중복/빈 값 제외
+    """
+    urls = [(SITE_BASE, '1.0')]
+    seen = set()
+    for it in items:
+        no = image_no(it)
+        if no is None or no in seen:
+            continue
+        seen.add(no)
+        urls.append((gift_deeplink_url(no), '0.8'))
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for loc, prio in urls:
+        out.append('  <url>')
+        out.append(f'    <loc>{xml_escape(loc)}</loc>')
+        out.append(f'    <lastmod>{xml_escape(date_str)}</lastmod>')
+        out.append('    <changefreq>daily</changefreq>')
+        out.append(f'    <priority>{prio}</priority>')
+        out.append('  </url>')
+    out.append('</urlset>')
+    return '\n'.join(out) + '\n'
+
+
+def build_llms_txt(items, updated_at):
+    """llms.txt — AI 검색(GEO)용 백선 백화점 안내 + 현재 Top 100 선물 목록(마크다운)."""
+    lines = [
+        '# 백선 백화점 (GIFT DEPT. 100)',
+        '',
+        f'> {LLMS_INTRO}',
+        '',
+        '## 층별 안내',
+        '',
+    ]
+    for key in ('1F', '2F', '3F'):
+        lines.append(f'- **{FLOOR_LABEL[key]}** — {FLOOR_DESC[key]}')
+    lines += [
+        '',
+        '## 백선 지수',
+        '',
+        LLMS_INDEX_DESC,
+        '',
+        f'업데이트: {updated_at} (KST)',
+        '',
+        '## Top 100 선물 목록',
+        '',
+    ]
+    for rank, it in enumerate(items, 1):
+        no = image_no(it)
+        if no is None:
+            continue
+        floor = FLOOR_LABEL.get(it.get('floor'), it.get('floor') or '')
+        brand = str(it.get('brand') or '').strip()
+        name = str(it.get('name') or '').strip()
+        price = str(it.get('price') or '').strip()
+        lines.append(f'{rank}. **{brand}** {name} — {price} · {floor} · {gift_deeplink_url(no)}')
+    return '\n'.join(lines) + '\n'
+
+
 def _col_letter(n):
     """1-based 열 번호 → A, B, …, Z, AA, …"""
     s = ''
@@ -1591,6 +1673,8 @@ def main():
     ap.add_argument('--sheet-json', help='시트1 rows JSON 파일 (로컬 검증용)')
     ap.add_argument('--score-json', help='평가 채점표 rows JSON 파일 (로컬 검증용)')
     ap.add_argument('--out', default='top100.json', help='출력 top100.json 경로')
+    ap.add_argument('--sitemap-out', default=None, help='출력 gift-sitemap.xml 경로 (기본: --out 과 같은 디렉터리)')
+    ap.add_argument('--llms-out', default=None, help='출력 llms.txt 경로 (기본: --out 과 같은 디렉터리)')
     ap.add_argument('--prev', default='top100.json', help='이전 커밋 top100.json (rank_delta 계산 기준)')
     ap.add_argument('--compare', default=None, help='드라이런 비교 대상 (기본: --prev 파일)')
     ap.add_argument('--dry-run', action='store_true', help='파일을 쓰지 않고 현재 top100.json과 비교만')
@@ -1847,6 +1931,20 @@ def main():
     with open(args.out, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     log(f'[info] 저장: {args.out}')
+
+    # ── 같은 시점에 gift-sitemap.xml · llms.txt 자동 생성 (top100.json 과 동일 항목/순서) ──
+    out_dir = os.path.dirname(os.path.abspath(args.out))
+    sitemap_out = args.sitemap_out or os.path.join(out_dir, 'gift-sitemap.xml')
+    llms_out = args.llms_out or os.path.join(out_dir, 'llms.txt')
+    date_str = now[:10] if re.match(r'^\d{4}-\d{2}-\d{2}', now or '') else dt.datetime.now(KST).strftime('%Y-%m-%d')
+    sitemap_xml = build_sitemap_xml(out_items, date_str)
+    llms_txt = build_llms_txt(out_items, now)
+    with open(sitemap_out, 'w', encoding='utf-8') as f:
+        f.write(sitemap_xml)
+    with open(llms_out, 'w', encoding='utf-8') as f:
+        f.write(llms_txt)
+    n_locs = sitemap_xml.count('<loc>')
+    log(f'[info] 저장: {sitemap_out} ({n_locs} URL · lastmod={date_str}) · {llms_out} ({len(out_items)}개 목록)')
 
     # ── 실시간 지수 탭 자동 기록 (실패해도 [warn]만 남기고 빌드는 성공) ──────────
     if args.sheet_json and args.score_json:
