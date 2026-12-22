@@ -190,8 +190,6 @@
         --t2c-delta-new-fg: #ffffff;
         --t2c-ink: #222222;
         --t2c-paper: #ffffff;
-        --t2c-sheen-hi: rgba(255, 255, 255, 0.32);
-        --t2c-sheen-edge: rgba(198, 214, 232, 0.20);
         /* 안내 모달 4종 — 시안 ① 중앙 560px 에디토리얼 모달 */
         --t2c-info-backdrop: rgba(255, 255, 255, 0.55);
         --t2c-info-bg: #ffffff;
@@ -243,8 +241,6 @@
           --t2c-delta-new-fg: #111111;
           --t2c-ink: #ececec;
           --t2c-paper: #111111;
-          --t2c-sheen-hi: rgba(255, 255, 255, 0.10);
-          --t2c-sheen-edge: rgba(198, 214, 232, 0.045);
           --t2c-back-bg: #1d1d1d;
           --t2c-back-bg-hover: #1d1d1d;
           --t2c-back-hair: transparent;
@@ -316,8 +312,6 @@
         --t2c-delta-new-fg: #111111;
         --t2c-ink: #ececec;
         --t2c-paper: #111111;
-        --t2c-sheen-hi: rgba(255, 255, 255, 0.10);
-        --t2c-sheen-edge: rgba(198, 214, 232, 0.045);
         --t2c-back-bg: #1d1d1d;
         --t2c-back-bg-hover: #1d1d1d;
         --t2c-back-hair: transparent;
@@ -404,43 +398,43 @@
       }
 
       /* 블리스터 팩 상단 헤더: 잉크 바 + 2단 워드마크 · 유로 슬롯 · 바코드·시각 */
+      /* 블리스터 손잡이 바 — typetypetype.org 에디토리얼 결: 직각 · 여유 있는 패딩 · 1px 헤어라인 */
       .t2c-packhead {
         position: relative;
         display: grid;
         grid-template-columns: 1fr auto 1fr;
         align-items: center;
-        column-gap: 16px;
-        height: 68px;
-        padding: 0 24px;
+        column-gap: 20px;
+        padding: 22px 32px;
         background: var(--t2c-ink);
         color: var(--t2c-paper);
-        border-radius: 18px;
+        border-radius: 0;
         transition: background-color 0.45s ease, color 0.45s ease;
       }
       .t2c-packhead-left {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 2px;
+        gap: 7px;
         min-width: 0;
       }
       .t2c-packtitle {
         margin: 0;
-        font-family: "Noto Sans KR", "Gothic A1", "Apple SD Gothic Neo", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif !important;
-        font-size: 18px;
-        font-weight: 900;
-        letter-spacing: -0.02em;
-        line-height: 1.1;
+        font-family: "Noto Serif KR", Georgia, "AppleMyungjo", serif !important;
+        font-size: 16.5px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        line-height: 1.2;
         white-space: nowrap;
         color: var(--t2c-paper);
       }
       /* 블리스터 손잡이 바 좌측 서브 워드마크 — 푸터와 동일한 Libre Bodoni 500 에디토리얼 세리프 인라인 SVG */
       .t2c-packhead-tag {
         display: block;
-        height: 12px;
+        height: 11.5px;
         width: auto;
         flex: 0 0 auto;
-        opacity: 0.82;
+        opacity: 0.85;
         color: var(--t2c-paper);
         fill: currentColor;
         overflow: visible;
@@ -452,8 +446,8 @@
       }
       .t2c-euroslot {
         display: block;
-        width: 60px;
-        height: 20px;
+        width: 57px;
+        height: 19px;
       }
       .t2c-packhead-right {
         display: flex;
@@ -461,57 +455,61 @@
         justify-content: flex-end;
         min-width: 0;
       }
+      /* 바코드와 날짜 캡션 좌·우 끝선 일치: 컬럼 폭은 날짜 텍스트(max-content)가 정하고,
+         바코드가 width:0 + min-width:100%로 그 폭을 그대로 채운다 (기기별 폰트 렌더 차이에도 정확히 일치) */
       .t2c-barcode-col {
         display: flex;
         flex-direction: column;
-        align-items: flex-end;
-        gap: 3px;
+        align-items: stretch;
+        gap: 7px;
         width: max-content;
         flex: 0 0 auto;
       }
       .t2c-barcode {
         display: block;
-        width: 110px;
-        height: 20px;
+        width: 0;
+        min-width: 100%;
+        height: 21px;
       }
       .t2c-packhead-code {
         font-family: "Space Grotesk", "Gothic A1", sans-serif;
         font-size: 10px;
         font-weight: 500;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.06em;
         line-height: 1;
-        opacity: 0.8;
+        opacity: 0.82;
         white-space: nowrap;
         font-variant-numeric: tabular-nums;
+        text-align: right;
       }
 
-      /* 절취선 (점선 + ✂ TEAR HERE) */
+      /* 절취선 (1px 점선 + ✂ TEAR HERE) */
       .t2c-tear {
         display: flex;
         align-items: center;
-        gap: 10px;
-        padding: 11px 6px 10px;
+        gap: 12px;
+        padding: 14px 2px 12px;
         color: var(--t2c-ink);
         transition: color 0.45s ease;
       }
       .t2c-tear-line {
         flex: 1 1 auto;
         height: 0;
-        border-top: 1.5px dashed currentColor;
-        opacity: 0.42;
+        border-top: 1px dashed currentColor;
+        opacity: 0.48;
       }
       .t2c-tear-label {
         flex: 0 0 auto;
         font-family: "Space Grotesk", "Gothic A1", sans-serif;
-        font-size: 9px;
+        font-size: 9.5px;
         font-weight: 600;
-        letter-spacing: 0.16em;
+        letter-spacing: 0.18em;
         line-height: 1;
         opacity: 0.55;
         white-space: nowrap;
       }
 
-      /* 러너 키트 SVG (파츠 전부 고정 · 호버 시 얇은 블리스터 광택 스윕) */
+      /* 러너 키트 SVG (파츠 전부 고정 · 매트 — 광택/반짝임 효과 없음) */
       .t2c-runner {
         position: relative;
         width: 100%;
@@ -526,39 +524,6 @@
         width: 100%;
         height: auto;
         overflow: visible;
-      }
-      .t2c-runner::after {
-        content: "";
-        position: absolute;
-        inset: -1px;
-        pointer-events: none;
-        background: linear-gradient(
-          112deg,
-          rgba(255, 255, 255, 0) 0%,
-          rgba(255, 255, 255, 0) 43%,
-          var(--t2c-sheen-edge) 47%,
-          var(--t2c-sheen-hi) 50%,
-          var(--t2c-sheen-edge) 53%,
-          rgba(255, 255, 255, 0) 57%,
-          rgba(255, 255, 255, 0) 100%
-        );
-        transform: translateX(-125%);
-        opacity: 0;
-        z-index: 2;
-        will-change: transform;
-      }
-      /* 첫 진입 1회 한정 입장 광택 — 안착(.60s) 직후 .62s에 좌→우 스윕 (터치 모바일에서도 재생) */
-      .t2c-runner.is-sheen-intro::after {
-        animation: t2cRunnerSheen 0.82s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.62s 1 both;
-      }
-      @media (hover: hover) and (pointer: fine) {
-        .t2c-runner:not(.is-sheen-intro):hover::after {
-          animation: t2cRunnerSheen 0.82s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1 both;
-        }
-      }
-      @keyframes t2cRunnerSheen {
-        0% { transform: translateX(-125%); opacity: 1; }
-        100% { transform: translateX(125%); opacity: 1; }
       }
 
       /* 러너 아래 메타·부제 라인 — 상단 콘셉트 문장 B안(에디토리얼 세리프 · 확대) */
@@ -1879,22 +1844,21 @@
         .t2c-masthead { margin-left: 2px; margin-right: 2px; }
         .t2c-packhead {
           grid-template-columns: 1fr auto 1fr;
-          height: 54px;
-          padding: 0 12px;
-          column-gap: 8px;
-          border-radius: 14px;
+          padding: 16px 18px;
+          column-gap: 10px;
+          border-radius: 0;
         }
-        .t2c-packhead-left { gap: 1px; }
-        .t2c-packtitle { font-size: 15px; letter-spacing: -0.02em; }
-        .t2c-packhead-tag { height: 10px; opacity: 0.82; }
+        .t2c-packhead-left { gap: 6px; }
+        .t2c-packtitle { font-size: 15px; letter-spacing: 0.04em; line-height: 1.2; }
+        .t2c-packhead-tag { height: 11px; opacity: 0.85; }
         .t2c-packhead-center { padding: 0; }
-        .t2c-euroslot { width: 36px; height: 12px; }
+        .t2c-euroslot { width: 45px; height: 15px; }
         .t2c-packhead-right { gap: 0; }
-        .t2c-barcode-col { gap: 2px; }
-        .t2c-barcode { width: 72px; height: 13px; }
-        .t2c-packhead-code { font-size: 8px; letter-spacing: 0.01em; opacity: 0.78; }
-        .t2c-tear { padding: 9px 4px 8px; gap: 8px; }
-        .t2c-tear-label { font-size: 8px; letter-spacing: 0.12em; }
+        .t2c-barcode-col { gap: 6px; }
+        .t2c-barcode { height: 15px; }
+        .t2c-packhead-code { font-size: 8.5px; letter-spacing: 0.06em; opacity: 0.82; }
+        .t2c-tear { padding: 11px 2px 10px; gap: 9px; }
+        .t2c-tear-label { font-size: 8.5px; letter-spacing: 0.16em; }
         .t2c-runner-meta { padding: 0 8px; }
         .t2c-runner-sub { font-size: 15.5px; line-height: 1.55; margin: 24px 0 22px; }
         .t2c-building { margin-top: 22px; }
@@ -1935,7 +1899,7 @@
         .t2c-site-foot-bottom { margin-top: 20px; padding-top: 16px; gap: 4px 16px; }
         .t2c-site-foot-copy { font-size: 10px; }
       }
-      /* 모션 최소화 대응: 진입·러너 광택 모션 정지, 카드 항상 표시 */
+      /* 모션 최소화 대응: 진입 모션 정지, 카드 항상 표시 */
       @media (prefers-reduced-motion: reduce) {
         .t2c-root.t2c-intro .t2c-packhead,
         .t2c-root.t2c-intro .t2c-tear,
@@ -1943,10 +1907,6 @@
         .t2c-root.t2c-intro .t2c-runner-meta,
         .t2c-root.t2c-intro .t2c-header {
           animation: none !important;
-        }
-        .t2c-runner::after {
-          animation: none !important;
-          opacity: 0 !important;
         }
         .t2c-card {
           transition: none !important;
@@ -2605,34 +2565,11 @@
   let hasIntroduced = false;
   let cardObserver = null;
   let revealFallbackTimer = null;
-  let sheenFallbackTimer = null;
   let revealRaf1 = 0;
   let revealRaf2 = 0;
 
   function prefersReducedMotion() {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  }
-
-  /* 히어로 입장 광택: 첫 진입 1회만 .is-sheen-intro로 스윕 → 끝나면 제거해 :hover 광택만 남김 */
-  function setupHeroSheen(root, isIntro) {
-    clearTimeout(sheenFallbackTimer);
-    if (!isIntro || prefersReducedMotion()) return;
-    const runner = root.querySelector('.t2c-runner');
-    if (!runner) return;
-    runner.classList.add('is-sheen-intro');
-    let done = false;
-    const cleanup = () => {
-      if (done) return;
-      done = true;
-      runner.classList.remove('is-sheen-intro');
-      clearTimeout(sheenFallbackTimer);
-    };
-    /* ::after 의 animationend 는 부모(.t2c-runner)로 버블링된다 */
-    runner.addEventListener('animationend', (e) => {
-      if (e.animationName === 't2cRunnerSheen') cleanup();
-    });
-    /* 0.62s(delay) + 0.82s(duration) = 1.44s + 여유분 */
-    sheenFallbackTimer = setTimeout(cleanup, 1800);
   }
 
   /* CSS 브레이크포인트(4/3/2열)와 100% 동기화된 실제 열 수 */
@@ -2863,7 +2800,6 @@
       });
     });
 
-    setupHeroSheen(root, intro);
     setupCardReveal(root, { fast: !intro, skipInitialCheck });
   }
 
