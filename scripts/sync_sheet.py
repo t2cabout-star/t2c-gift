@@ -39,6 +39,12 @@
   3) 출력
      - top100.json: score 내림차순(동점은 타이브레이커 N), 이전 커밋 대비 rank_delta,
        updated_at KST, comment=시트1 P열, tip=시트1 O열, url=시트1 L열, floor=1F/2F/3F
+     - GA4 가점(런칭 초기 안전 가점): ga4_bonus = round(min(5.0, GA4 관심도 지수(0~1) × 5.0), 2) → 최대 +5.0점
+       · 최종 종합 점수 score = min(100.0, v2 점수 + ga4_bonus) (표시·정렬 half-up 1자리)
+       · GA4 API 실패/미설정 → ga4_bonus 0.0 · 품목별 7일 이벤트는 customEvent:gift_id 맞춤 측정기준 등록 시 채워짐
+     - 실시간 지수 탭(SPREADSHEET_ID) 자동 기록: 헤더 + 전체 순위(노출 100 + 제외 후보)
+       + GA4 열(gift_view·gift_click·gift_share·gift_deeplink_view·GA4 관심도 지수·GA4 가점) + 기준 시각
+       · 서비스 계정에 시트 편집 권한이 없으면 [warn]만 남기고 빌드는 계속(파이프라인 안 깨짐)
      - 영구 규칙: 점수 내림차순 상위 TOP_N(100)개만 노출 (그 아래는 제외)
      - 최상위 debug 블록: 배점·p0·m·α·β·필터 정규식 + 101품목별 구성점수·광고·추천모음글 제외 수·클린 표본·만족도% (감사용)
      - --dry-run: 파일을 쓰지 않고 현재 top100.json과 필드별 일치 리포트만 출력
@@ -122,7 +128,25 @@ CATEGORY_RULES = [
 
 FLOOR_MAP = {'1F Daily': '1F', '2F Story': '2F', '3F Moment': '3F'}
 SHEETS_SCOPE = 'https://www.googleapis.com/auth/spreadsheets.readonly'
+SHEETS_WRITE_SCOPE = 'https://www.googleapis.com/auth/spreadsheets'
 GA4_SCOPE = 'https://www.googleapis.com/auth/analytics.readonly'
+
+# 실시간 지수 탭 (시트 자동 기록 — 서비스 계정에 편집 권한이 없으면 [warn]만 남기고 계속)
+REALTIME_TAB = os.environ.get('T2C_GIFT_REALTIME_TAB', '실시간 지수')
+REALTIME_HEADER = [
+    '순위', '노출', '순위 변동', 'No.', '층', '브랜드', '제품명', '정가',
+    'AI MD (60)', '층별 검색어트렌드 (5)', '층별 선물 언급량 (5)', '선물친화도 (15)', '클린 만족도 (15)',
+    '외부 합계 (40)', 'v2 점수 (100)',
+    'gift_view', 'gift_click', 'gift_share', 'gift_deeplink_view',
+    'GA4 관심도 지수 (0~1)', 'GA4 가점 (0~5)', '종합 점수 (100)',
+    '블로그 글 수', '카페 선물 글 수', '블로그 선물 글 수', '블로그 선물 클린 추정',
+    '광고 제외 수', '클린 표본 수', '만족도 % (긍/부)', '선물친화 비율 % (raw)', '기준 시각',
+]
+
+# GA4 반영 (런칭 초기 안전 가점) — GA4 관심도 지수(0~1) × 5.0 = 최대 +5.0점, 종합 점수 100 상한
+GA4_BONUS_WEIGHT = 5.0
+GA4_BONUS_MAX = 5.0
+GA4_SCORE_CAP = 100.0
 
 
 # ────────────────────────────── 공통 유틸 ──────────────────────────────
@@ -286,8 +310,14 @@ def _cache_save(path, obj):
         json.dump(obj, f, ensure_ascii=False, indent=1)
 
 
-def ga4_interest(items, token, property_id):
-    """GA4 Realtime (최근 30분) → {sheet_no: index 0..1} / 실패·미설정이면 None."""
+def ga4_interest(items, token, property_id, item_clicks=None):
+    """GA4 Realtime (최근 30분) + 품목별 클릭(7일 누적) → {sheet_no: index 0..1} / 실패·미설정이면 None.
+
+    · global_share = (페이지뷰 + 3 × gift_* 4종 이벤트·아웃바운드 클릭) → log1p(200)로 0..1 정규화
+      (Realtime API는 event-scoped 맞춤 측정기준을 지원하지 않아 품목별 실시간 분해는 불가)
+    · click_share  = 품목별 gift_click 수(GA4 품목별 7일 집계가 있을 때만) → log1p(10)로 0..1 정규화
+    · index = 0.5·global_share + 0.5·click_share — 품목별 클릭이 아직 없으면 전 품목 동일값(안전한 초기 가점)
+    """
     if not (token and property_id):
         return None
     try:
@@ -296,54 +326,31 @@ def ga4_interest(items, token, property_id):
         body1 = {'metrics': [{'name': 'eventCount'}], 'dimensions': [{'name': 'eventName'}]}
         r1 = http_json(base, 'POST', hdr, json.dumps(body1).encode())
         views = 0.0
-        clicks_total = 0.0
+        engage = 0.0
         for row in r1.get('rows', []):
             name = row['dimensionValues'][0]['value']
             val = float(row['metricValues'][0]['value'])
             if name in ('page_view', 'screen_view'):
                 views += val
-            elif name in ('click', 'outbound_click', 't2c_detail_click'):
-                clicks_total += val
-        # '자세히 보기' 클릭: linkUrl 차원으로 상품별 매칭
-        item_clicks = {}
-        try:
-            body2 = {
-                'metrics': [{'name': 'eventCount'}],
-                'dimensions': [{'name': 'eventName'}, {'name': 'linkUrl'}],
-                'dimensionFilter': {'filter': {
-                    'fieldName': 'eventName',
-                    'stringFilter': {'value': 'click', 'matchType': 'EXACT'}}},
-            }
-            r2 = http_json(base, 'POST', hdr, json.dumps(body2).encode())
-            rows2 = r2.get('rows', [])
-            key_map = {}
-            for it in items:
-                if it.get('url'):
-                    key_map[_url_key(it['url'])] = it['sheet_no']
-            for row in rows2:
-                link = row['dimensionValues'][1]['value'].strip().lower()
-                if not link:
-                    continue
-                val = float(row['metricValues'][0]['value'])
-                for k, sheet_no in key_map.items():
-                    if link.startswith(k) or k in link:
-                        item_clicks[sheet_no] = item_clicks.get(sheet_no, 0.0) + val
-                        break
-        except Exception as e:  # noqa: BLE001
-            log(f'[warn] GA4 linkUrl 클릭 조회 실패(전체 트래픽만 반영): {e}')
-        global_share = min(1.0, math.log1p(views + 3.0 * clicks_total) / math.log1p(200.0))
+            elif name in ('gift_view', 'gift_click', 'gift_share', 'gift_deeplink_view',
+                          'click', 'outbound_click', 't2c_detail_click'):
+                engage += val
+        item_clicks = item_clicks or {}
+        global_share = min(1.0, math.log1p(views + 3.0 * engage) / math.log1p(200.0))
         out = {}
         for it in items:
-            c = item_clicks.get(it['sheet_no'], 0.0)
-            click_share = min(1.0, math.log1p(c) / math.log1p(10.0))
+            c = float(item_clicks.get(it['sheet_no'], 0.0) or 0.0)
+            click_share = min(1.0, math.log1p(c) / math.log1p(10.0)) if c > 0 else 0.0
             out[it['sheet_no']] = round(0.5 * global_share + 0.5 * click_share, 4)
         return out
     except Exception as e:  # noqa: BLE001
-        log(f'[warn] GA4 Realtime 조회 실패 → 시트 임시 관심도 유지: {e}')
+        log(f'[warn] GA4 Realtime 조회 실패 → GA4 관심도 지수 없음: {e}')
         return None
 
 
 GA4_EVENTS = ('gift_view', 'gift_click', 'gift_share', 'gift_deeplink_view')
+GA4_EVENT_FIELDS = {'gift_view': 'views', 'gift_click': 'clicks',
+                    'gift_share': 'shares', 'gift_deeplink_view': 'deeplinks'}
 
 
 def ga4_http_post(url, token, body):
@@ -427,6 +434,69 @@ def ga4_report(property_id, token, days=7):
     except Exception as e:  # noqa: BLE001
         log(f'[warn] GA4 runRealtimeReport 호출 실패: {e}')
         out['realtime'] = {'error': str(e)}
+    return out
+
+
+def ga4_item_events(property_id, token, items, days=7):
+    """GA4 runReport(최근 {days}일) — gift_* 4종 이벤트를 event-scoped 맞춤 측정기준 `customEvent:gift_id`로 품목별 집계.
+
+    반환: {'events': {sheet_no: {'views','clicks','shares','deeplinks'}},
+           'meta': {'dimension','days','http','rows','total_events','by_event','matched_items','error'}}
+    · GA4 관리 ▸ 맞춤 정의에 `gift_id`(범위: 이벤트)가 등록돼 있어야 값이 잡힌다. 미등록이면 HTTP 400 → [warn] 후 전 품목 0으로 계속.
+    · runReport는 누적 데이터(24~48h 지연)라 방금 쌓인 이벤트는 다음 날부터 잡힌다.
+    · 어떤 실패도 예외를 올리지 않는다(점수·빌드 영향 없음).
+    """
+    out = {'events': {}, 'meta': {'dimension': 'customEvent:gift_id', 'days': days, 'http': None,
+                                  'rows': 0, 'total_events': 0, 'by_event': {}, 'matched_items': 0}}
+    if not (property_id and token):
+        return out
+    valid = {it['sheet_no'] for it in items}
+    try:
+        body = {
+            'dateRanges': [{'startDate': f'{days}daysAgo', 'endDate': 'today'}],
+            'dimensions': [{'name': 'eventName'}, {'name': 'customEvent:gift_id'}],
+            'metrics': [{'name': 'eventCount'}],
+            'dimensionFilter': {'filter': {
+                'fieldName': 'eventName', 'inListFilter': {'values': list(GA4_EVENTS)}}},
+            'limit': 10000,
+        }
+        url = f'https://analyticsdata.googleapis.com/v1beta/properties/{property_id}:runReport'
+        code, res = ga4_http_post(url, token, body)
+        out['meta']['http'] = code
+        if code == 200:
+            rows = res.get('rows', []) or []
+            per_event, total, matched = {}, 0, 0
+            for row in rows:
+                try:
+                    ev = row['dimensionValues'][0]['value']
+                    gid = str(row['dimensionValues'][1]['value']).strip()
+                    val = int(float(row['metricValues'][0]['value']))
+                except Exception:  # noqa: BLE001
+                    continue
+                per_event[ev] = per_event.get(ev, 0) + val
+                total += val
+                field = GA4_EVENT_FIELDS.get(ev)
+                if field is None or not gid.isdigit():
+                    continue
+                no = int(gid)
+                if no not in valid:
+                    continue
+                st = out['events'].setdefault(no, {'views': 0, 'clicks': 0, 'shares': 0, 'deeplinks': 0})
+                st[field] += val
+                matched += 1
+            joined = ', '.join(f'{k}={v}' for k, v in sorted(per_event.items())) or 'no rows'
+            out['meta'].update({'rows': len(rows), 'total_events': total, 'by_event': per_event,
+                                'matched_items': len(out['events'])})
+            log(f'[info] GA4 품목별(gift_id) runReport HTTP 200: rows={len(rows)} total_events={total} '
+                f'matched_items={len(out["events"])} ({joined})')
+        else:
+            msg = (res.get('error', {}) or {}).get('message', '') if isinstance(res, dict) else ''
+            out['meta']['error'] = msg or str(res)[:300]
+            log(f'[warn] GA4 품목별(gift_id) runReport HTTP {code}: {(msg or str(res))[:200]} '
+                '→ 품목별 이벤트는 0으로 기록(맞춤 측정기준 gift_id 등록 시 채워짐)')
+    except Exception as e:  # noqa: BLE001
+        out['meta']['error'] = str(e)
+        log(f'[warn] GA4 품목별(gift_id) runReport 호출 실패: {e}')
     return out
 
 
@@ -1303,14 +1373,17 @@ def parse_sheet1(sheet_rows):
 
 
 # ────────────────────────────── 점수 계산 & 빌드 ──────────────────────────────
-def build_items(sheet_items, score_map, weights, ext_idx):
-    """T2C 지수 v2 = AI MD(60) + 외부 데이터 40점 (5 / 5 / 15 / 15).
+def build_items(sheet_items, score_map, weights, ext_idx, ga4_idx=None):
+    """T2C 지수 v2 + GA4 = AI MD(60) + 외부 데이터 40점 (5 / 5 / 15 / 15) + GA4 가점(최대 +5, 100 상한).
 
     ext_idx: {'trend','gift_mentions','affinity','satisfaction','blog': {sheet_no: 0..1} 또는 None}
       · 외부 40점 = 층별 트렌드 5 · 층별 선물 언급량 5 · 선물친화도 15 · 클린 만족도 15
       · blog(층별 블로그 후기량)는 0점 — 선물친화도 분모(blog_total) 계산용으로만 사용
       · 실패/누락된 항목은 검색어트렌드 지수로 비례 대체
       · 키 없음/전부 실패면 채점표 임시 외부 점수(J열·K열) 유지 (v1과 동일 동작)
+    ga4_idx: {sheet_no: GA4 관심도 지수 0..1} 또는 None
+      · ga4_bonus = round(min(5.0, ga4_interest_index × 5.0), 2) — 데이터 없는 초기엔 전 품목 동일값(안전)
+      · 최종 종합 점수 = min(100.0, v2 점수 + ga4_bonus) — 표시·정렬은 half-up 1자리(위젯과 동일)
     반환: (상위 TOP_N 리스트, 101품목 전체 순위 리스트) — 전체는 debug 블록·제외 품목 감사용
     """
     d = weights
@@ -1356,6 +1429,11 @@ def build_items(sheet_items, score_map, weights, ext_idx):
 
         ext_pts = round1(ext_exact)
         score = ai_pts + ext_pts
+        # GA4 관심도 지수(0~1) → 가점 최대 +5.0점 · 최종 종합 점수 = min(100.0, v2 점수 + ga4_bonus)
+        g4i = float((ga4_idx or {}).get(no, 0.0) or 0.0)
+        ga4_bonus = round(min(GA4_BONUS_MAX, g4i * GA4_BONUS_WEIGHT), 2)
+        final_score = round(min(GA4_SCORE_CAP, float(score) + ga4_bonus), 2)
+        final_disp = float(round1(Decimal(str(final_score))))  # 표시·정렬용 half-up 1자리
         # 타이브레이커 N: 종합 + 가격납득도*0.001 + AI소계*0.00001 - No*0.0000001
         tie = (ai + ext_exact) + F * Decimal('0.001') + ai * Decimal('0.00001') - Decimal(no) * Decimal('0.0000001')
 
@@ -1365,8 +1443,12 @@ def build_items(sheet_items, score_map, weights, ext_idx):
             'brand': it['brand'],
             'name': it['name'],
             'price': it['price'],
-            'score': float(score),
+            'score': final_disp,
             '_score': score,
+            '_final': final_score,
+            '_final_disp': final_disp,
+            '_ga4_index': g4i,
+            '_ga4_bonus': ga4_bonus,
             '_tie': tie,
             '_O': sc['O'],
             'stock_status': it['stock_status'],
@@ -1380,11 +1462,11 @@ def build_items(sheet_items, score_map, weights, ext_idx):
             '_ext_pts': float(ext_pts),
             '_comp': comp_pts,
         })
-    # 정렬: v2 score desc → (채점표 전체순위 O asc) → 타이브레이커 N desc → No asc (위젯 정렬과 동일)
-    out.sort(key=lambda x: (-x['_score'], x['_O'], -x['_tie'], x['sheet_no']))
+    # 정렬: 최종 종합 점수(GA4 가점 포함, 표시 1자리) desc → (채점표 전체순위 O asc) → 타이브레이커 N desc → No asc (위젯 정렬과 동일)
+    out.sort(key=lambda x: (-x['_final_disp'], x['_O'], -x['_tie'], x['sheet_no']))
     # 영구 규칙: 상위 TOP_N(100)개만 노출
     if len(out) > TOP_N:
-        dropped = ', '.join(f'No.{x["sheet_no"]} {x["brand"]} {x["name"]} ({float(x["_score"]):.1f}점)' for x in out[TOP_N:])
+        dropped = ', '.join(f'No.{x["sheet_no"]} {x["brand"]} {x["name"]} ({x["_final_disp"]:.1f}점)' for x in out[TOP_N:])
         log(f'[info] TOP {TOP_N} 상한 적용: 전체 {len(out)}개 중 {len(out) - TOP_N}개 제외 → {dropped}')
     return out[:TOP_N], out
 
@@ -1392,6 +1474,116 @@ def build_items(sheet_items, score_map, weights, ext_idx):
 def image_no(it):
     m = re.search(r'/(\d+)\.webp', str(it.get('image', '')))
     return int(m.group(1)) if m else None
+
+
+def _col_letter(n):
+    """1-based 열 번호 → A, B, …, Z, AA, …"""
+    s = ''
+    while n > 0:
+        n, r = divmod(n - 1, 26)
+        s = chr(65 + r) + s
+    return s
+
+
+def build_realtime_rows(ranked, debug_items, now, prev_by_img):
+    """실시간 지수 탭 값 배열 (헤더 + 전체 순위 — 노출 TOP 100 + 탈락 후보까지)."""
+    rows = [list(REALTIME_HEADER)]
+    for rank, it in enumerate(ranked, 1):
+        no = it['sheet_no']
+        d = debug_items[str(no)]
+        p = prev_by_img.get(no)
+        delta = (p['no'] - rank) if p and isinstance(p.get('no'), int) else None
+        delta_txt = '' if delta is None else (f'+{delta}' if delta > 0 else str(delta))
+        rows.append([
+            rank,
+            '노출' if rank <= TOP_N else '제외',
+            delta_txt,
+            no,
+            d['floor'],
+            d['brand'],
+            d['name'],
+            d['price'],
+            d['ai_md'],
+            d['trend'],
+            d['gift_mentions'],
+            d['affinity'],
+            d['satisfaction'],
+            d['ext_total'],
+            d['v2_score'],
+            d['ga4_views'],
+            d['ga4_clicks'],
+            d['ga4_shares'],
+            d['ga4_deeplinks'],
+            d['ga4_interest_index'],
+            d['ga4_bonus'],
+            d['score'],
+            d['blog_total'],
+            d['cafe_gift_total'],
+            d['blog_gift_total'],
+            d['blog_gift_clean_est'],
+            d['ad_filtered_count'],
+            d['clean_sample_count'],
+            f"{d['satisfaction_pct']:.1f}% ({d['pos_count']}/{d['neg_count']})",
+            '' if d.get('raw_affinity_pct') is None else d['raw_affinity_pct'],
+            now,
+        ])
+    return rows
+
+
+def _sheets_api(token, method, url, body=None, timeout=30):
+    data = json.dumps(body).encode('utf-8') if body is not None else None
+    req = urllib.request.Request(
+        url, data=data, method=method,
+        headers={'Authorization': f'Bearer {token}', 'Content-Type': 'application/json', 'User-Agent': UA})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read().decode('utf-8', errors='replace')
+    return json.loads(raw) if raw else {}
+
+
+def write_realtime_tab(sheet_id, tab, token, values):
+    """실시간 지수 탭에 헤더 + 전체 순위 values를 기록한다 → (ok: bool, msg: str).
+
+    · 시트를 읽을 수는 있지만 편집 권한이 없거나 Sheets API가 막혀 있으면 예외 대신 [warn] 후 False.
+    · 필요하면 먼저 표(grid)의 열 수를 늘린다(기존 26열 → 헤더 길이 31열).
+    """
+    if not token:
+        return False, '서비스 계정 토큰 없음'
+    try:
+        meta = _sheets_api(token, 'GET',
+                           f'https://sheets.googleapis.com/v4/spreadsheets/{sheet_id}'
+                           '?fields=sheets.properties(sheetId,title,gridProperties.columnCount)')
+        props = None
+        for sh in meta.get('sheets', []):
+            pr = sh.get('properties', {})
+            if pr.get('title') == tab:
+                props = pr
+                break
+        if props is None:
+            return False, f"탭 '{tab}'을(를) 찾지 못했습니다"
+        width = len(values[0])
+        col_count = int((props.get('gridProperties') or {}).get('columnCount') or 0)
+        if col_count < width:
+            _sheets_api(token, 'POST',
+                        f'https://sheets.googleapis.com/v4/spreadsheets/{sheet_id}:batchUpdate',
+                        {'requests': [{'updateSheetProperties': {
+                            'properties': {'sheetId': props['sheetId'],
+                                           'gridProperties': {'columnCount': width}},
+                            'fields': 'gridProperties.columnCount'}}]})
+        rng = urllib.parse.quote(f"'{tab}'!A1:{_col_letter(width)}{len(values)}", safe='')
+        res = _sheets_api(token, 'PUT',
+                          f'https://sheets.googleapis.com/v4/spreadsheets/{sheet_id}/values/{rng}'
+                          '?valueInputOption=RAW',
+                          {'values': values})
+        return True, f"{res.get('updatedRange', rng)} · {res.get('updatedCells', 0)}셀"
+    except urllib.error.HTTPError as e:
+        detail = ''
+        try:
+            detail = e.read().decode('utf-8', errors='replace')[:200]
+        except Exception:  # noqa: BLE001
+            pass
+        return False, f'HTTP {e.code}: {detail or e.reason}'
+    except Exception as e:  # noqa: BLE001
+        return False, f'{type(e).__name__}: {e}'
 
 
 def main():
@@ -1408,7 +1600,7 @@ def main():
 
     token = None
     if not (args.sheet_json and args.score_json):
-        token = _sa_token([SHEETS_SCOPE, GA4_SCOPE])
+        token = _sa_token([SHEETS_WRITE_SCOPE, GA4_SCOPE])
         if token:
             log('[info] 서비스 계정으로 시트 읽기')
         else:
@@ -1491,28 +1683,40 @@ def main():
     log(f'[info] 참고 SearchAd(점수 미반영): 키={"있음" if sa_present else "없음"} / '
         f'실측={"ON " + str(sum(1 for v in sa_check.values() if v > 0)) + "/" + str(len(sa_check)) + " 최대 " + format(max(sa_check.values()), ".4f") if sa_check else "OFF"}')
 
-    # ── GA4 실호출(점수 미반영 · 로그·debug 기록 전용) ───────────────────
+    # ── GA4 실호출 + 관심도 지수 (가점 최대 +5.0점) ────────────────────────
     # GA4_PROPERTY_ID 없으면 스킵, 어떤 오류도 빌드 실패로 이어지지 않는다.
     ga4_property_id = os.environ.get('GA4_PROPERTY_ID', '').strip()
     ga4_meta = None
+    ga4_idx = None
+    ga4_events = {'events': {}, 'meta': None}
     if ga4_property_id:
         if token:
             ga4_meta = ga4_report(ga4_property_id, token)
-            ga4_idx = ga4_interest(sheet_items, token, ga4_property_id)
+            # 품목별 7일 이벤트(gift_view·gift_click·gift_share·gift_deeplink_view) — customEvent:gift_id
+            ga4_events = ga4_item_events(ga4_property_id, token, sheet_items)
+            ga4_meta['item_events'] = ga4_events['meta']
+            item_clicks = {no: st.get('clicks', 0) for no, st in ga4_events['events'].items() if st.get('clicks')}
+            ga4_idx = ga4_interest(sheet_items, token, ga4_property_id, item_clicks=item_clicks)
             if ga4_idx is not None:
                 nz = sum(1 for v in ga4_idx.values() if v > 0)
-                log(f'[info] GA4 관심도 지수(점수 미반영): 품목 {len(ga4_idx)} · 비영 {nz} · '
-                    f'최대 {max(ga4_idx.values()):.4f}')
+                mx = max(ga4_idx.values())
+                log(f'[info] GA4 관심도 지수(가점 반영 · 최대 +{GA4_BONUS_MAX}점): 품목 {len(ga4_idx)} · 비영 {nz} · '
+                    f'최대 {mx:.4f} → 최대 가점 {round(min(GA4_BONUS_MAX, mx * GA4_BONUS_WEIGHT), 2)}점')
                 ga4_meta['interest_index'] = {'items': len(ga4_idx), 'nonzero': nz,
-                                              'max': round(float(max(ga4_idx.values())), 4)}
+                                              'max': round(float(mx), 4),
+                                              'item_clicks_total': int(sum(item_clicks.values()))}
             else:
-                log('[warn] GA4 관심도 지수 없음 → 점수 미반영 유지')
+                log('[warn] GA4 관심도 지수 없음 → GA4 가점 0.0으로 진행')
+            ga4_meta['bonus'] = {'weight': GA4_BONUS_WEIGHT, 'max': GA4_BONUS_MAX, 'score_cap': GA4_SCORE_CAP,
+                                 'formula': 'ga4_bonus = round(min(5.0, ga4_interest_index * 5.0), 2)',
+                                 'final_score': 'min(100.0, v2_score + ga4_bonus)',
+                                 'applied': ga4_idx is not None}
         else:
-            log('[warn] GA4_PROPERTY_ID 있으나 서비스 계정 토큰 없음 → GA4 스킵')
+            log('[warn] GA4_PROPERTY_ID 있으나 서비스 계정 토큰 없음 → GA4 스킵(가점 0)')
     else:
-        log('[info] GA4_PROPERTY_ID 미설정 → GA4 호출 스킵(점수 미반영)')
+        log('[info] GA4_PROPERTY_ID 미설정 → GA4 호출 스킵(가점 0)')
 
-    items, ranked = build_items(sheet_items, score_map, weights, ext_idx)
+    items, ranked = build_items(sheet_items, score_map, weights, ext_idx, ga4_idx=ga4_idx)
     if not items:
         log('[error] 시트1에서 상품을 읽지 못했습니다.')
         return 1
@@ -1542,7 +1746,7 @@ def main():
             'brand': it['brand'],
             'name': it['name'],
             'price': it['price'],
-            'score': round(float(it['_score']), 1),
+            'score': it['_final_disp'],
             'sheet_rank': it['_O'],
             'rank_delta': delta,
             'stock_status': it['stock_status'],
@@ -1574,6 +1778,14 @@ def main():
             'blog': it['_comp']['blog'],
             'ext_total': round(it['_ext_exact'], 2),
             'v2_score': float(it['_score']),
+            'ga4_interest_index': it['_ga4_index'],
+            'ga4_bonus': it['_ga4_bonus'],
+            'final_score': it['_final'],
+            'score': it['_final_disp'],
+            'ga4_views': int((ga4_events['events'].get(no) or {}).get('views', 0)),
+            'ga4_clicks': int((ga4_events['events'].get(no) or {}).get('clicks', 0)),
+            'ga4_shares': int((ga4_events['events'].get(no) or {}).get('shares', 0)),
+            'ga4_deeplinks': int((ga4_events['events'].get(no) or {}).get('deeplinks', 0)),
             'blog_total': int(af.get('blog_total', (blog_raw or {}).get(no, 0) or 0)),
             'cafe_gift_total': int((cafe_raw or {}).get(no, 0) or 0),
             'gift_mentions_raw': round(float(gm_raw.get(no, 0.0) or 0.0), 2),
@@ -1597,7 +1809,7 @@ def main():
         'index_version': 'v2',
         'items': out_items,
         'debug': {
-            'formula': 'v2 = AI MD(60) + 외부 데이터(40: 5/5/15/15) = 층별 검색어트렌드(5) + 층별 선물 언급량(5) + 선물친화도(15) + 클린 만족도(15) · 층별 블로그 후기량은 0점(선물친화도 분모 전용)',
+            'formula': 'v2 = AI MD(60) + 외부 데이터(40: 5/5/15/15) = 층별 검색어트렌드(5) + 층별 선물 언급량(5) + 선물친화도(15) + 클린 만족도(15) · 층별 블로그 후기량은 0점(선물친화도 분모 전용) · GA4 가점 = round(min(5.0, GA4 관심도 지수(0~1) × 5.0), 2) (최대 +5.0) · 최종 종합 점수 = min(100.0, v2 점수 + GA4 가점)',
             'weights': EXT_WEIGHTS,
             'blog_gift_display': BLOG_GIFT_DISPLAY,
             'affinity': aff['meta'] if aff else None,
@@ -1615,7 +1827,8 @@ def main():
             },
             'excluded': [
                 {'sheet_no': it['sheet_no'], 'brand': it['brand'], 'name': it['name'],
-                 'v2_score': float(it['_score'])} for it in ranked[TOP_N:]
+                 'v2_score': float(it['_score']), 'ga4_bonus': it['_ga4_bonus'],
+                 'score': it['_final_disp']} for it in ranked[TOP_N:]
             ],
             'items': debug_items,
         },
@@ -1634,6 +1847,20 @@ def main():
     with open(args.out, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     log(f'[info] 저장: {args.out}')
+
+    # ── 실시간 지수 탭 자동 기록 (실패해도 [warn]만 남기고 빌드는 성공) ──────────
+    if args.sheet_json and args.score_json:
+        log('[info] 실시간 지수 탭 기록 스킵(로컬 JSON 검증 모드)')
+    else:
+        try:
+            rt_values = build_realtime_rows(ranked, debug_items, now, prev_by_img)
+            ok, msg = write_realtime_tab(SPREADSHEET_ID, REALTIME_TAB, token, rt_values)
+            if ok:
+                log(f'[info] 실시간 지수 탭 기록 완료: {len(rt_values) - 1}행 × {len(REALTIME_HEADER)}열 → {msg}')
+            else:
+                log(f'[warn] 실시간 지수 탭 기록 실패(무시하고 계속): {msg}')
+        except Exception as e:  # noqa: BLE001
+            log(f'[warn] 실시간 지수 탭 기록 실패(무시하고 계속): {type(e).__name__}: {e}')
     return 0
 
 
