@@ -1583,6 +1583,9 @@
         outline: 1px solid currentColor;
         outline-offset: 2px;
         box-shadow: none;
+        background: transparent;
+        border-color: var(--t2c-sheet-close-border);
+        color: var(--t2c-sheet-close-fg);
       }
       .t2c-modal-idx {
         margin-top: 14px;
