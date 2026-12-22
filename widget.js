@@ -586,7 +586,7 @@
         padding: 0;
         margin: 0;
         /* 카테고리 탭만 에디토리얼 세리프 — 카드 안 텍스트는 Pretendard 유지 */
-        font-family: "Libre Bodoni", "Noto Serif KR", Georgia, "AppleMyungjo", serif;
+        font-family: "Libre Bodoni", "Noto Serif KR", Georgia, "AppleMyungjo", serif !important;
         font-size: 16.5px;
         font-weight: 500;
         letter-spacing: 0.01em;
