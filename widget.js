@@ -254,13 +254,34 @@
         --t2c-info-num: #a3a39e;
         --t2c-info-row: #e5e5e1;
 
-        font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+        font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif !important;
         color: var(--t2c-text);
         background: var(--t2c-bg);
         max-width: 1160px;
         margin: 0 auto;
         box-sizing: border-box;
         -webkit-font-smoothing: antialiased;
+      }
+      /* WP 테마 전역(body, div, p, span, a, button … font-family !important) 규칙보다
+         우선하도록 일반 요소에 Pretendard를 !important로 지정. :where()로 특이도를 낮춰(0,0,1)
+         위젯 자체의 클래스 폰트 규칙(.t2c-tab·.t2c-brand·세리프 타이틀 등, 0,1,0↑)은 그대로 유지된다. */
+      :where(#t2c-gift-dept) div,
+      :where(#t2c-gift-dept) p,
+      :where(#t2c-gift-dept) span,
+      :where(#t2c-gift-dept) a,
+      :where(#t2c-gift-dept) li,
+      :where(#t2c-gift-dept) button,
+      :where(#t2c-gift-dept) h1,
+      :where(#t2c-gift-dept) h2,
+      :where(#t2c-gift-dept) h3,
+      :where(#t2c-gift-dept) h4,
+      :where(#t2c-gift-dept) h5,
+      :where(#t2c-gift-dept) h6,
+      :where(#t2c-gift-dept) strong,
+      :where(#t2c-gift-dept) b,
+      :where(#t2c-gift-dept) em,
+      :where(#t2c-gift-dept) small {
+        font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif !important;
       }
       @media (prefers-color-scheme: dark) {
         #t2c-gift-dept {
@@ -523,7 +544,7 @@
         height: 21px;
       }
       .t2c-packhead-code {
-        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif;
+        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif !important;
         font-size: 10px;
         font-weight: 500;
         letter-spacing: 0.06em;
@@ -551,7 +572,7 @@
       }
       .t2c-tear-label {
         flex: 0 0 auto;
-        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif;
+        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif !important;
         font-size: 9.5px;
         font-weight: 600;
         letter-spacing: 0.18em;
@@ -1048,7 +1069,7 @@
         border-radius: 2px;
         background: var(--t2c-delta-new-bg);
         color: var(--t2c-delta-new-fg);
-        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif;
+        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif !important;
         font-size: 9px;
         letter-spacing: 0.06em;
       }
@@ -1628,7 +1649,7 @@
         line-height: 1;
       }
       .t2c-modal-score .t2c-ov-label { font-size: 12px; font-weight: 500; color: var(--t2c-back-muted); letter-spacing: 0.02em; }
-      .t2c-modal-score .t2c-ov-num { font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--t2c-back-strong); letter-spacing: -0.02em; }
+      .t2c-modal-score .t2c-ov-num { font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif !important; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--t2c-back-strong); letter-spacing: -0.02em; }
       .t2c-modal-comment {
         margin-top: 12px;
         padding-top: 12px;
@@ -1708,14 +1729,14 @@
         line-height: 1.2;
         color: var(--t2c-ink);
       }
-      .t2c-foot-brandname {
-        font-family: "Pretendard Variable", "Pretendard", sans-serif;
+      #t2c-gift-dept .t2c-foot-brandname {
+        font-family: "Pretendard Variable", "Pretendard", sans-serif !important;
         font-size: 13px;
         font-weight: 800;
         letter-spacing: -0.01em;
       }
       .t2c-foot-label {
-        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif;
+        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif !important;
         font-size: 10.5px;
         font-weight: 600;
         letter-spacing: 0.08em;
@@ -1822,7 +1843,7 @@
       }
       .t2c-site-foot-copy {
         margin: 0;
-        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif;
+        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif !important;
         font-size: 11px;
         font-weight: 500;
         letter-spacing: 0.02em;
@@ -1831,7 +1852,7 @@
       }
       .t2c-site-foot-fee {
         margin: 0 0 0 auto;
-        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif;
+        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif !important;
         font-size: 11px;
         font-weight: 500;
         letter-spacing: 0.02em;
@@ -1929,7 +1950,7 @@
       }
       #t2c-gift-dept .t2c-info-close-x {
         display: inline-block;
-        font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif !important;
+        font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif !important;
         font-size: 15px;
         line-height: 1;
         transform: translateY(1px);
@@ -1951,7 +1972,7 @@
       #t2c-gift-dept .t2c-info-body {
         margin: 0;
         padding-top: 22px;
-        font-family: "Pretendard", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif !important;
+        font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif !important;
         font-size: 15px;
         font-weight: 400;
         line-height: 1.78;
@@ -2009,7 +2030,7 @@
       #t2c-gift-dept .t2c-info-list p {
         margin: 0;
         padding-top: 1px;
-        font-family: "Pretendard", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif !important;
+        font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif !important;
         font-size: 14px;
         font-weight: 400;
         line-height: 1.68;
