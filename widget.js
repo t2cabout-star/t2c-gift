@@ -2978,6 +2978,46 @@
     bindRunnerHover(root);
   }
 
+  /* ── SEO: CollectionPage + ItemList JSON-LD — top100.json 로드 후 <head>에 1개만 삽입 ── */
+  const JSONLD_ID = 't2c-gift-jsonld';
+  const JSONLD_PAGE_URL = 'https://text2context.com/gift/';
+  const JSONLD_NAME = '백선 백화점 | GIFT DEPT. 100';
+  const JSONLD_DESC = '백선 백화점은 생일·집들이·기념일 등 지금 건네기 좋은 선물 추천 100가지를 제안하는 큐레이팅 기프트 가이드입니다. 실제 검색량, 제품 후기, 만족도, 쇼핑 데이터를 실시간으로 읽어 반영합니다.';
+
+  function injectJsonLd(items) {
+    if (!document.head) return;
+    const list = sortByScore(items).map((item, i) => {
+      const li = {
+        '@type': 'ListItem',
+        position: i + 1,
+        name: [item.brand, item.name].filter(Boolean).join(' ').trim(),
+      };
+      if (item.url) li.url = item.url;
+      return li;
+    });
+    const data = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      '@id': `${JSONLD_PAGE_URL}#collection`,
+      url: JSONLD_PAGE_URL,
+      name: JSONLD_NAME,
+      description: JSONLD_DESC,
+      inLanguage: 'ko-KR',
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: list.length,
+        itemListOrder: 'https://schema.org/ItemListOrderDescending',
+        itemListElement: list,
+      },
+    };
+    document.querySelectorAll(`#${JSONLD_ID}`).forEach(el => el.remove());
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = JSONLD_ID;
+    script.textContent = JSON.stringify(data);
+    document.head.appendChild(script);
+  }
+
   fetch(`${baseUrl}/top100.json?t=${Date.now()}`)
     .then(res => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -2985,6 +3025,7 @@
     })
     .then(data => {
       allItems = Array.isArray(data.items) ? data.items : [];
+      injectJsonLd(allItems);
       render(data.updated_at || data.updatedAt || '', { intro: true });
     })
     .catch(() => {
