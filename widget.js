@@ -9,7 +9,7 @@
   const RUNNER_SUB_HTML = '백선 백화점은 지금 건네기 좋은 선물 <strong>100가지</strong>를 제안합니다.';
   const FOOTER_ABOUT = '백선 백화점은 지금 건네기 좋은 선물 100가지를 제안하는 큐레이팅 기프트 가이드입니다. 모든 선물은 받는 이의 일상과 주는 이의 마음을 먼저 살피는 엄격한 기준으로 큐레이팅합니다. 제품의 실제 검색량, 제품 후기, 만족도, 쇼핑 등의 데이터를 실시간으로 읽어, 지금 가장 적합한 선물을 제안합니다. 선물로서의 매력과 시장 반응에 기반한 백선 지수를 통해 늘 새로운 100가지의 선물 리스트를 만나보세요.';
   const FOOTER_FEE = '일부 링크를 통해 구매하면 제휴 포인트를 받습니다.';
-  /* 백선 지수 정의 — 툴팁과 '백선 지수 안내' 모달이 공유 */
+  /* 백선 지수 정의 — 툴팁과 '백선 지수' 모달이 공유 */
   const INDEX_TOOLTIP_TEXT = '백선 지수는 선물로서의 매력과 시장 반응에 기반한 수치입니다. 제품의 실제 검색량, 제품 후기, 만족도, 쇼핑 등의 데이터를 실시간으로 읽어 반영합니다.';
   /* 푸터 '안내' 3개 + 클릭 모달 (v6.1 문구 고도화) */
   const FOOTER_INFO = {
@@ -24,7 +24,7 @@
     },
     index: {
       title: '백선 지수',
-      body: INDEX_TOOLTIP_TEXT + ' 이 지수를 통해 늘 새로운 100가지의 선물을 선보이며, 카드 뒷면에서 각 선물의 설명과 팁을 확인할 수 있습니다.',
+      body: INDEX_TOOLTIP_TEXT,
     },
     affiliate: {
       title: '운영 안내',
@@ -2099,7 +2099,7 @@
     if (opts && opts.decorative) {
       return '<span class="t2c-info-btn" aria-hidden="true">ⓘ</span>';
     }
-    return '<button type="button" class="t2c-info-btn" aria-label="백선 지수 안내" aria-expanded="false" aria-describedby="t2c-index-tooltip">ⓘ</button>';
+    return '<button type="button" class="t2c-info-btn" aria-label="백선 지수" aria-expanded="false" aria-describedby="t2c-index-tooltip">ⓘ</button>';
   }
 
   const FLOOR_LABEL = { '1F': '1F Daily', '2F': '2F Story', '3F': '3F Moment' };
