@@ -9,6 +9,7 @@
   const RUNNER_SUB_HTML = '백선 백화점은 지금 건네기 좋은 선물 <br class="t2c-mo-br">100가지를 제안합니다.';
   const FOOTER_ABOUT = '백선 백화점은 지금 건네기 좋은 선물 100가지를 제안하는 큐레이팅 기프트 가이드입니다. 모든 선물은 받는 이의 일상과 주는 이의 마음을 먼저 살피는 엄격한 기준으로 큐레이팅합니다. 제품의 실제 검색량, 제품 후기, 만족도, 쇼핑 등의 데이터를 실시간으로 읽어, 지금 가장 적합한 선물을 제안합니다. 선물로서의 매력과 시장 반응에 기반한 백선 지수를 통해 늘 새로운 100가지의 선물 리스트를 만나보세요.';
   const FOOTER_FEE = '일부 링크는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를, 오늘의집·29CM는 제휴 포인트를 제공받습니다.';
+  const FOOTER_CONTACT_EMAIL = 't2c.about@gmail.com';
   /* 백선 지수 정의 — 툴팁과 '백선 지수' 모달이 공유 */
   const INDEX_TOOLTIP_TEXT = '백선 지수는 선물로서의 매력과 시장 반응에 기반한 수치입니다. 제품의 실제 검색량, 제품 후기, 만족도, 쇼핑 등의 데이터를 실시간으로 읽어 반영합니다.';
   /* 푸터 '안내' 3개 + 클릭 모달 (v6.1 문구 고도화) */
@@ -1024,7 +1025,8 @@
         .t2c-img-wrap img,
         .t2c-front-name,
         .t2c-foot-floor,
-        .t2c-foot-info {
+        .t2c-foot-info,
+        .t2c-foot-contact {
           transition: none !important;
         }
         .t2c-card:hover .t2c-img-wrap { clip-path: none; }
@@ -1779,7 +1781,8 @@
         gap: 9px;
       }
       .t2c-foot-floor,
-      .t2c-foot-info {
+      .t2c-foot-info,
+      .t2c-foot-contact {
         display: inline-flex;
         flex-direction: column;
         align-items: flex-start;
@@ -1799,12 +1802,14 @@
         line-height: 1.35;
         color: var(--t2c-mut);
         text-align: left;
+        text-decoration: none;
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
         transition: color 0.2s var(--t2c-ease);
       }
       .t2c-foot-floor:hover,
-      .t2c-foot-info:hover {
+      .t2c-foot-info:hover,
+      .t2c-foot-contact:hover {
         color: var(--t2c-ink);
         background: transparent;
         text-decoration: underline;
@@ -1812,15 +1817,30 @@
         text-decoration-thickness: 1px;
       }
       .t2c-foot-floor:focus:not(:focus-visible),
-      .t2c-foot-info:focus:not(:focus-visible) {
+      .t2c-foot-info:focus:not(:focus-visible),
+      .t2c-foot-contact:focus:not(:focus-visible) {
         outline: none;
         box-shadow: none;
       }
       .t2c-foot-floor:focus-visible,
-      .t2c-foot-info:focus-visible {
+      .t2c-foot-info:focus-visible,
+      .t2c-foot-contact:focus-visible {
         outline: 1px solid var(--t2c-focus-ring);
         outline-offset: 3px;
         box-shadow: none;
+      }
+      /* 안내 4번째 줄 — 문의 메일 (mailto 링크, '안내' 모달 버튼들과 같은 톤) */
+      .t2c-foot-contact-name { display: block; color: inherit; }
+      .t2c-foot-contact-mail {
+        display: block;
+        font-family: "Space Grotesk", "Pretendard Variable", "Pretendard", sans-serif !important;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        line-height: 1.35;
+        color: inherit;
+        opacity: 0.85;
+        word-break: break-all;
       }
       /* 푸터 플로어 가이드 4줄은 현재 층과 무관하게 완전히 균일한 굵기·색 (볼드 강조 없음) */
       .t2c-foot-floor[aria-pressed="true"] {
@@ -2152,6 +2172,7 @@
         .t2c-site-foot-bottom { margin-top: 20px; padding-top: 16px; gap: 4px 16px; }
         .t2c-site-foot-copy { font-size: 10px; }
         .t2c-site-foot-fee { margin-left: 0; font-size: 10px; text-align: left; }
+        .t2c-foot-contact-mail { font-size: 10px; }
       }
       /* 모션 최소화 대응: 진입 모션 정지, 카드 항상 표시 */
       @media (prefers-reduced-motion: reduce) {
@@ -2586,6 +2607,7 @@
             <p class="t2c-foot-label">안내</p>
             <ul class="t2c-foot-list">
               ${FOOTER_INFO_KEYS.map(k => `<li><button type="button" class="t2c-foot-info" data-info="${k}">${esc(FOOTER_INFO[k].title)}</button></li>`).join('')}
+              <li><a class="t2c-foot-contact" href="mailto:${FOOTER_CONTACT_EMAIL}" aria-label="이메일 문의 ${FOOTER_CONTACT_EMAIL}"><span class="t2c-foot-contact-name">문의</span><span class="t2c-foot-contact-mail">${FOOTER_CONTACT_EMAIL}</span></a></li>
             </ul>
           </div>
         </div>
