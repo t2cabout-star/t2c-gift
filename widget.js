@@ -30,12 +30,10 @@
     index: {
       title: '백선 지수 안내',
       body: INDEX_TOOLTIP_TEXT + ' 이 지수를 기준으로 상위 100가지 선물만 목록에 오르며, 카드 뒷면에서 각 선물의 설명과 팁을 확인할 수 있습니다.',
-      note: 'BAEKSEON INDEX · 실시간 반영',
     },
     affiliate: {
       title: '운영 안내',
       body: '백선 백화점의 선물 카드는 오늘의집, 29CM 등 외부 판매처로 연결됩니다. 가격·재고·판매 상태는 각 판매처 사정에 따라 달라질 수 있습니다.',
-      note: 'OHOUSE · 29CM',
     },
   };
   const FOOTER_INFO_KEYS = ['about', 'criteria', 'index', 'affiliate'];
@@ -2160,7 +2158,11 @@
         bodyEl.textContent = info.body || '';
       }
     }
-    if (noteEl) noteEl.textContent = info.note || '';
+    if (noteEl) {
+      const noteText = info.note || '';
+      noteEl.textContent = noteText;
+      noteEl.style.display = noteText ? '' : 'none';
+    }
     infoLastFocused = triggerEl || document.activeElement;
     if (infoPrevOverflow === null) infoPrevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
