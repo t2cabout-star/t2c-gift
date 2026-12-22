@@ -34,8 +34,8 @@
     },
     affiliate: {
       title: '운영 안내',
-      body: '백선 백화점의 선물 카드는 오늘의집, 29CM 등 외부 판매처로 연결됩니다. 가격·재고·판매 상태는 각 판매처 사정에 따라 달라질 수 있으며, 목록과 백선 지수는 실시간으로 반영됩니다.',
-      note: 'OHOUSE · 29CM · 실시간 반영',
+      body: '백선 백화점의 선물 카드는 오늘의집, 29CM 등 외부 판매처로 연결됩니다. 가격·재고·판매 상태는 각 판매처 사정에 따라 달라질 수 있습니다.',
+      note: 'OHOUSE · 29CM',
     },
   };
   const FOOTER_INFO_KEYS = ['about', 'criteria', 'index', 'affiliate'];
