@@ -1,26 +1,27 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""T2C 선물 백화점 — 구글 시트(`시트1` + `평가 채점표`) → top100.json 자동 동기화 (T2C 지수 v2 · LIVE).
+"""T2C 선물 백화점 — 구글 시트(`시트1` + `평가 채점표`) → top100.json 자동 동기화 (백선 지수 v3 · LIVE).
 
 동작 개요
   1) 시트 읽기
      - GOOGLE_SHEETS_CREDENTIALS_JSON(서비스 계정)이 있으면 Sheets API로 읽기
      - 없거나 실패하면 공개 시트 CSV export(gviz)로 fallback (시트가 '링크가 있는 모든 사용자 보기'일 때)
      - 로컬 검증용: --sheet-json / --score-json 파일로 대체 가능
-  2) 점수 계산 — T2C 지수 v2 (100점) = AI MD(60) + 외부 데이터(40)
-     - AI MD 60점: 완성도(C6)·선물의 매력(D6)·수령 안전성(E6)·가격 납득도(F6) 가중치(채점표 6행에서 읽음)
-       · 가격 납득도(H열)가 비어 있으면 앞 세 항목만으로 60점 만점 환산
+  2) 점수 계산 — 백선 지수 v3 (100점) = AI MD(40) + 외부 데이터(48) + GA4 참여도(12)
+     - AI MD 40점: 완성도(C6)·선물의 매력(D6)·수령 안전성(E6)·가격 납득도(F6) 가중치(채점표 6행에서 읽음 · 10/10/10/10)
+       · 가격 납득도(H열)가 비어 있으면 앞 세 항목만으로 G6(40) 만점 환산
        · 품절(시트1 K열 '현재 (일시)품절/판매정지')은 -1.5점
-     - 외부 데이터 40점 — NAVER API HUB 실측 (추가 키·비용 0원, 공통 헤더 X-NCP-APIGW-API-KEY-ID / API-KEY)
-       · 배점 5 / 5 / 15 / 15 = 40점 (층별 블로그 후기량은 0점 · 선물친화도 분모 전용)
-       1) 층별 검색어트렌드 5점: POST /search-trend/v1/search · 일 1회 캐시 data/datalab_cache.json (24h)
+       · C6:F6 합이 40이 아니면 AI 소계를 40점 기준으로 비례 환산(이중 스케일링 방지)
+     - 외부 데이터 48점 — NAVER API HUB 실측 (추가 키·비용 0원, 공통 헤더 X-NCP-APIGW-API-KEY-ID / API-KEY)
+       · 배점 6 / 6 / 14 / 15 / 7(모멘텀) = 48점 (층별 블로그 후기량은 0점 · 선물친화도 분모 전용)
+       1) 층별 검색어트렌드 6점: POST /search-trend/v1/search · 일 1회 캐시 data/datalab_cache.json (24h)
           · 401/403/404면 기존 openapi.naver.com/v1/datalab/search로 1회 fallback
           · 같은 층(1F Daily / 2F Story / 3F Moment) 안에서만 0.5·midrank + 0.5·log1p 정규화
-       2) 층별 선물 언급량 5점: 매시 캐시
+       2) 층별 선물 언급량 6점: 매시 캐시
           = 카페 선물 글 수(GET /search/v1/cafearticle "{브랜드 제품명} 선물" total, data/cafe_cache.json)
             + 블로그 선물 클린 추정 수(blog_gift_total × 클린 표본 비율, data/blog_gift_cache.json)
           · 같은 층 안에서 정규화
-       3) 선물친화도 15점: 베이즈 스무딩 비율 → 101개 전체 0..1 정규화
+       3) 선물친화도 14점: 베이즈 스무딩 비율 → 전체 품목 0..1 정규화
           · raw = 카페 선물 글 수 + 블로그 선물 클린 추정 수
           · gift_mentions_capped = min(raw, blog_total)  (100% 초과 비율 방지)
           · p0 = Σ capped ÷ Σ blog_total (blog_total >= 30 품목) → 0.05~0.5로 clip · m = AFFINITY_M(50)
@@ -29,24 +30,30 @@
           · title+description(HTML 태그 제거)에서 광고/협찬(AD_FILTER_RE)·추천 모음글(LISTICLE_FILTER_RE) 제외
           · 클린 게시물에서 긍정(POS_RE)·부정(NEG_RE) 키워드 — 게시물당 최대 1회
           · raw_rate = (pos + α) / (pos + neg + α + β), α+β=6, α/(α+β)=전체 클린 표본 경험적 평균
-          · 완만한 상대점수화: scaled = 0.45 + 0.55 × pct (101개 만족도 midrank 백분위) → ×15점 = 6.8~15.0점
-       5) 층별 블로그 후기량 0점 (점수 미반영 · 선물친화도 분모 전용):
+          · 완만한 상대점수화: scaled = 0.45 + 0.55 × pct (전체 품목 만족도 midrank 백분위) → ×15점 = 6.8~15.0점
+       5) 24h 언급 모멘텀 7점 (신설): Δ24h = max(0, blog_gift_clean_est_now − blog_gift_clean_est_24h_ago)
+          · data/history_cache.json (48h 롤링 · 최대 24스냅샷 · ts + 품목별 [blog_gift_clean, ga4_e7d, mom_score])
+          · 20~28h 전 스냅샷 중 now−24h에 가장 가까운 것과 비교 · 없거나 API 실패면 직전 mom_score carry-forward
+          · mom_score = 7 × min(1, ln(1+Δ24h) / ln(1+max(10, P95(Δ24h))))  (P95 = 상위 5% 경계값)
+       6) 층별 블로그 후기량 0점 (점수 미반영 · 선물친화도 분모 전용):
           GET /search/v1/blog "{브랜드 제품명}" total (data/blog_cache.json, 50분 TTL) → blog_total
           · blog_idx(층별 정규화)는 debug 참고용으로만 계산
        · 참고 지표(점수 미반영): 쇼핑인사이트(일 1회 캐시)·SearchAd(주 1회 캐시)는 계속 수집·기록만
        · 실패한 항목은 검색어트렌드 지수로 비례 대체, 키 없음/전부 실패면 채점표 임시 외부 점수(J열/K열) 유지
-       · 무료 한도: 101품목 × 3검색(blog·cafe·blog 선물) × 24회 = 7,272회/일 (검색 API 25,000회/일의 29%)
+       · 무료 한도: 품목 수 × 3검색(blog·cafe·blog 선물) × 24회 (검색 API 25,000회/일의 약 1/3)
   3) 출력
      - top100.json: score 내림차순(동점은 타이브레이커 N), 이전 커밋 대비 rank_delta,
        updated_at KST, comment=시트1 P열, tip=시트1 O열, url=시트1 L열, floor=1F/2F/3F
-     - GA4 가점(런칭 초기 안전 가점): ga4_bonus = round(min(5.0, GA4 관심도 지수(0~1) × 5.0), 2) → 최대 +5.0점
-       · 최종 종합 점수 score = min(100.0, v2 점수 + ga4_bonus) (표시·정렬 half-up 1자리)
-       · GA4 API 실패/미설정 → ga4_bonus 0.0 · 품목별 7일 이벤트는 customEvent:gift_id 맞춤 측정기준 등록 시 채워짐
+     - GA4 참여도 12점 (품목별 7일 gift_* 이벤트 · customEvent:gift_id):
+       · E = 1.0·gift_view + 2.5·gift_deeplink_view + 3.0·gift_click + 4.0·gift_share
+       · ga4_score = 12 × min(1, ln(1+E+4.0) / ln(1+max(45.0, P95(E))+4.0))  (P95 = 상위 5% 경계값)
+       · global_share(전 품목 동일 가점) 제거 · 데이터 0건 품목은 바닥 4.94점(41%) · API 실패/미설정 → 전 품목 바닥값(순위 영향 0)
+       · 최종 종합 점수 score = AI MD(40) + 외부 데이터(48) + GA4 참여도(12) = 100 (표시·정렬 half-up 1자리)
      - 실시간 지수 탭(SPREADSHEET_ID) 자동 기록: 헤더 + 전체 순위(노출 100 + 제외 후보)
-       + GA4 열(gift_view·gift_click·gift_share·gift_deeplink_view·GA4 관심도 지수·GA4 가점) + 기준 시각
+       + v3 구성 열(24h 언급 모멘텀 7 · 외부 합계 48 · GA4 참여도 12 · Δ24h · mom_score) + 기준 시각
        · 서비스 계정에 시트 편집 권한이 없으면 [warn]만 남기고 빌드는 계속(파이프라인 안 깨짐)
      - 영구 규칙: 점수 내림차순 상위 TOP_N(100)개만 노출 (그 아래는 제외)
-     - 최상위 debug 블록: 배점·p0·m·α·β·필터 정규식 + 101품목별 구성점수·광고·추천모음글 제외 수·클린 표본·만족도% (감사용 — top100-debug.json 으로 분리 저장, 공개 top100.json 에는 미포함)
+     - 최상위 debug 블록: 배점·p0·m·α·β·필터 정규식 + 전체 품목별 구성점수·모멘텀·GA4 E·광고·추천모음글 제외 수·클린 표본·만족도% (감사용 — top100-debug.json 으로 분리 저장, 공개 top100.json 에는 미포함)
      - --dry-run: 파일을 쓰지 않고 현재 top100.json과 필드별 일치 리포트만 출력
 """
 import argparse
@@ -88,24 +95,39 @@ FLOOR_DESC = {
 }
 LLMS_INTRO = '데이터를 기반으로 지금 건네기 좋은 선물 100가지를 실시간으로 제안하는 선물 인덱스. (https://text2context.com/gift/)'
 LLMS_INDEX_DESC = ('백선 지수는 선물로서의 매력과 시장 반응에 기반한 수치입니다. '
-                   'AI MD 60점(물건 완성도·선물의 매력·수령 안전성·가격 납득도) + '
-                   '외부 데이터 40점(검색어 트렌드·선물 언급량·선물친화도·클린 만족도) + '
-                   'GA4 실시간 가점(최대 5점)으로 계산하며, 점수 상위 100개만 노출합니다.')
+                   'AI MD 40점(물건 완성도·선물의 매력·수령 안전성·가격 납득도) + '
+                   '외부 데이터 48점(검색어 트렌드·선물 언급량·선물친화도·클린 만족도·최근 24시간 언급 모멘텀) + '
+                   'GA4 참여도 12점(품목별 7일 조회·딥링크·클릭·공유)으로 계산하며, 점수 상위 100개만 노출합니다.')
 
-# NAVER API HUB 4종 실측 (외부 데이터 40점 승인 공식)
+# NAVER API HUB 4종 실측 (외부 데이터 48점 승인 공식)
 NAVER_HUB_BASE = 'https://naverapihub.apigw.ntruss.com'
 NAVER_HUB_SEARCH_URLS = {
     'blog': NAVER_HUB_BASE + '/search/v1/blog',
     'cafearticle': NAVER_HUB_BASE + '/search/v1/cafearticle',
 }
 NAVER_HUB_SHOPPING_URL = NAVER_HUB_BASE + '/shopping/v1/categories'
-# T2C 지수 v2 외부 데이터 40점 배점 (5 / 5 / 15 / 15 = 40 · blog는 선물친화도 분모 전용 0점)
-EXT_WEIGHTS = {'trend': 5, 'gift_mentions': 5, 'affinity': 15, 'satisfaction': 15, 'blog': 0}
-EXT_SCORED_KEYS = tuple(k for k, w in EXT_WEIGHTS.items() if w > 0)  # 점수 반영 4개 항목
+# 백선 지수 v3 외부 데이터 48점 배점 (6 / 6 / 14 / 15 + 모멘텀 7 = 48 · blog는 선물친화도 분모 전용 0점)
+EXT_WEIGHTS = {'trend': 6, 'gift_mentions': 6, 'affinity': 14, 'satisfaction': 15, 'blog': 0}
+EXT_SCORED_KEYS = tuple(k for k, w in EXT_WEIGHTS.items() if w > 0)  # 점수 반영 4개 항목 (모멘텀은 별도 MOMENTUM_WEIGHT)
+MOMENTUM_WEIGHT = 7.0             # 24h 언급 모멘텀 (신설) — 외부 데이터 48점의 한 항목
+GA4_WEIGHT = 12.0                 # 품목별 7일 GA4 참여도
+AI_MD_WEIGHT = Decimal(40)        # AI MD 합계 기준 (채점표 C6:F6 합 · 이중 스케일링 방지용)
 SEARCH_CACHE_TTL = 50 * 60        # 블로그·카페·블로그 선물 표본: 매시 정각 실행마다 새로 조회되도록 50분
 SHOPPING_CACHE_TTL = 24 * 3600    # 쇼핑인사이트: 일 1회
 
-# T2C 지수 v2 파라미터 (코드·README_SYNC.md·top100-debug.json debug 블록에 동일 기록)
+# 백선 지수 v3 파라미터 — 24h 언급 모멘텀 · history_cache.json
+HISTORY_CACHE_NAME = 'history_cache.json'
+HISTORY_WINDOW_HOURS = 48         # 롤링 보관 48시간
+HISTORY_MAX_SNAPSHOTS = 24        # 2시간 간격 24스냅샷
+MOM_MATCH_MIN_HOURS = 20.0        # 24h 전 스냅샷 허용 창 (20~28h)
+MOM_MATCH_MAX_HOURS = 28.0
+MOM_P95_FLOOR = 10.0              # 모멘텀 분모 하한 max(10, P95(Δ24h))
+# 백선 지수 v3 파라미터 — GA4 품목별 7일 참여도
+GA4_EVENT_WEIGHTS = {'views': 1.0, 'deeplinks': 2.5, 'clicks': 3.0, 'shares': 4.0}
+GA4_PRIOR = 4.0                   # E + 4.0
+GA4_DENOM_FLOOR = 45.0            # GA4 분모 하한 max(45, P95(E))
+
+# 백선 지수 v3 파라미터 (코드·README_SYNC.md·top100-debug.json debug 블록에 동일 기록)
 BLOG_GIFT_DISPLAY = 100           # "{브랜드 제품명} 선물" 블로그 표본 크기 (display=100, sort=sim · 1품목 1회 호출)
 AFFINITY_PRIOR_MIN_BLOG = 30      # 선물친화도 사전확률 p0 산정 대상: blog_total >= 30
 AFFINITY_PRIOR_CLIP = (0.05, 0.5) # p0 클리핑 범위
@@ -150,18 +172,14 @@ GA4_SCOPE = 'https://www.googleapis.com/auth/analytics.readonly'
 REALTIME_TAB = os.environ.get('T2C_GIFT_REALTIME_TAB', '실시간 지수')
 REALTIME_HEADER = [
     '순위', '노출', '순위 변동', 'No.', '층', '브랜드', '제품명', '정가',
-    'AI MD (60)', '층별 검색어트렌드 (5)', '층별 선물 언급량 (5)', '선물친화도 (15)', '클린 만족도 (15)',
-    '외부 합계 (40)', 'v2 점수 (100)',
-    'gift_view', 'gift_click', 'gift_share', 'gift_deeplink_view',
-    'GA4 관심도 지수 (0~1)', 'GA4 가점 (0~5)', '종합 점수 (100)',
+    'AI MD (40)', '층별 검색어트렌드 (6)', '층별 선물 언급량 (6)', '선물친화도 (14)', '클린 만족도 (15)',
+    '24h 언급 모멘텀 (7)', '외부 합계 (48)', 'GA4 참여도 (12)', '종합 점수 (100)',
+    'gift_view', 'gift_click', 'gift_share', 'gift_deeplink_view', 'GA4 E (7일 가중합)',
+    'Δ24h (블로그 선물 클린 추정)', 'mom_score',
     '블로그 글 수', '카페 선물 글 수', '블로그 선물 글 수', '블로그 선물 클린 추정',
     '광고 제외 수', '클린 표본 수', '만족도 % (긍/부)', '선물친화 비율 % (raw)', '기준 시각',
 ]
-
-# GA4 반영 (런칭 초기 안전 가점) — GA4 관심도 지수(0~1) × 5.0 = 최대 +5.0점, 종합 점수 100 상한
-GA4_BONUS_WEIGHT = 5.0
-GA4_BONUS_MAX = 5.0
-GA4_SCORE_CAP = 100.0
+SCORE_CAP = 100.0  # 6항목 합 = 100 (상한은 무해한 안전장치)
 
 
 # ────────────────────────────── 공통 유틸 ──────────────────────────────
@@ -325,44 +343,6 @@ def _cache_save(path, obj):
         json.dump(obj, f, ensure_ascii=False, indent=1)
 
 
-def ga4_interest(items, token, property_id, item_clicks=None):
-    """GA4 Realtime (최근 30분) + 품목별 클릭(7일 누적) → {sheet_no: index 0..1} / 실패·미설정이면 None.
-
-    · global_share = (페이지뷰 + 3 × gift_* 4종 이벤트·아웃바운드 클릭) → log1p(200)로 0..1 정규화
-      (Realtime API는 event-scoped 맞춤 측정기준을 지원하지 않아 품목별 실시간 분해는 불가)
-    · click_share  = 품목별 gift_click 수(GA4 품목별 7일 집계가 있을 때만) → log1p(10)로 0..1 정규화
-    · index = 0.5·global_share + 0.5·click_share — 품목별 클릭이 아직 없으면 전 품목 동일값(안전한 초기 가점)
-    """
-    if not (token and property_id):
-        return None
-    try:
-        base = f'https://analyticsdata.googleapis.com/v1beta/properties/{property_id}:runRealtimeReport'
-        hdr = {'Authorization': f'Bearer {token}', 'Content-Type': 'application/json'}
-        body1 = {'metrics': [{'name': 'eventCount'}], 'dimensions': [{'name': 'eventName'}]}
-        r1 = http_json(base, 'POST', hdr, json.dumps(body1).encode())
-        views = 0.0
-        engage = 0.0
-        for row in r1.get('rows', []):
-            name = row['dimensionValues'][0]['value']
-            val = float(row['metricValues'][0]['value'])
-            if name in ('page_view', 'screen_view'):
-                views += val
-            elif name in ('gift_view', 'gift_click', 'gift_share', 'gift_deeplink_view',
-                          'click', 'outbound_click', 't2c_detail_click'):
-                engage += val
-        item_clicks = item_clicks or {}
-        global_share = min(1.0, math.log1p(views + 3.0 * engage) / math.log1p(200.0))
-        out = {}
-        for it in items:
-            c = float(item_clicks.get(it['sheet_no'], 0.0) or 0.0)
-            click_share = min(1.0, math.log1p(c) / math.log1p(10.0)) if c > 0 else 0.0
-            out[it['sheet_no']] = round(0.5 * global_share + 0.5 * click_share, 4)
-        return out
-    except Exception as e:  # noqa: BLE001
-        log(f'[warn] GA4 Realtime 조회 실패 → GA4 관심도 지수 없음: {e}')
-        return None
-
-
 GA4_EVENTS = ('gift_view', 'gift_click', 'gift_share', 'gift_deeplink_view')
 GA4_EVENT_FIELDS = {'gift_view': 'views', 'gift_click': 'clicks',
                     'gift_share': 'shares', 'gift_deeplink_view': 'deeplinks'}
@@ -513,6 +493,203 @@ def ga4_item_events(property_id, token, items, days=7):
         out['meta']['error'] = str(e)
         log(f'[warn] GA4 품목별(gift_id) runReport 호출 실패: {e}')
     return out
+
+
+# ────────────────────── 백선 지수 v3: P95 · GA4 참여도 · 24h 모멘텀 ──────────────────────
+def _p95(values):
+    """P95 — 정렬 후 상위 5% 경계값 (n개면 ceil(0.95·n)번째 값 · 0 포함 전체 기준).
+
+    116개면 상위 6번째 값(인덱스 110). GA4 E·Δ24h 정규화 분모의 클리핑에 쓴다.
+    """
+    v = sorted(float(x) for x in values)
+    n = len(v)
+    if n == 0:
+        return 0.0
+    k = max(0, min(n - 1, int(math.ceil(0.95 * n)) - 1))
+    return v[k]
+
+
+def ga4_event_value(ev):
+    """품목별 7일 GA4 이벤트 dict → 가중합 E = 1.0·view + 2.5·deeplink + 3.0·click + 4.0·share."""
+    ev = ev or {}
+    return (GA4_EVENT_WEIGHTS['views'] * float(ev.get('views', 0) or 0)
+            + GA4_EVENT_WEIGHTS['deeplinks'] * float(ev.get('deeplinks', 0) or 0)
+            + GA4_EVENT_WEIGHTS['clicks'] * float(ev.get('clicks', 0) or 0)
+            + GA4_EVENT_WEIGHTS['shares'] * float(ev.get('shares', 0) or 0))
+
+
+def ga4_item_score(scored_items, ga4_events):
+    """백선 지수 v3 — GA4 품목별 7일 참여도(12점) → (index {no: 0..1}, meta).
+
+    E = 1.0·gift_view + 2.5·gift_deeplink_view + 3.0·gift_click + 4.0·gift_share
+    index = min(1.0, ln(1 + E + 4.0) / ln(1 + max(45.0, P95(E)) + 4.0))   → ×12점
+    · 입력: ga4_item_events()의 events {sheet_no: {views, clicks, shares, deeplinks}} (7일, customEvent:gift_id)
+    · E=0 인 품목도 ln(5)/ln(49)=0.4117 → 바닥 4.94점(41%). 데이터가 없어 전 품목이 같으면 순위 영향 0.
+    · global_share(전 품목 동일 가점)는 v3에서 제거 — 품목별 참여도만 반영.
+    """
+    events = (ga4_events or {}).get('events') or {}
+    e_map = {it['sheet_no']: ga4_event_value(events.get(it['sheet_no'])) for it in scored_items}
+    p95 = _p95(list(e_map.values()))
+    denom = math.log(1.0 + max(GA4_DENOM_FLOOR, p95) + GA4_PRIOR)
+    idx = {no: (min(1.0, math.log(1.0 + e + GA4_PRIOR) / denom) if denom > 0 else 0.0)
+           for no, e in e_map.items()}
+    meta = {'weight': GA4_WEIGHT, 'event_weights': dict(GA4_EVENT_WEIGHTS),
+            'prior': GA4_PRIOR, 'denom_floor': GA4_DENOM_FLOOR,
+            'p95_E': round(p95, 4), 'denom': round(denom, 6),
+            'items': len(e_map), 'nonzero': sum(1 for v in e_map.values() if v > 0),
+            'total_E': round(sum(e_map.values()), 2),
+            'formula': 'ga4_score = 12 × min(1, ln(1+E+4.0) / ln(1+max(45.0, P95(E))+4.0)) · '
+                       'E = 1.0·view + 2.5·deeplink + 3.0·click + 4.0·share'}
+    return idx, meta
+
+
+def history_cache_load():
+    """data/history_cache.json → {'version', 'updated_at', 'snapshots': [{ts, items}]} (없으면 빈 스냅샷)."""
+    path = os.path.join(CACHE_DIR, HISTORY_CACHE_NAME)
+    try:
+        obj = json.load(open(path, encoding='utf-8'))
+        snaps = obj.get('snapshots')
+        if isinstance(snaps, list):
+            return {'version': 1, 'updated_at': obj.get('updated_at'), 'snapshots': snaps}
+    except Exception:  # noqa: BLE001
+        pass
+    return {'version': 1, 'updated_at': None, 'snapshots': []}
+
+
+def _snap_ts(snap):
+    try:
+        t = dt.datetime.fromisoformat(str((snap or {}).get('ts')))
+        return t if t.tzinfo is not None else t.replace(tzinfo=KST)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def history_cache_save(history):
+    """history_cache.json 저장 — 들여쓰기 없이(100KB 미만 유지) UTF-8."""
+    path = os.path.join(CACHE_DIR, HISTORY_CACHE_NAME)
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(history, f, ensure_ascii=False, separators=(',', ':'))
+    return path
+
+
+def compute_momentum(scored_items, bg_raw, history, now_dt):
+    """백선 지수 v3 — 24h 언급 모멘텀(7점) → (index {no: 0..1}, meta).
+
+    Δ24h      = max(0, blog_gift_clean_est_now − blog_gift_clean_est_24h_ago)
+    mom_score = 7 × min(1, ln(1 + Δ24h) / ln(1 + max(10, P95(Δ24h))))
+    · 24h 전 값: history 스냅샷 중 20~28시간 전 것 가운데 now−24h에 가장 가까운 스냅샷
+    · 매칭 스냅샷이 없거나(초기)·블로그 선물 표본 API 실패(bg_raw=None) → 직전 mom_score carry-forward (없으면 0)
+    · P95(Δ24h) = 채점 대상 품목 전체의 Δ24h(0 포함) 중 상위 5% 경계값
+    반환: (mom_index, meta)  · mom_index × MOMENTUM_WEIGHT = mom_score
+    meta['delta24h'] = {str(no): Δ24h}(carry 항목은 키 없음), meta['carried_items'] = [no...]
+    """
+    snaps = []
+    for s in (history or {}).get('snapshots', []):
+        t = _snap_ts(s)
+        if t is not None:
+            snaps.append((t, s))
+    snaps.sort(key=lambda x: x[0])
+
+    # 직전 mom_score (carry-forward) — 최신 스냅샷부터 첫 값
+    last_mom = {}
+    for _, s in reversed(snaps):
+        for no_s, v in (s.get('items') or {}).items():
+            try:
+                no = int(no_s)
+            except Exception:  # noqa: BLE001
+                continue
+            if no in last_mom:
+                continue
+            if isinstance(v, (list, tuple)) and len(v) > 2 and v[2] is not None:
+                try:
+                    last_mom[no] = float(v[2])
+                except Exception:  # noqa: BLE001
+                    pass
+
+    # 24h 전 매칭 스냅샷 (20~28h 창 → now−24h에 가장 가까운 것)
+    best = None
+    best_gap = None
+    for t, s in snaps:
+        gap_h = (now_dt - t).total_seconds() / 3600.0
+        if MOM_MATCH_MIN_HOURS <= gap_h <= MOM_MATCH_MAX_HOURS:
+            d = abs(gap_h - 24.0)
+            if best_gap is None or d < best_gap:
+                best, best_gap = (t, s, gap_h), d
+
+    cur_bge = {}
+    if bg_raw is not None:
+        for it in scored_items:
+            v = bg_raw.get(it['sheet_no'])
+            if v is not None:
+                try:
+                    cur_bge[it['sheet_no']] = float(v.get('blog_gift_clean_est', 0.0) or 0.0)
+                except Exception:  # noqa: BLE001
+                    pass
+
+    deltas, carried = {}, []
+    for it in scored_items:
+        no = it['sheet_no']
+        ok = False
+        if best is not None and no in cur_bge:
+            old_v = (best[1].get('items') or {}).get(str(no))
+            if isinstance(old_v, (list, tuple)) and len(old_v) > 0 and old_v[0] is not None:
+                try:
+                    deltas[no] = max(0.0, cur_bge[no] - float(old_v[0]))
+                    ok = True
+                except Exception:  # noqa: BLE001
+                    ok = False
+        if not ok:
+            carried.append(no)
+
+    p95 = _p95([deltas.get(it['sheet_no'], 0.0) for it in scored_items])
+    denom = math.log1p(max(MOM_P95_FLOOR, p95))
+    idx = {}
+    for it in scored_items:
+        no = it['sheet_no']
+        if no in deltas:
+            idx[no] = min(1.0, math.log1p(deltas[no]) / denom) if denom > 0 else 0.0
+        else:
+            idx[no] = min(1.0, max(0.0, last_mom.get(no, 0.0)) / MOMENTUM_WEIGHT)
+    meta = {
+        'weight': MOMENTUM_WEIGHT, 'window_hours': [MOM_MATCH_MIN_HOURS, MOM_MATCH_MAX_HOURS],
+        'p95_floor': MOM_P95_FLOOR, 'p95_delta24h': round(p95, 4), 'denom': round(denom, 6),
+        'matched_ts': best[0].isoformat(timespec='seconds') if best else None,
+        'gap_hours': round(best[2], 2) if best else None,
+        'matched': len(deltas), 'carried': len(carried),
+        'nonzero_delta': sum(1 for v in deltas.values() if v > 0),
+        'formula': 'Δ24h = max(0, blog_gift_clean_est_now − 24h_ago) · '
+                   'mom_score = 7 × min(1, ln(1+Δ24h) / ln(1+max(10, P95(Δ24h))))',
+        'delta24h': {str(no): round(v, 2) for no, v in deltas.items()},
+        'carried_items': carried,
+    }
+    return idx, meta
+
+
+def history_cache_append(history, now_dt, scored_items, bg_raw, ga4_events, mom_index):
+    """현재 스냅샷을 history에 추가하고 48h·최대 24개로 정리해 새 history 반환.
+
+    스냅샷: {'ts': ISO, 'items': {str(no): [blog_gift_clean_est, ga4_e7d, mom_score]}}
+    · bg_raw 가 None(블로그 선물 표본 API 실패)이면 값을 0으로 덮지 않도록 스냅샷을 추가하지 않는다.
+    """
+    snaps = [s for s in (history or {}).get('snapshots', []) if _snap_ts(s) is not None]
+    ts = now_dt.isoformat(timespec='seconds')
+    if bg_raw is not None:
+        events = (ga4_events or {}).get('events') or {}
+        items = {}
+        for it in scored_items:
+            no = it['sheet_no']
+            v = bg_raw.get(no)
+            bge = float(v.get('blog_gift_clean_est', 0.0) or 0.0) if v is not None else None
+            e7d = ga4_event_value(events.get(no))
+            mom = float(mom_index.get(no, 0.0) or 0.0) * MOMENTUM_WEIGHT
+            items[str(no)] = [round(bge, 2) if bge is not None else None, round(e7d, 2), round(mom, 3)]
+        snaps.append({'ts': ts, 'items': items})
+    snaps.sort(key=lambda s: _snap_ts(s))
+    cutoff = now_dt - dt.timedelta(hours=HISTORY_WINDOW_HOURS)
+    snaps = [s for s in snaps if _snap_ts(s) >= cutoff]
+    snaps = snaps[-HISTORY_MAX_SNAPSHOTS:]
+    return {'version': 1, 'updated_at': ts, 'snapshots': snaps}
 
 
 # 네이버 검색어 트렌드: 신규 NAVER API HUB(NCP) 우선, 401/403/404면 기존 개발자센터 1회 fallback
@@ -1299,8 +1476,8 @@ def _find_header(rows):
 
 
 def parse_weights(score_rows):
-    w = {'C6': Decimal(15), 'D6': Decimal(20), 'E6': Decimal(15), 'F6': Decimal(10),
-         'G6': Decimal(60), 'H6': Decimal(20), 'I6': Decimal(20), 'J6': Decimal(40)}
+    w = {'C6': Decimal(10), 'D6': Decimal(10), 'E6': Decimal(10), 'F6': Decimal(10),
+         'G6': Decimal(40), 'H6': Decimal(24), 'I6': Decimal(24), 'J6': Decimal(48)}
     try:
         row = None
         for r in score_rows[:15]:
@@ -1388,22 +1565,32 @@ def parse_sheet1(sheet_rows):
 
 
 # ────────────────────────────── 점수 계산 & 빌드 ──────────────────────────────
-def build_items(sheet_items, score_map, weights, ext_idx, ga4_idx=None):
-    """T2C 지수 v2 + GA4 = AI MD(60) + 외부 데이터 40점 (5 / 5 / 15 / 15) + GA4 가점(최대 +5, 100 상한).
+def build_items(sheet_items, score_map, weights, ext_idx, ga4_idx=None,
+                momentum_idx=None, momentum_meta=None):
+    """백선 지수 v3 = AI MD(40) + 외부 데이터(48) + GA4 참여도(12).
 
     ext_idx: {'trend','gift_mentions','affinity','satisfaction','blog': {sheet_no: 0..1} 또는 None}
-      · 외부 40점 = 층별 트렌드 5 · 층별 선물 언급량 5 · 선물친화도 15 · 클린 만족도 15
+      · 외부 48점 = 층별 트렌드 6 · 층별 선물 언급량 6 · 선물친화도 14 · 클린 만족도 15 · 24h 언급 모멘텀 7
       · blog(층별 블로그 후기량)는 0점 — 선물친화도 분모(blog_total) 계산용으로만 사용
       · 실패/누락된 항목은 검색어트렌드 지수로 비례 대체
-      · 키 없음/전부 실패면 채점표 임시 외부 점수(J열·K열) 유지 (v1과 동일 동작)
-    ga4_idx: {sheet_no: GA4 관심도 지수 0..1} 또는 None
-      · ga4_bonus = round(min(5.0, ga4_interest_index × 5.0), 2) — 데이터 없는 초기엔 전 품목 동일값(안전)
-      · 최종 종합 점수 = min(100.0, v2 점수 + ga4_bonus) — 표시·정렬은 half-up 1자리(위젯과 동일)
-    반환: (상위 TOP_N 리스트, 101품목 전체 순위 리스트) — 전체는 debug 블록·제외 품목 감사용
+      · 키 없음/전부 실패면 채점표 임시 외부 점수(J열·K열) × H6/I6(24/24=48) 유지
+    ga4_idx: {sheet_no: GA4 품목별 7일 참여도 지수 0..1} → × GA4_WEIGHT(12)
+    momentum_idx: {sheet_no: 24h 언급 모멘텀 지수 0..1} → × MOMENTUM_WEIGHT(7)
+      · momentum_meta['delta24h'] · ['carried_items'] 는 debug 기록용
+    · AI MD: 채점표 C6:F6(10/10/10/10=40)을 그대로 사용. 합이 40이 아니면 40 기준으로 비례 환산(이중 스케일링 방지).
+    · 최종 종합 점수 = AI MD + 외부 데이터 + GA4 참여도 (6항목 합 100) — 표시·정렬은 half-up 1자리(위젯과 동일)
+    반환: (상위 TOP_N 리스트, 전체 순위 리스트) — 전체는 debug 블록·제외 품목 감사용
     """
     d = weights
-    comp_keys = tuple(EXT_WEIGHTS.keys())
+    comp_keys = tuple(EXT_WEIGHTS.keys()) + ('momentum',)
     scored_keys = EXT_SCORED_KEYS
+    ai_cap = d['C6'] + d['D6'] + d['E6'] + d['F6']
+    ai_scale = (AI_MD_WEIGHT / ai_cap) if ai_cap > 0 else Decimal(1)
+    if ai_cap > 0 and ai_cap != AI_MD_WEIGHT:
+        log(f'[warn] 채점표 AI MD 가중치 합 {ai_cap} ≠ 40 → ×{round(float(ai_scale), 4)} 비례 환산(이중 스케일링 방지)')
+    mom_meta = momentum_meta or {}
+    mom_delta = mom_meta.get('delta24h') or {}
+    mom_carried = set(mom_meta.get('carried_items') or [])
     out = []
     for it in sheet_items:
         no = it['sheet_no']
@@ -1420,9 +1607,11 @@ def build_items(sheet_items, score_map, weights, ext_idx, ga4_idx=None):
             ai = ai * (d['G6'] / (d['C6'] + d['D6'] + d['E6']))
         if soldout:
             ai -= Decimal('1.5')
+        if ai_scale != Decimal(1):
+            ai = ai * ai_scale
         ai_pts = round1(ai)
 
-        # 외부 데이터 40점 — v2: 층별 트렌드 5 · 층별 선물 언급량 5 · 선물친화도 15 · 클린 만족도 15 (층별 블로그 0)
+        # 외부 데이터 48점 — v3: 트렌드 6 · 언급량 6 · 친화도 14 · 만족도 15 · 24h 모멘텀 7 (층별 블로그 0)
         ext_avail = {k: v for k, v in (ext_idx or {}).items() if v}
         ext_scored = {k: v for k, v in ext_avail.items() if EXT_WEIGHTS.get(k, 0) > 0}
         comp_pts = {k: 0.0 for k in comp_keys}
@@ -1441,16 +1630,23 @@ def build_items(sheet_items, score_map, weights, ext_idx, ga4_idx=None):
             K = sc['K'] if sc['K'] is not None else Decimal(1)
             ext_exact = (J - 1) / 4 * d['H6'] + (K - 1) / 4 * d['I6']
             ext_src = 'sheet'
+        # 24h 언급 모멘텀 (신설) — 외부 데이터 48점에 포함
+        mom_v = float((momentum_idx or {}).get(no, 0.0) or 0.0)
+        comp_pts['momentum'] = round(mom_v * MOMENTUM_WEIGHT, 2)
+        ext_exact += Decimal(str(mom_v)) * Decimal(str(MOMENTUM_WEIGHT))
+        if momentum_idx is not None:
+            ext_src += '+momentum'
 
         ext_pts = round1(ext_exact)
-        score = ai_pts + ext_pts
-        # GA4 관심도 지수(0~1) → 가점 최대 +5.0점 · 최종 종합 점수 = min(100.0, v2 점수 + ga4_bonus)
+        # GA4 품목별 7일 참여도(12점) — index 0..1 × 12 (v3에서 global_share 가점 제거)
         g4i = float((ga4_idx or {}).get(no, 0.0) or 0.0)
-        ga4_bonus = round(min(GA4_BONUS_MAX, g4i * GA4_BONUS_WEIGHT), 2)
-        final_score = round(min(GA4_SCORE_CAP, float(score) + ga4_bonus), 2)
+        ga4_exact = Decimal(str(g4i)) * Decimal(str(GA4_WEIGHT))
+        ga4_pts = ga4_exact.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        score = ai_pts + ext_pts + ga4_pts
+        final_score = round(min(SCORE_CAP, float(score)), 2)
         final_disp = float(round1(Decimal(str(final_score))))  # 표시·정렬용 half-up 1자리
         # 타이브레이커 N: 종합 + 가격납득도*0.001 + AI소계*0.00001 - No*0.0000001
-        tie = (ai + ext_exact) + F * Decimal('0.001') + ai * Decimal('0.00001') - Decimal(no) * Decimal('0.0000001')
+        tie = (ai + ext_exact + ga4_exact) + F * Decimal('0.001') + ai * Decimal('0.00001') - Decimal(no) * Decimal('0.0000001')
 
         out.append({
             'sheet_no': no,
@@ -1460,10 +1656,15 @@ def build_items(sheet_items, score_map, weights, ext_idx, ga4_idx=None):
             'price': it['price'],
             'score': final_disp,
             '_score': score,
+            '_pre_ga4': float(ai_pts + ext_pts),
             '_final': final_score,
             '_final_disp': final_disp,
             '_ga4_index': g4i,
-            '_ga4_bonus': ga4_bonus,
+            '_ga4_pts': float(ga4_pts),
+            '_ga4_exact': float(ga4_exact),
+            '_mom_index': mom_v,
+            '_mom_delta': mom_delta.get(str(no)),
+            '_mom_carried': no in mom_carried,
             '_tie': tie,
             '_O': sc['O'],
             'stock_status': it['stock_status'],
@@ -1477,7 +1678,7 @@ def build_items(sheet_items, score_map, weights, ext_idx, ga4_idx=None):
             '_ext_pts': float(ext_pts),
             '_comp': comp_pts,
         })
-    # 정렬: 최종 종합 점수(GA4 가점 포함, 표시 1자리) desc → (채점표 전체순위 O asc) → 타이브레이커 N desc → No asc (위젯 정렬과 동일)
+    # 정렬: 최종 종합 점수(표시 1자리) desc → (채점표 전체순위 O asc) → 타이브레이커 N desc → No asc (위젯 정렬과 동일)
     out.sort(key=lambda x: (-x['_final_disp'], x['_O'], -x['_tie'], x['sheet_no']))
     # 영구 규칙: 상위 TOP_N(100)개만 노출
     if len(out) > TOP_N:
@@ -1591,15 +1792,17 @@ def build_realtime_rows(ranked, debug_items, now, prev_by_img):
             d['gift_mentions'],
             d['affinity'],
             d['satisfaction'],
+            d['momentum'],
             d['ext_total'],
-            d['v2_score'],
+            d['ga4_score'],
+            d['score'],
             d['ga4_views'],
             d['ga4_clicks'],
             d['ga4_shares'],
             d['ga4_deeplinks'],
-            d['ga4_interest_index'],
-            d['ga4_bonus'],
-            d['score'],
+            d['ga4_e7d'],
+            '' if d.get('momentum_delta24h') is None else d['momentum_delta24h'],
+            d['mom_score'],
             d['blog_total'],
             d['cafe_gift_total'],
             d['blog_gift_total'],
@@ -1669,6 +1872,25 @@ def write_realtime_tab(sheet_id, tab, token, values):
         return False, f'{type(e).__name__}: {e}'
 
 
+def _resolve_now(now_arg):
+    """--now ('YYYY-MM-DD HH:MM' KST) 또는 현재 시각 → (표시 문자열, KST datetime)."""
+    if now_arg:
+        s = str(now_arg).strip()
+        for fmt in ('%Y-%m-%d %H:%M', '%Y-%m-%d %H:%M:%S'):
+            try:
+                return s, dt.datetime.strptime(s, fmt).replace(tzinfo=KST)
+            except ValueError:
+                pass
+        try:
+            t = dt.datetime.fromisoformat(s)
+            t = t if t.tzinfo is not None else t.replace(tzinfo=KST)
+            return t.strftime('%Y-%m-%d %H:%M'), t
+        except ValueError:
+            pass
+    t = dt.datetime.now(KST).replace(microsecond=0)
+    return t.strftime('%Y-%m-%d %H:%M'), t
+
+
 def main():
     ap = argparse.ArgumentParser(description='T2C 선물 백화점 시트 → top100.json 동기화')
     ap.add_argument('--sheet-json', help='시트1 rows JSON 파일 (로컬 검증용)')
@@ -1705,12 +1927,14 @@ def main():
     weights = parse_weights(score_rows)
     score_map = parse_score_rows(score_rows, weights)
     sheet_items = parse_sheet1(sheet_rows)
+    scored_items = [it for it in sheet_items if it['sheet_no'] in score_map]
+    now, now_dt = _resolve_now(args.now)
     log(f'[info] 시트1 상품 {len(sheet_items)}개 / 채점표 점수행 {len(score_map)}개 / 가중치 '
         f'C6={weights["C6"]} D6={weights["D6"]} E6={weights["E6"]} F6={weights["F6"]} G6={weights["G6"]} '
         f'H6={weights["H6"]} I6={weights["I6"]}')
 
-    # ── T2C 지수 v2 외부 데이터 40점 (5/5/15/15) ────────────────────
-    # 1) 층별 검색어트렌드 5 — 일 1회 캐시
+    # ── 백선 지수 v3 외부 데이터 48점 (6 / 6 / 14 / 15 + 24h 모멘텀 7) ────────────────────
+    # 1) 층별 검색어트렌드 6 — 일 1회 캐시
     dl_raw = datalab_demand(sheet_items)
     trend_idx = _normalized_within_floor(dl_raw, sheet_items, scale=100.0)
     # 2) 블로그 전체 글 수(blog_raw) — 매시 "브랜드 제품명" · 점수 0점(선물친화도 분모 전용, 계속 조회)
@@ -1746,8 +1970,8 @@ def main():
     if dl_raw:
         log(f'[info] 검색어트렌드 원값: 비영 {sum(1 for v in dl_raw.values() if v)}/{len(dl_raw)} · '
             f'최대 {max(dl_raw.values()):.4f}')
-    log(f'[info] 외부 40점(v2 · 5/5/15/15): 층별 트렌드(5)={"ON" if trend_idx else "OFF"} / '
-        f'층별 선물 언급량(5)={"ON" if gift_idx else "OFF"} / 선물친화도(15)={"ON" if aff else "OFF"} / '
+    log(f'[info] 외부 48점(v3 · 6/6/14/15 + 모멘텀 7): 층별 트렌드(6)={"ON" if trend_idx else "OFF"} / '
+        f'층별 선물 언급량(6)={"ON" if gift_idx else "OFF"} / 선물친화도(14)={"ON" if aff else "OFF"} / '
         f'클린 만족도(15)={"ON" if sat else "OFF"} / 층별 블로그(0·참고)={"ON" if blog_idx else "OFF"}')
     if aff:
         am = aff['meta']
@@ -1769,45 +1993,40 @@ def main():
     log(f'[info] 참고 SearchAd(점수 미반영): 키={"있음" if sa_present else "없음"} / '
         f'실측={"ON " + str(sum(1 for v in sa_check.values() if v > 0)) + "/" + str(len(sa_check)) + " 최대 " + format(max(sa_check.values()), ".4f") if sa_check else "OFF"}')
 
-    # ── GA4 실호출 + 관심도 지수 (가점 최대 +5.0점) ────────────────────────
+    # ── GA4 품목별 7일 참여도 (12점) ─────────────────────────────────────
     # GA4_PROPERTY_ID 없으면 스킵, 어떤 오류도 빌드 실패로 이어지지 않는다.
     ga4_property_id = os.environ.get('GA4_PROPERTY_ID', '').strip()
     ga4_meta = None
-    ga4_idx = None
     ga4_events = {'events': {}, 'meta': None}
+    ga4_idx, ga4_score_meta = ga4_item_score(scored_items, ga4_events)
     if ga4_property_id:
         if token:
             ga4_meta = ga4_report(ga4_property_id, token)
             # 품목별 7일 이벤트(gift_view·gift_click·gift_share·gift_deeplink_view) — customEvent:gift_id
             ga4_events = ga4_item_events(ga4_property_id, token, sheet_items)
             ga4_meta['item_events'] = ga4_events['meta']
-            item_clicks = {no: st.get('clicks', 0) for no, st in ga4_events['events'].items() if st.get('clicks')}
-            ga4_idx = ga4_interest(sheet_items, token, ga4_property_id, item_clicks=item_clicks)
-            if ga4_idx is not None:
-                nz = sum(1 for v in ga4_idx.values() if v > 0)
-                mx = max(ga4_idx.values())
-                log(f'[info] GA4 관심도 지수(가점 반영 · 최대 +{GA4_BONUS_MAX}점): 품목 {len(ga4_idx)} · 비영 {nz} · '
-                    f'최대 {mx:.4f} → 최대 가점 {round(min(GA4_BONUS_MAX, mx * GA4_BONUS_WEIGHT), 2)}점')
-                ga4_meta['interest_index'] = {'items': len(ga4_idx), 'nonzero': nz,
-                                              'max': round(float(mx), 4),
-                                              'item_clicks_total': int(sum(item_clicks.values()))}
-            else:
-                log('[warn] GA4 관심도 지수 없음 → GA4 가점 0.0으로 진행')
-            ga4_meta['bonus'] = {'weight': GA4_BONUS_WEIGHT, 'max': GA4_BONUS_MAX, 'score_cap': GA4_SCORE_CAP,
-                                 'formula': 'ga4_bonus = round(min(5.0, ga4_interest_index * 5.0), 2)',
-                                 'final_score': 'min(100.0, v2_score + ga4_bonus)',
-                                 'applied': ga4_idx is not None}
+            ga4_idx, ga4_score_meta = ga4_item_score(scored_items, ga4_events)
+            log(f'[info] GA4 참여도(12점 · 품목별 7일): 품목 {ga4_score_meta["items"]} · E>0 {ga4_score_meta["nonzero"]} · '
+                f'E합 {ga4_score_meta["total_E"]} · P95(E)={ga4_score_meta["p95_E"]} → 분모 {ga4_score_meta["denom"]} · '
+                f'최고점 {round(GA4_WEIGHT * max(ga4_idx.values()), 2) if ga4_idx else 0}점')
+            ga4_meta['score'] = ga4_score_meta
         else:
-            log('[warn] GA4_PROPERTY_ID 있으나 서비스 계정 토큰 없음 → GA4 스킵(가점 0)')
+            log('[warn] GA4_PROPERTY_ID 있으나 서비스 계정 토큰 없음 → GA4 스킵(전 품목 바닥값)')
     else:
-        log('[info] GA4_PROPERTY_ID 미설정 → GA4 호출 스킵(가점 0)')
+        log('[info] GA4_PROPERTY_ID 미설정 → GA4 호출 스킵(전 품목 바닥값)')
 
-    items, ranked = build_items(sheet_items, score_map, weights, ext_idx, ga4_idx=ga4_idx)
+    # ── 24h 언급 모멘텀 (7점) — data/history_cache.json ─────────────────
+    history = history_cache_load()
+    mom_idx, mom_meta = compute_momentum(scored_items, bg_raw, history, now_dt)
+    log(f'[info] 24h 언급 모멘텀(7점): 매칭 스냅샷={mom_meta["matched_ts"]} (gap {mom_meta["gap_hours"]}h) · '
+        f'Δ24h>0 {mom_meta["nonzero_delta"]}/{mom_meta["matched"]} · carry-forward {mom_meta["carried"]} · '
+        f'P95(Δ24h)={mom_meta["p95_delta24h"]} → 분모 {mom_meta["denom"]}')
+
+    items, ranked = build_items(sheet_items, score_map, weights, ext_idx, ga4_idx=ga4_idx,
+                                momentum_idx=mom_idx, momentum_meta=mom_meta)
     if not items:
         log('[error] 시트1에서 상품을 읽지 못했습니다.')
         return 1
-
-    now = args.now or dt.datetime.now(KST).strftime('%Y-%m-%d %H:%M')
 
     # rank_delta: 이전 커밋 대비
     prev_path = args.prev
@@ -1843,14 +2062,16 @@ def main():
             'image': it['image'],
         })
 
-    # 감사용 debug 블록 — 101품목 전체(제외된 101위 포함)의 v2 구성점수·필터·만족도 원값
+    # 감사용 debug 블록 — 전체 품목(제외 후보 포함)의 v3 구성점수·모멘텀·GA4·필터·만족도 원값
+    events_by_no = ga4_events.get('events') or {}
     debug_items = {}
     for rank, it in enumerate(ranked, 1):
         no = it['sheet_no']
         bgs = (sat['items'].get(no) if sat else None) or (bg_raw or {}).get(no) or {}
         af = (aff['items'].get(no) if aff else None) or {}
+        ev = events_by_no.get(no) or {}
         debug_items[str(no)] = {
-            'v2_rank': rank,
+            'rank': rank,
             'excluded': rank > TOP_N,
             'floor': it['floor'],
             'brand': it['brand'],
@@ -1861,17 +2082,22 @@ def main():
             'gift_mentions': it['_comp']['gift_mentions'],
             'affinity': it['_comp']['affinity'],
             'satisfaction': it['_comp']['satisfaction'],
+            'momentum': it['_comp']['momentum'],
             'blog': it['_comp']['blog'],
             'ext_total': round(it['_ext_exact'], 2),
-            'v2_score': float(it['_score']),
-            'ga4_interest_index': it['_ga4_index'],
-            'ga4_bonus': it['_ga4_bonus'],
+            'momentum_delta24h': it['_mom_delta'],
+            'momentum_carried': it['_mom_carried'],
+            'mom_score': it['_comp']['momentum'],
+            'ga4_e7d': round(ga4_event_value(ev), 3),
+            'ga4_index': it['_ga4_index'],
+            'ga4_score': it['_ga4_pts'],
+            'pre_ga4_score': it['_pre_ga4'],
             'final_score': it['_final'],
             'score': it['_final_disp'],
-            'ga4_views': int((ga4_events['events'].get(no) or {}).get('views', 0)),
-            'ga4_clicks': int((ga4_events['events'].get(no) or {}).get('clicks', 0)),
-            'ga4_shares': int((ga4_events['events'].get(no) or {}).get('shares', 0)),
-            'ga4_deeplinks': int((ga4_events['events'].get(no) or {}).get('deeplinks', 0)),
+            'ga4_views': int(ev.get('views', 0) or 0),
+            'ga4_clicks': int(ev.get('clicks', 0) or 0),
+            'ga4_shares': int(ev.get('shares', 0) or 0),
+            'ga4_deeplinks': int(ev.get('deeplinks', 0) or 0),
             'blog_total': int(af.get('blog_total', (blog_raw or {}).get(no, 0) or 0)),
             'cafe_gift_total': int((cafe_raw or {}).get(no, 0) or 0),
             'gift_mentions_raw': round(float(gm_raw.get(no, 0.0) or 0.0), 2),
@@ -1892,8 +2118,14 @@ def main():
         }
     # 감사용 debug 블록은 공개 top100.json에서 분리해 top100-debug.json으로 저장 (widget.js·WPCode 미사용 → 공개 JSON 경량화)
     debug_block = {
-        'formula': 'v2 = AI MD(60) + 외부 데이터(40: 5/5/15/15) = 층별 검색어트렌드(5) + 층별 선물 언급량(5) + 선물친화도(15) + 클린 만족도(15) · 층별 블로그 후기량은 0점(선물친화도 분모 전용) · GA4 가점 = round(min(5.0, GA4 관심도 지수(0~1) × 5.0), 2) (최대 +5.0) · 최종 종합 점수 = min(100.0, v2 점수 + GA4 가점)',
-        'weights': EXT_WEIGHTS,
+        'formula': '백선 지수 v3 = AI MD(40) + 외부 데이터(48: 층별 검색어트렌드 6 · 층별 선물 언급량 6 · 선물친화도 14 · 클린 만족도 15 · 24h 언급 모멘텀 7) + GA4 참여도(12: E = 1.0·view + 2.5·deeplink + 3.0·click + 4.0·share → 12 × min(1, ln(1+E+4.0)/ln(1+max(45.0,P95(E))+4.0))) · 층별 블로그 후기량은 0점(선물친화도 분모 전용)',
+        'weights': {'ai_md': float(AI_MD_WEIGHT), 'trend': EXT_WEIGHTS['trend'], 'gift_mentions': EXT_WEIGHTS['gift_mentions'],
+                    'affinity': EXT_WEIGHTS['affinity'], 'satisfaction': EXT_WEIGHTS['satisfaction'],
+                    'blog': EXT_WEIGHTS['blog'], 'momentum': MOMENTUM_WEIGHT, 'ga4': GA4_WEIGHT},
+        'ext_weights': EXT_WEIGHTS,
+        'momentum_weight': MOMENTUM_WEIGHT,
+        'ga4_weight': GA4_WEIGHT,
+        'momentum': mom_meta,
         'blog_gift_display': BLOG_GIFT_DISPLAY,
         'affinity': aff['meta'] if aff else None,
         'satisfaction': sat['meta'] if sat else None,
@@ -1910,30 +2142,29 @@ def main():
         },
         'excluded': [
             {'sheet_no': it['sheet_no'], 'brand': it['brand'], 'name': it['name'],
-             'v2_score': float(it['_score']), 'ga4_bonus': it['_ga4_bonus'],
              'score': it['_final_disp']} for it in ranked[TOP_N:]
         ],
         'items': debug_items,
     }
     out = {
         'updated_at': now,
-        'index_version': 'v2',
+        'index_version': 'v3',
         'items': out_items,
         'debug': debug_block,
     }
     public_out = {
         'updated_at': now,
-        'index_version': 'v2',
+        'index_version': 'v3',
         'items': out_items,
     }
     debug_out = {
         'updated_at': now,
-        'index_version': 'v2',
+        'index_version': 'v3',
         'debug': debug_block,
     }
 
     log(f'[info] 빌드 완료: {len(out_items)}개 · updated_at={now} · '
-        f'외부점수 {"NAVER HUB v2 실측" if any(ext_idx.get(k) for k in EXT_SCORED_KEYS) else "시트 임시값 유지"}')
+        f'외부점수 {"NAVER HUB v3 실측" if any(ext_idx.get(k) for k in EXT_SCORED_KEYS) else "시트 임시값 유지"}')
 
     if args.dry_run:
         cmp_path = args.compare or prev_path
@@ -1977,6 +2208,19 @@ def main():
                 log(f'[warn] git add 실패(무시하고 계속): {r.stderr.strip()}')
         except Exception as e:  # noqa: BLE001
             log(f'[warn] git add 실패(무시하고 계속): {type(e).__name__}: {e}')
+
+    # ── history_cache.json 갱신 (48h 롤링 · 최대 24스냅샷) — 로컬 JSON 검증 모드에서는 건너뜀 ──
+    if args.sheet_json and args.score_json:
+        log('[info] history_cache 갱신 스킵(로컬 JSON 검증 모드)')
+    else:
+        try:
+            new_hist = history_cache_append(history, now_dt, scored_items, bg_raw, ga4_events, mom_idx)
+            hpath = history_cache_save(new_hist)
+            hsize = os.path.getsize(hpath)
+            log(f'[info] history_cache 갱신: {len(new_hist["snapshots"])}스냅샷 · {hsize} B → {hpath}'
+                f'{" [warn 100KB 초과]" if hsize >= 100 * 1024 else ""}')
+        except Exception as e:  # noqa: BLE001
+            log(f'[warn] history_cache 갱신 실패(무시하고 계속): {type(e).__name__}: {e}')
 
     # ── 실시간 지수 탭 자동 기록 (실패해도 [warn]만 남기고 빌드는 성공) ──────────
     if args.sheet_json and args.score_json:
