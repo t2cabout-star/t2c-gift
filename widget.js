@@ -210,8 +210,8 @@
         --t2c-back-label: #666666;
         --t2c-back-strong: #222222;
         --t2c-back-price: #222222;
-        --t2c-back-delta-up: #555555;
-        --t2c-back-delta-down: #767676;
+        --t2c-back-delta-up: #c9332b;
+        --t2c-back-delta-down: #2b6cb0;
         --t2c-back-new-bg: #222222;
         --t2c-back-new-fg: #ffffff;
         --t2c-back-btn: #666666;
@@ -231,8 +231,8 @@
         --t2c-tooltip-fg: #f4f4f4;
         --t2c-tooltip-border: rgba(255, 255, 255, 0.14);
         --t2c-focus-ring: #222222;
-        --t2c-delta-up: #555555;
-        --t2c-delta-down: #767676;
+        --t2c-delta-up: #c9332b;
+        --t2c-delta-down: #2b6cb0;
         --t2c-delta-new-bg: #222222;
         --t2c-delta-new-fg: #ffffff;
         --t2c-ink: #222222;
@@ -303,8 +303,8 @@
           --t2c-tooltip-fg: #111111;
           --t2c-tooltip-border: rgba(0, 0, 0, 0.12);
           --t2c-focus-ring: #ececec;
-          --t2c-delta-up: #bdbdbd;
-          --t2c-delta-down: #8e8e8e;
+          --t2c-delta-up: #ff6b6b;
+          --t2c-delta-down: #60a5fa;
           --t2c-delta-new-bg: #ececec;
           --t2c-delta-new-fg: #111111;
           --t2c-ink: #ececec;
@@ -320,8 +320,8 @@
           --t2c-back-label: #8e8e8e;
           --t2c-back-strong: #ececec;
           --t2c-back-price: #ececec;
-          --t2c-back-delta-up: #bdbdbd;
-          --t2c-back-delta-down: #8e8e8e;
+          --t2c-back-delta-up: #ff6b6b;
+          --t2c-back-delta-down: #60a5fa;
           --t2c-back-new-bg: #ececec;
           --t2c-back-new-fg: #111111;
           --t2c-back-btn: #8e8e8e;
@@ -374,8 +374,8 @@
         --t2c-tooltip-fg: #111111;
         --t2c-tooltip-border: rgba(0, 0, 0, 0.12);
         --t2c-focus-ring: #ececec;
-        --t2c-delta-up: #bdbdbd;
-        --t2c-delta-down: #8e8e8e;
+        --t2c-delta-up: #ff6b6b;
+        --t2c-delta-down: #60a5fa;
         --t2c-delta-new-bg: #ececec;
         --t2c-delta-new-fg: #111111;
         --t2c-ink: #ececec;
@@ -391,8 +391,8 @@
         --t2c-back-label: #8e8e8e;
         --t2c-back-strong: #ececec;
         --t2c-back-price: #ececec;
-        --t2c-back-delta-up: #bdbdbd;
-        --t2c-back-delta-down: #8e8e8e;
+        --t2c-back-delta-up: #ff6b6b;
+        --t2c-back-delta-down: #60a5fa;
         --t2c-back-new-bg: #ececec;
         --t2c-back-new-fg: #111111;
         --t2c-back-btn: #8e8e8e;
