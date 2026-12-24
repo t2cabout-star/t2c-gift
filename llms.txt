@@ -12,7 +12,7 @@
 
 백선 지수는 선물로서의 매력과 시장 반응에 기반한 수치입니다. AI MD 40점(물건 완성도·선물의 매력·수령 안전성·가격 납득도) + 외부 데이터 48점(검색어 트렌드·선물 언급량·선물친화도·클린 만족도·최근 24시간 언급 모멘텀) + GA4 참여도 12점(품목별 7일 조회·딥링크·클릭·공유)으로 계산하며, 점수 상위 100개만 노출합니다.
 
-업데이트: 2026-12-24 23:42 (KST)
+업데이트: 2026-12-25 01:40 (KST)
 
 ## Top 100 선물 목록
 
@@ -21,9 +21,9 @@
 3. **NONFICTION** 젠틀나잇 핸드크림 — 26,000원 · 1F Daily · https://text2context.com/gift/?gift=63
 4. **KWANGJUYO** 미송 소리잔 — 46,000원 · 2F Story · https://text2context.com/gift/?gift=64
 5. **MOMOS COFFEE** 모모스커피 드립백 버라이어티 — 22,000원 · 1F Daily · https://text2context.com/gift/?gift=96
-6. **APPLE** 애플워치 SE 3 — 369,000원 · 3F Moment · https://text2context.com/gift/?gift=47
-7. **AESOP** 올루스 아로마틱 룸 스프레이 — 79,000원 · 2F Story · https://text2context.com/gift/?gift=57
-8. **YIAYIA AND FRIENDS** 미니 올리브 오일 세트 — 66,000원 · 2F Story · https://text2context.com/gift/?gift=97
+6. **AESOP** 올루스 아로마틱 룸 스프레이 — 79,000원 · 2F Story · https://text2context.com/gift/?gift=57
+7. **YIAYIA AND FRIENDS** 미니 올리브 오일 세트 — 66,000원 · 2F Story · https://text2context.com/gift/?gift=97
+8. **DIPTYQUE** 딥티크 베이 캔들 — 110,000원 · 2F Story · https://text2context.com/gift/?gift=56
 9. **MU:DS** 반가사유상 미니어처 Ver.3 — 65,000원 · 2F Story · https://text2context.com/gift/?gift=54
 10. **OIMU** 오이뮤 식물채집 책갈피 — 14,000원 · 2F Story · https://text2context.com/gift/?gift=05
 11. **NONFICTION** 핸드 워시 & 핸드 로션 세트 — 70,000원 · 1F Daily · https://text2context.com/gift/?gift=62
@@ -31,15 +31,15 @@
 13. **NONFICTION** 바디 워시 & 바디 로션 세트 — 73,000원 · 1F Daily · https://text2context.com/gift/?gift=71
 14. **AESOP** 레저렉션 아로마틱 핸드 밤 — 42,000원 · 1F Daily · https://text2context.com/gift/?gift=76
 15. **TAMBURINS** 퍼퓸 캔들 듀오 세트 — 75,000원 · 2F Story · https://text2context.com/gift/?gift=112
-16. **FUJIFILM INSTAX** 인스탁스 미니 에보 — 320,000원 · 3F Moment · https://text2context.com/gift/?gift=44
-17. **MARSHALL** 엠버튼 3 포터블 스피커 — 315,000원 · 3F Moment · https://text2context.com/gift/?gift=65
-18. **STAUB** 스타우브 원형 꼬꼬떼 18cm 화이트 트러플 (ST1018107) — 544,000원 · 3F Moment · https://text2context.com/gift/?gift=43
+16. **MARSHALL** 엠버튼 3 포터블 스피커 — 315,000원 · 3F Moment · https://text2context.com/gift/?gift=65
+17. **STAUB** 스타우브 원형 꼬꼬떼 18cm 화이트 트러플 (ST1018107) — 544,000원 · 3F Moment · https://text2context.com/gift/?gift=43
+18. **FUJIFILM INSTAX** 인스탁스 미니 에보 — 320,000원 · 3F Moment · https://text2context.com/gift/?gift=44
 19. **BALMUDA** 더 팟 전기포트 — 158,860원 · 3F Moment · https://text2context.com/gift/?gift=60
 20. **LEXON** 미나 M 무드등 — 90,000원 · 2F Story · https://text2context.com/gift/?gift=61
-21. **TWG TEA** TWG 코튼 티백 기프트 박스 — 39,000원 · 1F Daily · https://text2context.com/gift/?gift=59
-22. **AESOP** 이솝 어라이벌 키트 — 49,000원 · 2F Story · https://text2context.com/gift/?gift=116
+21. **AESOP** 이솝 어라이벌 키트 — 49,000원 · 2F Story · https://text2context.com/gift/?gift=116
+22. **TWG TEA** TWG 코튼 티백 기프트 박스 — 39,000원 · 1F Daily · https://text2context.com/gift/?gift=59
 23. **ILKW** 스노우맨8 포터블 무드등 — 45,000원 · 2F Story · https://text2context.com/gift/?gift=23
-24. **DIPTYQUE** 딥티크 베이 캔들 — 110,000원 · 2F Story · https://text2context.com/gift/?gift=56
+24. **APPLE** 애플워치 SE 3 — 369,000원 · 3F Moment · https://text2context.com/gift/?gift=47
 25. **BALMUDA** 발뮤다 더 토스터 — 339,000원 · 3F Moment · https://text2context.com/gift/?gift=35
 26. **YIDO** 달항아리 화병 — 50,000원 · 2F Story · https://text2context.com/gift/?gift=114
 27. **NONFICTION** 핸드케어 세트 — 58,000원 · 1F Daily · https://text2context.com/gift/?gift=72
@@ -67,26 +67,26 @@
 49. **KITTYBUNNYPONY** 퀼팅 해피 버니 랩탑 파우치 — 50,000원 · 1F Daily · https://text2context.com/gift/?gift=82
 50. **FE26** 인센스 버너 — 110,000원 · 2F Story · https://text2context.com/gift/?gift=03
 51. **GEUMOKDANG** 금옥당 양갱 12구 세트 — 48,900원 · 2F Story · https://text2context.com/gift/?gift=99
-52. **NESPRESSO** 네스프레소 버츄오 팝 — 109,000원 · 3F Moment · https://text2context.com/gift/?gift=38
-53. **MIDORI** 미도리 스테이셔너리 키트 — 62,000원 · 2F Story · https://text2context.com/gift/?gift=107
+52. **MIDORI** 미도리 스테이셔너리 키트 — 62,000원 · 2F Story · https://text2context.com/gift/?gift=107
+53. **NESPRESSO** 네스프레소 버츄오 팝 — 109,000원 · 3F Moment · https://text2context.com/gift/?gift=38
 54. **WALWAL STUDIO** 드로잉 김그릇 — 19,000원 · 1F Daily · https://text2context.com/gift/?gift=89
 55. **LEMNOS** 렘노스 케하이 벽시계 — 130,000원 · 2F Story · https://text2context.com/gift/?gift=31
 56. **ARTEMIDE** 톨로메오 마이크로 테이블 램프 — 570,000원 · 3F Moment · https://text2context.com/gift/?gift=27
 57. **TRAVELER'S COMPANY** 트래블러스 노트 패스포트 — 163,600원 · 2F Story · https://text2context.com/gift/?gift=69
 58. **SWEETCH** 시티 보이즈 랩탑 케이스 — 62,000원 · 1F Daily · https://text2context.com/gift/?gift=81
 59. **MUJI** 무인양품 디지털 온습도계 — 24,900원 · 1F Daily · https://text2context.com/gift/?gift=102
-60. **MIDORI** 2027 MD 노트 다이어리 (A6) — 36,000원 · 2F Story · https://text2context.com/gift/?gift=106
-61. **TEKLA** 테클라 핸드타월 — 75,000원 · 1F Daily · https://text2context.com/gift/?gift=01
+60. **TEKLA** 테클라 핸드타월 — 75,000원 · 1F Daily · https://text2context.com/gift/?gift=01
+61. **MIDORI** 2027 MD 노트 다이어리 (A6) — 36,000원 · 2F Story · https://text2context.com/gift/?gift=106
 62. **JAJU** 셰이커 박스 수납함 — 23,900원 · 1F Daily · https://text2context.com/gift/?gift=91
-63. **MOOAS** 무아스 자동 디스펜서 — 54,900원 · 1F Daily · https://text2context.com/gift/?gift=84
-64. **LOGITECH** 리프트 버티컬 무선 마우스 — 89,900원 · 2F Story · https://text2context.com/gift/?gift=29
-65. **STAUB** 스타우브 베이비웍 — 297,000원 · 3F Moment · https://text2context.com/gift/?gift=33
+63. **LOGITECH** 리프트 버티컬 무선 마우스 — 89,900원 · 2F Story · https://text2context.com/gift/?gift=29
+64. **MOOAS** 무아스 자동 디스펜서 — 54,900원 · 1F Daily · https://text2context.com/gift/?gift=84
+65. **LUSH** 러쉬 바디 스프레이 — 70,000원 · 1F Daily · https://text2context.com/gift/?gift=12
 66. **EPICUREAN** 에피큐리언 우드페이퍼 도마 — 37,000원 · 1F Daily · https://text2context.com/gift/?gift=79
-67. **PETPLANT** 도담항아리 액막이단지 — 15,000원 · 2F Story · https://text2context.com/gift/?gift=115
-68. **LUSH** 러쉬 섹스 밤 — 15,000원 · 1F Daily · https://text2context.com/gift/?gift=39
-69. **WATER TANK BASEMENT** 워터멜론 인센스 홀더 — 32,000원 · 2F Story · https://text2context.com/gift/?gift=24
-70. **HELOKI** 꼴찌토마토 인센스 홀더 — 53,000원 · 2F Story · https://text2context.com/gift/?gift=02
-71. **LUSH** 러쉬 바디 스프레이 — 70,000원 · 1F Daily · https://text2context.com/gift/?gift=12
+67. **STAUB** 스타우브 베이비웍 — 297,000원 · 3F Moment · https://text2context.com/gift/?gift=33
+68. **PETPLANT** 도담항아리 액막이단지 — 15,000원 · 2F Story · https://text2context.com/gift/?gift=115
+69. **LUSH** 러쉬 섹스 밤 — 15,000원 · 1F Daily · https://text2context.com/gift/?gift=39
+70. **WATER TANK BASEMENT** 워터멜론 인센스 홀더 — 32,000원 · 2F Story · https://text2context.com/gift/?gift=24
+71. **HELOKI** 꼴찌토마토 인센스 홀더 — 53,000원 · 2F Story · https://text2context.com/gift/?gift=02
 72. **KINTO** 킨토 캐스트 드링크 비어 글라스 — 13,000원 · 1F Daily · https://text2context.com/gift/?gift=08
 73. **AUDIO-TECHNICA** 오디오테크니카 턴테이블 — 319,000원 · 3F Moment · https://text2context.com/gift/?gift=80
 74. **FLAT28** 메쉬 샤워백 — 26,800원 · 1F Daily · https://text2context.com/gift/?gift=105
@@ -95,8 +95,8 @@
 77. **FUJIFILM INSTAX** 인스탁스 Pal 2 — 239,000원 · 3F Moment · https://text2context.com/gift/?gift=70
 78. **GLITTER SHOP** 후리스 극세사 샤워 로브 — 42,900원 · 1F Daily · https://text2context.com/gift/?gift=104
 79. **JACKSON CHAMELEON** 레이어 테이블 램프 — 490,000원 · 3F Moment · https://text2context.com/gift/?gift=101
-80. **29' HOME** 뮤지엄아카이브 거울 — 35,000원 · 2F Story · https://text2context.com/gift/?gift=19
-81. **VENTOSA KOREA** 무선 전동 드라이버 툴 세트 — 49,000원 · 1F Daily · https://text2context.com/gift/?gift=108
+80. **VENTOSA KOREA** 무선 전동 드라이버 툴 세트 — 49,000원 · 1F Daily · https://text2context.com/gift/?gift=108
+81. **29' HOME** 뮤지엄아카이브 거울 — 35,000원 · 2F Story · https://text2context.com/gift/?gift=19
 82. **BIRDIE** 환기도우미 버디 — 320,000원 · 2F Story · https://text2context.com/gift/?gift=85
 83. **VITRA** 비트라 툴박스 RE — 88,000원 · 2F Story · https://text2context.com/gift/?gift=53
 84. **BANACO** 피즈 핸드워시 키링 — 15,000원 · 1F Daily · https://text2context.com/gift/?gift=95
@@ -110,8 +110,8 @@
 92. **OHUBANCHA** 휴대용 2인 다도 세트 — 45,800원 · 2F Story · https://text2context.com/gift/?gift=93
 93. **BELLSN** Terminal_3rd Graphite 3구 멀티탭 — 74,000원 · 1F Daily · https://text2context.com/gift/?gift=118
 94. **TEAMDIVIDER** 팀디바이더 알약케이스 2칸 — 10,000원 · 1F Daily · https://text2context.com/gift/?gift=06
-95. **LUSH** 로즈 아르간 바디 컨디셔너 — 28,000원 · 1F Daily · https://text2context.com/gift/?gift=13
-96. **YAMAZAKI** 야마자키 캐니스터 — 59,700원 · 1F Daily · https://text2context.com/gift/?gift=109
+95. **YAMAZAKI** 야마자키 캐니스터 — 59,700원 · 1F Daily · https://text2context.com/gift/?gift=109
+96. **LUSH** 로즈 아르간 바디 컨디셔너 — 28,000원 · 1F Daily · https://text2context.com/gift/?gift=13
 97. **KEYCHRON** K10 PRO SE2 레트로 기계식 키보드 — 179,000원 · 3F Moment · https://text2context.com/gift/?gift=68
 98. **BELLSN** Terminal_3rd Ecru 3구 멀티탭 — 74,000원 · 1F Daily · https://text2context.com/gift/?gift=117
 99. **SUSUAE** 도트 보자기 키친크로스 — 16,000원 · 1F Daily · https://text2context.com/gift/?gift=90
