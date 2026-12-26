@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-26T17:40:18+09:00",
+ "fetched_at": "2026-12-26T19:31:11+09:00",
  "source": "naver_hub_search_cafearticle",
  "endpoint": "/search/v1/cafearticle",
  "ttl_min": 50,
