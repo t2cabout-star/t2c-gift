@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-26T23:32:29+09:00",
+ "fetched_at": "2026-12-27T01:34:18+09:00",
  "source": "naver_hub_search_blog_gift",
  "endpoint": "/search/v1/blog",
  "ttl_min": 50,
@@ -145,15 +145,15 @@
    "blog_gift_clean_est": 2165.24
   },
   "13": {
-   "total": 481,
+   "total": 482,
    "sample_count": 100,
    "ad_filtered_count": 1,
-   "listicle_filtered_count": 27,
-   "clean_sample_count": 72,
-   "pos_count": 39,
-   "neg_count": 4,
-   "clean_ratio": 0.72,
-   "blog_gift_clean_est": 346.32
+   "listicle_filtered_count": 28,
+   "clean_sample_count": 71,
+   "pos_count": 38,
+   "neg_count": 3,
+   "clean_ratio": 0.71,
+   "blog_gift_clean_est": 342.22
   },
   "14": {
    "total": 101,
@@ -324,12 +324,12 @@
    "total": 118,
    "sample_count": 100,
    "ad_filtered_count": 1,
-   "listicle_filtered_count": 4,
-   "clean_sample_count": 95,
+   "listicle_filtered_count": 5,
+   "clean_sample_count": 94,
    "pos_count": 32,
    "neg_count": 4,
-   "clean_ratio": 0.95,
-   "blog_gift_clean_est": 112.1
+   "clean_ratio": 0.94,
+   "blog_gift_clean_est": 110.92
   },
   "30": {
    "total": 10,
@@ -370,7 +370,7 @@
    "ad_filtered_count": 0,
    "listicle_filtered_count": 8,
    "clean_sample_count": 92,
-   "pos_count": 30,
+   "pos_count": 31,
    "neg_count": 7,
    "clean_ratio": 0.92,
    "blog_gift_clean_est": 239.2
@@ -508,15 +508,15 @@
    "blog_gift_clean_est": 2.0
   },
   "46": {
-   "total": 5838,
+   "total": 5840,
    "sample_count": 100,
    "ad_filtered_count": 1,
    "listicle_filtered_count": 11,
    "clean_sample_count": 88,
-   "pos_count": 21,
+   "pos_count": 22,
    "neg_count": 3,
    "clean_ratio": 0.88,
-   "blog_gift_clean_est": 5137.44
+   "blog_gift_clean_est": 5139.2
   },
   "47": {
    "total": 2962,
@@ -786,12 +786,12 @@
    "total": 1218,
    "sample_count": 100,
    "ad_filtered_count": 1,
-   "listicle_filtered_count": 28,
-   "clean_sample_count": 71,
+   "listicle_filtered_count": 27,
+   "clean_sample_count": 72,
    "pos_count": 43,
    "neg_count": 11,
-   "clean_ratio": 0.71,
-   "blog_gift_clean_est": 864.78
+   "clean_ratio": 0.72,
+   "blog_gift_clean_est": 876.96
   },
   "73": {
    "total": 0,
@@ -1058,14 +1058,14 @@
    "blog_gift_clean_est": 36.0
   },
   "98": {
-   "total": 42,
-   "sample_count": 42,
+   "total": 43,
+   "sample_count": 43,
    "ad_filtered_count": 0,
-   "listicle_filtered_count": 7,
+   "listicle_filtered_count": 8,
    "clean_sample_count": 35,
    "pos_count": 6,
    "neg_count": 0,
-   "clean_ratio": 0.8333,
+   "clean_ratio": 0.814,
    "blog_gift_clean_est": 35.0
   },
   "99": {
