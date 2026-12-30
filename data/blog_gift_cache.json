@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T05:42:42+09:00",
+ "fetched_at": "2026-12-31T07:39:37+09:00",
  "source": "naver_hub_search_blog_gift",
  "endpoint": "/search/v1/blog",
  "ttl_min": 50,
@@ -134,7 +134,7 @@
    "blog_gift_clean_est": 176.96
   },
   "12": {
-   "total": 2857,
+   "total": 2856,
    "sample_count": 100,
    "ad_filtered_count": 1,
    "listicle_filtered_count": 21,
@@ -142,7 +142,7 @@
    "pos_count": 35,
    "neg_count": 6,
    "clean_ratio": 0.78,
-   "blog_gift_clean_est": 2228.46
+   "blog_gift_clean_est": 2227.68
   },
   "13": {
    "total": 484,
@@ -453,15 +453,15 @@
    "blog_gift_clean_est": 297.0
   },
   "41": {
-   "total": 979,
+   "total": 978,
    "sample_count": 100,
    "ad_filtered_count": 1,
    "listicle_filtered_count": 7,
    "clean_sample_count": 92,
-   "pos_count": 34,
+   "pos_count": 35,
    "neg_count": 5,
    "clean_ratio": 0.92,
-   "blog_gift_clean_est": 900.68
+   "blog_gift_clean_est": 899.76
   },
   "42": {
    "total": 15,
@@ -524,7 +524,7 @@
    "ad_filtered_count": 0,
    "listicle_filtered_count": 9,
    "clean_sample_count": 91,
-   "pos_count": 20,
+   "pos_count": 18,
    "neg_count": 4,
    "clean_ratio": 0.91,
    "blog_gift_clean_est": 2736.37
@@ -623,7 +623,7 @@
    "ad_filtered_count": 1,
    "listicle_filtered_count": 9,
    "clean_sample_count": 90,
-   "pos_count": 57,
+   "pos_count": 56,
    "neg_count": 4,
    "clean_ratio": 0.9,
    "blog_gift_clean_est": 423.0
@@ -684,7 +684,7 @@
    "blog_gift_clean_est": 435.16
   },
   "63": {
-   "total": 2382,
+   "total": 2383,
    "sample_count": 100,
    "ad_filtered_count": 0,
    "listicle_filtered_count": 15,
@@ -692,7 +692,7 @@
    "pos_count": 51,
    "neg_count": 5,
    "clean_ratio": 0.85,
-   "blog_gift_clean_est": 2024.7
+   "blog_gift_clean_est": 2025.55
   },
   "64": {
    "total": 17,
@@ -822,7 +822,7 @@
    "listicle_filtered_count": 7,
    "clean_sample_count": 92,
    "pos_count": 55,
-   "neg_count": 6,
+   "neg_count": 5,
    "clean_ratio": 0.92,
    "blog_gift_clean_est": 1568.6
   },
