@@ -1,5 +1,5 @@
 {
- "fetched_at": "2027-01-02T01:42:42+09:00",
+ "fetched_at": "2027-01-02T03:40:34+09:00",
  "source": "naver_hub_search_cafearticle",
  "endpoint": "/search/v1/cafearticle",
  "ttl_min": 50,
@@ -51,7 +51,7 @@
   "43": 34,
   "44": 99,
   "45": 0,
-  "46": 4160,
+  "46": 4161,
   "47": 7514,
   "48": 4,
   "49": 0,
