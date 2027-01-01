@@ -12,19 +12,19 @@
 
 백선 지수는 선물로서의 매력과 시장 반응에 기반한 수치입니다. AI MD 40점(물건 완성도·선물의 매력·수령 안전성·가격 납득도) + 외부 데이터 48점(검색어 트렌드·선물 언급량·선물친화도·클린 만족도·최근 24시간 언급 모멘텀) + GA4 참여도 12점(품목별 7일 조회·딥링크·클릭·공유)으로 계산하며, 점수 상위 100개만 노출합니다.
 
-업데이트: 2027-01-01 15:57 (KST)
+업데이트: 2027-01-01 17:45 (KST)
 
 ## Top 100 선물 목록
 
 1. **TAMBURINS** 탬버린즈 퍼퓸 핸드크림 — 18,500원 · 1F Daily · https://text2context.com/gift/?gift=37
-2. **NONFICTION** 젠틀나잇 핸드크림 — 26,000원 · 1F Daily · https://text2context.com/gift/?gift=63
+2. **AESOP** 레저렉션 아로마틱 핸드 워시 — 58,000원 · 1F Daily · https://text2context.com/gift/?gift=75
 3. **AESOP** 레저렉션 아로마틱 핸드 밤 — 42,000원 · 1F Daily · https://text2context.com/gift/?gift=76
-4. **AESOP** 레저렉션 아로마틱 핸드 워시 — 58,000원 · 1F Daily · https://text2context.com/gift/?gift=75
-5. **KWANGJUYO** 미송 소리잔 — 46,000원 · 2F Story · https://text2context.com/gift/?gift=64
-6. **MOMOS COFFEE** 모모스커피 드립백 버라이어티 — 22,000원 · 1F Daily · https://text2context.com/gift/?gift=96
-7. **AESOP** 올루스 아로마틱 룸 스프레이 — 79,000원 · 2F Story · https://text2context.com/gift/?gift=57
-8. **APPLE** 에어팟 프로 3 — 369,000원 · 3F Moment · https://text2context.com/gift/?gift=46
-9. **APPLE** 애플워치 SE 3 — 369,000원 · 3F Moment · https://text2context.com/gift/?gift=47
+4. **KWANGJUYO** 미송 소리잔 — 46,000원 · 2F Story · https://text2context.com/gift/?gift=64
+5. **NONFICTION** 젠틀나잇 핸드크림 — 26,000원 · 1F Daily · https://text2context.com/gift/?gift=63
+6. **APPLE** 애플워치 SE 3 — 369,000원 · 3F Moment · https://text2context.com/gift/?gift=47
+7. **MOMOS COFFEE** 모모스커피 드립백 버라이어티 — 22,000원 · 1F Daily · https://text2context.com/gift/?gift=96
+8. **AESOP** 올루스 아로마틱 룸 스프레이 — 79,000원 · 2F Story · https://text2context.com/gift/?gift=57
+9. **APPLE** 에어팟 프로 3 — 369,000원 · 3F Moment · https://text2context.com/gift/?gift=46
 10. **YIAYIA AND FRIENDS** 미니 올리브 오일 세트 — 66,000원 · 2F Story · https://text2context.com/gift/?gift=97
 11. **NONFICTION** 핸드 워시 & 핸드 로션 세트 — 70,000원 · 1F Daily · https://text2context.com/gift/?gift=62
 12. **NONFICTION** 바디 워시 & 바디 로션 세트 — 73,000원 · 1F Daily · https://text2context.com/gift/?gift=71
@@ -92,8 +92,8 @@
 74. **WATER TANK BASEMENT** 워터멜론 인센스 홀더 — 32,000원 · 2F Story · https://text2context.com/gift/?gift=24
 75. **EPICUREAN** 에피큐리언 우드페이퍼 도마 — 37,000원 · 1F Daily · https://text2context.com/gift/?gift=79
 76. **29' HOME** 뮤지엄아카이브 거울 — 35,000원 · 2F Story · https://text2context.com/gift/?gift=19
-77. **FUJIFILM INSTAX** 인스탁스 Pal 2 — 239,000원 · 3F Moment · https://text2context.com/gift/?gift=70
-78. **BANACO** 피즈 핸드워시 키링 — 15,000원 · 1F Daily · https://text2context.com/gift/?gift=95
+77. **BANACO** 피즈 핸드워시 키링 — 15,000원 · 1F Daily · https://text2context.com/gift/?gift=95
+78. **FUJIFILM INSTAX** 인스탁스 Pal 2 — 239,000원 · 3F Moment · https://text2context.com/gift/?gift=70
 79. **FLAT28** 메쉬 샤워백 — 26,800원 · 1F Daily · https://text2context.com/gift/?gift=105
 80. **GLITTER SHOP** 후리스 극세사 샤워 로브 — 42,900원 · 1F Daily · https://text2context.com/gift/?gift=104
 81. **VENTOSA KOREA** 무선 전동 드라이버 툴 세트 — 49,000원 · 1F Daily · https://text2context.com/gift/?gift=108
@@ -101,9 +101,9 @@
 83. **MUJI** 무인양품 키친 타이머 — 19,900원 · 1F Daily · https://text2context.com/gift/?gift=111
 84. **BIRDIE** 환기도우미 버디 — 320,000원 · 2F Story · https://text2context.com/gift/?gift=85
 85. **LOGITECH** 리프트 버티컬 무선 마우스 — 89,900원 · 2F Story · https://text2context.com/gift/?gift=29
-86. **AUDIO-TECHNICA** 오디오테크니카 턴테이블 — 319,000원 · 3F Moment · https://text2context.com/gift/?gift=80
-87. **VITRA** 아카리 1A 테이블 램프 — 564,000원 · 3F Moment · https://text2context.com/gift/?gift=34
-88. **KEYCHRON** K3 SE2 슬림 무선 키보드 — 139,000원 · 3F Moment · https://text2context.com/gift/?gift=67
+86. **VITRA** 아카리 1A 테이블 램프 — 564,000원 · 3F Moment · https://text2context.com/gift/?gift=34
+87. **KEYCHRON** K3 SE2 슬림 무선 키보드 — 139,000원 · 3F Moment · https://text2context.com/gift/?gift=67
+88. **AUDIO-TECHNICA** 오디오테크니카 턴테이블 — 319,000원 · 3F Moment · https://text2context.com/gift/?gift=80
 89. **OHUBANCHA** 휴대용 2인 다도 세트 — 45,800원 · 2F Story · https://text2context.com/gift/?gift=93
 90. **HIGHTIDE** 스테인리스 안경케이스 — 33,000원 · 1F Daily · https://text2context.com/gift/?gift=50
 91. **SOLECUP** 코르크 밴드 티머그 — 49,000원 · 1F Daily · https://text2context.com/gift/?gift=92
