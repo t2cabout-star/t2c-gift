@@ -1,5 +1,5 @@
 {
- "fetched_at": "2027-01-02T03:42:45+09:00",
+ "fetched_at": "2027-01-02T05:35:55+09:00",
  "source": "naver_hub_search_blog_gift",
  "endpoint": "/search/v1/blog",
  "ttl_min": 50,
@@ -387,15 +387,15 @@
    "blog_gift_clean_est": 1.0
   },
   "35": {
-   "total": 556,
+   "total": 557,
    "sample_count": 100,
    "ad_filtered_count": 2,
    "listicle_filtered_count": 4,
    "clean_sample_count": 94,
-   "pos_count": 34,
+   "pos_count": 33,
    "neg_count": 3,
    "clean_ratio": 0.94,
-   "blog_gift_clean_est": 522.64
+   "blog_gift_clean_est": 523.58
   },
   "36": {
    "total": 4,
@@ -453,7 +453,7 @@
    "blog_gift_clean_est": 297.66
   },
   "41": {
-   "total": 978,
+   "total": 980,
    "sample_count": 100,
    "ad_filtered_count": 0,
    "listicle_filtered_count": 7,
@@ -461,7 +461,7 @@
    "pos_count": 33,
    "neg_count": 5,
    "clean_ratio": 0.93,
-   "blog_gift_clean_est": 909.54
+   "blog_gift_clean_est": 911.4
   },
   "42": {
    "total": 15,
