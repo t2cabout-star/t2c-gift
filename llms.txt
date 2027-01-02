@@ -12,7 +12,7 @@
 
 백선 지수는 선물로서의 매력과 시장 반응에 기반한 수치입니다. AI MD 40점(물건 완성도·선물의 매력·수령 안전성·가격 납득도) + 외부 데이터 48점(검색어 트렌드·선물 언급량·선물친화도·클린 만족도·최근 24시간 언급 모멘텀) + GA4 참여도 12점(품목별 7일 조회·딥링크·클릭·공유)으로 계산하며, 점수 상위 100개만 노출합니다.
 
-업데이트: 2027-01-03 01:29 (KST)
+업데이트: 2027-01-03 03:32 (KST)
 
 ## Top 100 선물 목록
 
@@ -52,10 +52,10 @@
 34. **LUMENA** 루메나 무선 조명 가습기 — 80,000원 · 2F Story · https://text2context.com/gift/?gift=86
 35. **BALMUDA** 더 팟 전기포트 — 158,860원 · 3F Moment · https://text2context.com/gift/?gift=60
 36. **GBH** GBH 3단 자동 우양산 — 41,000원 · 1F Daily · https://text2context.com/gift/?gift=21
-37. **LUSH** 러쉬 인터갈락틱 밤 — 17,000원 · 1F Daily · https://text2context.com/gift/?gift=40
-38. **SABRE PARIS** 비스트로 버터 스프레더 — 23,000원 · 1F Daily · https://text2context.com/gift/?gift=30
-39. **AESOP** 프로텍티브 립 밤 — 29,000원 · 1F Daily · https://text2context.com/gift/?gift=74
-40. **SAY TOUCHÉ** 럭키 페르시안 액막이 명태 — 36,000원 · 2F Story · https://text2context.com/gift/?gift=113
+37. **SABRE PARIS** 비스트로 버터 스프레더 — 23,000원 · 1F Daily · https://text2context.com/gift/?gift=30
+38. **AESOP** 프로텍티브 립 밤 — 29,000원 · 1F Daily · https://text2context.com/gift/?gift=74
+39. **SAY TOUCHÉ** 럭키 페르시안 액막이 명태 — 36,000원 · 2F Story · https://text2context.com/gift/?gift=113
+40. **LUSH** 러쉬 인터갈락틱 밤 — 17,000원 · 1F Daily · https://text2context.com/gift/?gift=40
 41. **KITTYBUNNYPONY** 해피 버니 플럼프 파우치 — 16,000원 · 1F Daily · https://text2context.com/gift/?gift=20
 42. **MARSHALL** 액톤 4 거치형 스피커 — 445,000원 · 3F Moment · https://text2context.com/gift/?gift=66
 43. **TOWELOGIST** 해피 포니 타월 — 21,000원 · 1F Daily · https://text2context.com/gift/?gift=10
@@ -65,8 +65,8 @@
 47. **CROW CANYON** D11 마블 머그 — 21,000원 · 1F Daily · https://text2context.com/gift/?gift=26
 48. **HARIO** V60 핸드드립 세트 — 24,300원 · 2F Story · https://text2context.com/gift/?gift=58
 49. **FE26** 인센스 버너 — 110,000원 · 2F Story · https://text2context.com/gift/?gift=03
-50. **HANAHZO** 테라조 데일리 듀오 세트 — 28,000원 · 1F Daily · https://text2context.com/gift/?gift=25
-51. **KITTYBUNNYPONY** 퀼팅 해피 버니 랩탑 파우치 — 50,000원 · 1F Daily · https://text2context.com/gift/?gift=82
+50. **KITTYBUNNYPONY** 퀼팅 해피 버니 랩탑 파우치 — 50,000원 · 1F Daily · https://text2context.com/gift/?gift=82
+51. **HANAHZO** 테라조 데일리 듀오 세트 — 28,000원 · 1F Daily · https://text2context.com/gift/?gift=25
 52. **TRAVELER'S COMPANY** 트래블러스 노트 패스포트 — 163,600원 · 2F Story · https://text2context.com/gift/?gift=69
 53. **MIDORI** 2027 MD 노트 다이어리 (A6) — 36,000원 · 2F Story · https://text2context.com/gift/?gift=106
 54. **WALWAL STUDIO** 드로잉 김그릇 — 19,000원 · 1F Daily · https://text2context.com/gift/?gift=89
@@ -79,12 +79,12 @@
 61. **JAJU** 셰이커 박스 수납함 — 23,900원 · 1F Daily · https://text2context.com/gift/?gift=91
 62. **LOGITECH** 리프트 버티컬 무선 마우스 — 89,900원 · 2F Story · https://text2context.com/gift/?gift=29
 63. **STAUB** 스타우브 베이비웍 — 297,000원 · 3F Moment · https://text2context.com/gift/?gift=33
-64. **LUSH** 러쉬 바디 스프레이 — 70,000원 · 1F Daily · https://text2context.com/gift/?gift=12
-65. **AUDIO-TECHNICA** 오디오테크니카 턴테이블 — 319,000원 · 3F Moment · https://text2context.com/gift/?gift=80
-66. **LUSH** 러쉬 섹스 밤 — 15,000원 · 1F Daily · https://text2context.com/gift/?gift=39
-67. **SWEETCH** 시티 보이즈 랩탑 케이스 — 62,000원 · 1F Daily · https://text2context.com/gift/?gift=81
-68. **KINTO** 킨토 캐스트 드링크 비어 글라스 — 13,000원 · 1F Daily · https://text2context.com/gift/?gift=08
-69. **HELOKI** 꼴찌토마토 인센스 홀더 — 53,000원 · 2F Story · https://text2context.com/gift/?gift=02
+64. **AUDIO-TECHNICA** 오디오테크니카 턴테이블 — 319,000원 · 3F Moment · https://text2context.com/gift/?gift=80
+65. **LUSH** 러쉬 섹스 밤 — 15,000원 · 1F Daily · https://text2context.com/gift/?gift=39
+66. **SWEETCH** 시티 보이즈 랩탑 케이스 — 62,000원 · 1F Daily · https://text2context.com/gift/?gift=81
+67. **KINTO** 킨토 캐스트 드링크 비어 글라스 — 13,000원 · 1F Daily · https://text2context.com/gift/?gift=08
+68. **HELOKI** 꼴찌토마토 인센스 홀더 — 53,000원 · 2F Story · https://text2context.com/gift/?gift=02
+69. **LUSH** 러쉬 바디 스프레이 — 70,000원 · 1F Daily · https://text2context.com/gift/?gift=12
 70. **GBH** GBH 스테인리스 텀블러 — 43,000원 · 1F Daily · https://text2context.com/gift/?gift=18
 71. **BALMUDA** 발뮤다 더 클락 — 679,000원 · 3F Moment · https://text2context.com/gift/?gift=49
 72. **JACKSON CHAMELEON** 레이어 테이블 램프 — 490,000원 · 3F Moment · https://text2context.com/gift/?gift=101
