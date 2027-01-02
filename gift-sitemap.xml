@@ -25,13 +25,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=64</loc>
+    <loc>https://text2context.com/gift/?gift=63</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://text2context.com/gift/?gift=96</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://text2context.com/gift/?gift=64</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -55,12 +61,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=65</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://text2context.com/gift/?gift=05</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
@@ -73,7 +73,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=63</loc>
+    <loc>https://text2context.com/gift/?gift=65</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://text2context.com/gift/?gift=76</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -91,7 +97,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=76</loc>
+    <loc>https://text2context.com/gift/?gift=56</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -103,7 +109,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=56</loc>
+    <loc>https://text2context.com/gift/?gift=71</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -115,13 +121,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=71</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://text2context.com/gift/?gift=116</loc>
+    <loc>https://text2context.com/gift/?gift=59</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -133,19 +133,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=59</loc>
+    <loc>https://text2context.com/gift/?gift=116</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://text2context.com/gift/?gift=61</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://text2context.com/gift/?gift=16</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -175,13 +169,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=72</loc>
+    <loc>https://text2context.com/gift/?gift=16</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=60</loc>
+    <loc>https://text2context.com/gift/?gift=72</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -217,6 +211,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://text2context.com/gift/?gift=60</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://text2context.com/gift/?gift=21</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
@@ -224,6 +224,12 @@
   </url>
   <url>
     <loc>https://text2context.com/gift/?gift=30</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://text2context.com/gift/?gift=40</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -241,13 +247,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=66</loc>
+    <loc>https://text2context.com/gift/?gift=20</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=20</loc>
+    <loc>https://text2context.com/gift/?gift=66</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -265,31 +271,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=41</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://text2context.com/gift/?gift=26</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://text2context.com/gift/?gift=107</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=82</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://text2context.com/gift/?gift=40</loc>
+    <loc>https://text2context.com/gift/?gift=41</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -301,13 +289,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=58</loc>
+    <loc>https://text2context.com/gift/?gift=26</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=03</loc>
+    <loc>https://text2context.com/gift/?gift=82</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://text2context.com/gift/?gift=58</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -319,13 +313,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=69</loc>
+    <loc>https://text2context.com/gift/?gift=03</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://text2context.com/gift/?gift=25</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://text2context.com/gift/?gift=69</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -349,12 +349,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=01</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://text2context.com/gift/?gift=27</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
@@ -367,25 +361,13 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://text2context.com/gift/?gift=01</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://text2context.com/gift/?gift=91</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://text2context.com/gift/?gift=33</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://text2context.com/gift/?gift=08</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://text2context.com/gift/?gift=81</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -397,25 +379,25 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://text2context.com/gift/?gift=08</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://text2context.com/gift/?gift=33</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://text2context.com/gift/?gift=81</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://text2context.com/gift/?gift=02</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://text2context.com/gift/?gift=18</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://text2context.com/gift/?gift=111</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://text2context.com/gift/?gift=49</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -427,19 +409,19 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://text2context.com/gift/?gift=18</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://text2context.com/gift/?gift=49</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://text2context.com/gift/?gift=53</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://text2context.com/gift/?gift=24</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://text2context.com/gift/?gift=19</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -451,7 +433,19 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://text2context.com/gift/?gift=24</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://text2context.com/gift/?gift=95</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://text2context.com/gift/?gift=19</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -463,25 +457,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=79</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://text2context.com/gift/?gift=29</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=09</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://text2context.com/gift/?gift=105</loc>
+    <loc>https://text2context.com/gift/?gift=79</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -493,19 +475,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=13</loc>
+    <loc>https://text2context.com/gift/?gift=09</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=80</loc>
+    <loc>https://text2context.com/gift/?gift=111</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=85</loc>
+    <loc>https://text2context.com/gift/?gift=105</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -517,7 +499,31 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://text2context.com/gift/?gift=13</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://text2context.com/gift/?gift=85</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://text2context.com/gift/?gift=34</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://text2context.com/gift/?gift=80</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://text2context.com/gift/?gift=93</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -535,7 +541,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=93</loc>
+    <loc>https://text2context.com/gift/?gift=50</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -548,12 +554,6 @@
   </url>
   <url>
     <loc>https://text2context.com/gift/?gift=92</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://text2context.com/gift/?gift=50</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -583,25 +583,25 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=51</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://text2context.com/gift/?gift=117</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://text2context.com/gift/?gift=22</loc>
+    <loc>https://text2context.com/gift/?gift=51</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://text2context.com/gift/?gift=100</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://text2context.com/gift/?gift=109</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
